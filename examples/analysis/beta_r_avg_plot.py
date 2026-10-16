@@ -31,6 +31,7 @@ import numpy as np
 
 from examples.analysis.fig_format import CMAP, latex_style
 from examples.controllers import create_controller
+from gymkhana import reset_at_state
 from gymkhana.envs.gymkhana_env import GKEnv
 from train.config.env_config import get_env_id
 from train.train_utils import get_output_dirs, print_header
@@ -195,49 +196,23 @@ V_VALUES = np.linspace(4, 5, 2)  # 2 points: [4, 5]
 YAW_VALUES = np.linspace(-0.17, 0.17, 3)  # 3 points: [-10, 0, +10] deg
 
 
-def reset_at_state(eval_env, beta_rad, r_rad, v, yaw_offset_rad):
-    """Reset environment with specified beta, r, velocity, and yaw offset.
+def run_episode(eval_env, controller, beta_rad, r_rad, v, yaw_offset_rad):
+    """Run one recovery episode from the given initial state.
 
     Args:
         eval_env: The gym environment
+        controller: Controller providing get_action(obs)
         beta_rad: Sideslip angle in radians
         r_rad: Yaw rate in rad/s
         v: Velocity in m/s
         yaw_offset_rad: Yaw offset from track heading in radians
 
     Returns:
-        Initial observation
-    """
-    x, y, base_yaw = eval_env.unwrapped.track.frenet_to_cartesian(S, ey=0, ephi=0)
-    yaw = base_yaw + yaw_offset_rad
-
-    init_state = np.array(
-        [
-            [
-                x,
-                y,
-                0.0,  # delta (steering angle)
-                v,
-                yaw,
-                r_rad,
-                beta_rad,
-            ]
-        ]
-    )
-
-    obs, _ = eval_env.reset(options={"states": init_state})
-    return obs
-
-
-def run_episode(eval_env, controller, beta, r, v, yaw):
-    """Run one recovery episode from the given initial state.
-
-    Returns:
         recovered: Whether the episode ended with successful recovery.
         time_seconds: Episode duration in seconds.
     """
     dt = eval_env.unwrapped.timestep
-    obs = reset_at_state(eval_env, beta, r, v, yaw)
+    obs, _ = reset_at_state(eval_env, s=S, ephi=yaw_offset_rad, v=v, r=r_rad, beta=beta_rad)
     controller.on_reset(obs)
 
     done, trunc = False, False

@@ -42,7 +42,7 @@ from .integrator import IntegratorType
 from .observation import observation_factory
 from .params import load_params
 from .rendering import make_renderer
-from .reset import make_reset_fn
+from .reset import frenet_state, make_reset_fn
 from .track import Track
 from .utils import deep_update
 
@@ -1241,9 +1241,7 @@ class GKEnv(gym.Env):
             yaw_perturbation = np.random.uniform(*self.recovery_yaw_range)
 
             # generate initial states and poses
-            x, y, base_yaw = self.track.frenet_to_cartesian(self.recovery_s_init, ey=0, ephi=0)
-            yaw = base_yaw + yaw_perturbation
-            states = np.array([[x, y, 0.0, v, yaw, r, beta]])
+            states = frenet_state(self.track, self.recovery_s_init, ephi=yaw_perturbation, v=v, r=r, beta=beta)[None, :]
             poses = np.column_stack([states[:, 0], states[:, 1], states[:, 4]])
 
         # If no poses derived yet, sample from reset function

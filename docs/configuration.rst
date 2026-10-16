@@ -157,7 +157,7 @@ Vehicles can be initialized at specific configurations via ``env.reset(options=.
                      [x2, y2, yaw2]])
    env.reset(options={"poses": poses})
 
-**States** — reset agents to a full 7-d state (only for ``model='std'``):
+**States** — reset agents to a full 7-d state (``st``, ``stp``, and ``std`` models; ``ks`` takes the first 5 elements):
 
 .. code:: python
 
@@ -176,7 +176,21 @@ For the STD model an explicit 9-element row is also accepted, in which case the 
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]])
    env.reset(options={"states": states})
 
-Only one of ``poses`` or ``states`` can be used per reset call. To use Frenet coordinates, convert first using ``frenet_to_cartesian()`` in ``gymkhana/envs/track/track.py``.
+Only one of ``poses`` or ``states`` can be used per reset call.
+
+**Frenet state** — to start a single car at a point on the track, use ``reset_at_state`` instead of building the array by hand. It places the car at a Frenet pose on the active centerline (arc length ``s``, lateral offset ``ey``, heading offset ``ephi`` from the track) with the given speed ``v``, yaw rate ``r``, sideslip ``beta``, and steering ``delta``, and resets through the wrapped env:
+
+.. code:: python
+
+   from gymkhana import reset_at_state
+
+   # race start: on the start line at 4 m/s
+   obs, info = reset_at_state(env, s=0.0, v=4.0)
+
+   # recovery start (training_mode="recover"): s defaults to recovery_s_init
+   obs, info = reset_at_state(env, v=4.0, r=2.0, beta=0.5)
+
+All other arguments default to 0; units are metres, m/s, and radians. ``s`` wraps around the lap, so negative values and values past the finish line are valid. In race mode ``s`` is required; in recover mode it defaults to ``recovery_s_init`` and must be below ``recovery_s_max``, otherwise the episode would be truncated on its first step. The helper supports single-agent envs and the ``st``, ``stp``, and ``std`` models, and needs a fixed direction: set ``track_direction`` (or ``recovery_track_direction`` in recover mode) to ``"normal"`` or ``"reverse"``, since ``"random"`` is re-drawn during reset. ``frenet_state(track, s, ...)`` returns the same 7-element row without resetting, for building multi-agent ``states`` arrays.
 
 Debugging and visualization
 ---------------------------
@@ -196,7 +210,7 @@ Debugging and visualization
        'instability_slip_bound': 1.5708,          # |slip| bound used by the sanity check (default pi/2 rad)
    }
 
-Debug with breakpoints by looping through environment steps (see ``tests/drift_debug.py``).
+Debug with breakpoints by looping through environment steps (see ``examples/drift_debug.py``).
 
 Rendering configuration
 ^^^^^^^^^^^^^^^^^^^^^^^

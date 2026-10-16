@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ..track import Track
+from .frenet_reset import frenet_state, reset_at_state  # noqa: F401
 from .map_reset import AllMapResetFn
 from .masked_reset import AllTrackResetFn, GridResetFn
 from .reset_fn import ResetFn

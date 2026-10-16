@@ -270,7 +270,7 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
 1. **Poses** and **States** can be used to initialize vehicles at specific configurations. Note:
    - Only one of `poses` or `states` can be used per reset call (not both)
    - All **[x, y, yaw]** values are in Cartesian coordinates
-   - To use Frenet coordinates, convert first using `frenet_to_cartesian()` in `gymkhana/envs/track/track.py`
+   - To start a single car at a Frenet pose (arc length, lateral and heading offset) with a given speed, yaw rate, and sideslip, use `reset_at_state` (item 4)
 
 2. **Poses**: Reset agents at a specific pose
    ```python
@@ -284,7 +284,7 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
    env.reset(options={"poses": poses})
    ```
 
-3. **States**: Reset agents to a full 7-d state (only for `model='std'`)
+3. **States**: Reset agents to a full 7-d state (`st`, `stp`, and `std` models)
    ```python
    # Single agent: [x, y, delta, v, yaw, yaw_rate, slip_angle]
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle]])
@@ -298,6 +298,14 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
    # [x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]  (STD only)
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]])
    env.reset(options={"states": states})
+   ```
+
+4. **Frenet state**: `reset_at_state` builds the state row from Frenet coordinates and resets through the wrapped env (single agent, fixed `track_direction`). See the [configuration docs](https://gym-khana.readthedocs.io/en/latest/configuration.html#reset-options).
+   ```python
+   from gymkhana import reset_at_state
+
+   obs, info = reset_at_state(env, s=0.0, v=4.0)            # race start; ey, ephi, r, beta, delta default to 0
+   obs, info = reset_at_state(env, v=4.0, r=2.0, beta=0.5)  # recover mode: s defaults to recovery_s_init
    ```
 
 ## Customization
