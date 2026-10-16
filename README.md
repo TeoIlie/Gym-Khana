@@ -65,6 +65,8 @@ pre-commit install # wire up the git hook for ruff formatting/linting on commit
 
 Gym-Khana requires Python 3.10–3.12 — check yours with `python3 --version`. Two tracked config files keep the setup identical across machines: `poetry.toml` puts the virtualenv at `.venv/` in the project root, and `mise.toml` pins Python 3.12. If your `python3` falls outside the supported range (common on rolling-release distros), install [mise](https://mise.jdx.dev) and run `mise install` first; poetry then picks up the pinned interpreter on its own. If it is already in range, skip that line.
 
+On Linux, rendering also needs `sudo apt install libxcb-cursor0` (Fedora/Arch: `xcb-util-cursor`).
+
 Then you're off to the races! 🏎️
 
 ![Demo](https://raw.githubusercontent.com/TeoIlie/Gym-Khana/main/figures/F1TENTH_PPO_Drift.gif)

@@ -12,19 +12,20 @@ Gym-Khana is a pure Python package and requires Python 3.10-3.12.
 
    We recommend installing inside a virtual environment to avoid dependency conflicts.
 
-Using pip (recommended)
------------------------
+System prerequisites
+--------------------
+
+On Linux, the default ``pyqt6`` renderer needs ``libxcb-cursor``, which pip cannot install. Without it,
+rendering aborts with ``Could not load the Qt platform plugin "xcb"``.
 
 .. code:: bash
 
-   virtualenv gym_env
-   source gym_env/bin/activate
-   git clone --recurse-submodules https://github.com/TeoIlie/Gym-Khana.git
-   cd Gym-Khana
-   pip install -e .
+   sudo apt install libxcb-cursor0      # Debian / Ubuntu
+   sudo dnf install xcb-util-cursor     # Fedora
+   sudo pacman -S xcb-util-cursor       # Arch
 
-Using poetry
-------------
+Using poetry (recommended)
+--------------------------
 
 .. code:: bash
 
@@ -56,6 +57,17 @@ pins Python 3.12.
    and install the usual CPython build dependencies, or skip mise and supply a Python 3.10-3.12 on
    ``PATH`` by other means (the distro's own package, ``pyenv``, ``uv``, conda); poetry only needs a
    matching ``python3``, not mise specifically.
+
+Using pip
+---------
+
+.. code:: bash
+
+   virtualenv gym_env
+   source gym_env/bin/activate
+   git clone --recurse-submodules https://github.com/TeoIlie/Gym-Khana.git
+   cd Gym-Khana
+   pip install -e .
 
 Pre-commit hooks
 ----------------

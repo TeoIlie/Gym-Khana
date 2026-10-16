@@ -25,12 +25,12 @@ The simulator models realistic vehicle dynamics, sensor data (LiDAR), and racing
 
 ### Installation
 ```bash
-# With pip (recommended for this project)
-pip install -e .
-
-# Or with poetry
+# With poetry (recommended for this project)
 poetry install
 source $(poetry env info -p)/bin/activate
+
+# Or with pip
+pip install -e .
 ```
 
 ### Virtual Environment
