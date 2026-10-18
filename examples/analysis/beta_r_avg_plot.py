@@ -31,7 +31,6 @@ import numpy as np
 
 from examples.analysis.fig_format import CMAP, latex_style
 from examples.controllers import create_controller
-from gymkhana import reset_at_state
 from gymkhana.envs.gymkhana_env import GKEnv
 from train.config.env_config import get_env_id
 from train.train_utils import get_output_dirs, print_header
@@ -212,7 +211,8 @@ def run_episode(eval_env, controller, beta_rad, r_rad, v, yaw_offset_rad):
         time_seconds: Episode duration in seconds.
     """
     dt = eval_env.unwrapped.timestep
-    obs, _ = reset_at_state(eval_env, s=S, ephi=yaw_offset_rad, v=v, r=r_rad, beta=beta_rad)
+    frenet_states = {"s": S, "v": v, "ephi": yaw_offset_rad, "yaw_rate": r_rad, "slip_angle": beta_rad}
+    obs, _ = eval_env.reset(options={"frenet_states": frenet_states})
     controller.on_reset(obs)
 
     done, trunc = False, False

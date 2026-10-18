@@ -409,7 +409,7 @@ class TestFullStateReset(unittest.TestCase):
 
         with self.assertRaises(ValueError) as ctx:
             self.env.reset(options={"poses": poses, "states": states})
-        self.assertIn("Cannot provide both", str(ctx.exception))
+        self.assertIn("at most one of", str(ctx.exception))
 
     def test_wrong_state_shape_error(self):
         """Test that wrong state shape raises clear error."""

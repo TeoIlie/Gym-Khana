@@ -19,7 +19,6 @@ import numpy as np
 from matplotlib.collections import LineCollection
 
 from examples.controllers import create_controller
-from gymkhana import reset_at_state
 from train.config.env_config import get_env_id
 from train.train_utils import get_output_dirs, print_header
 
@@ -49,7 +48,8 @@ def reset_at_beta_r(eval_env, beta_deg: float, r_deg: float):
         Initial observation
     """
     np.random.seed()
-    obs, _ = reset_at_state(eval_env, s=S, v=TARGET_SPEED, r=np.deg2rad(r_deg), beta=np.deg2rad(beta_deg))
+    frenet_states = {"s": S, "v": TARGET_SPEED, "yaw_rate": np.deg2rad(r_deg), "slip_angle": np.deg2rad(beta_deg)}
+    obs, _ = eval_env.reset(options={"frenet_states": frenet_states})
 
     return obs
 

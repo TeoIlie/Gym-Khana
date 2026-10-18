@@ -12,6 +12,7 @@ Package structure
 ::
 
    gymkhana/                  Main package (Gymnasium RL environment)
+   ├── presets.py             drift_config starter config
    ├── envs/
    │   ├── gymkhana_env.py    GKEnv — main environment class
    │   ├── base_classes.py    RaceCar, Simulator core classes

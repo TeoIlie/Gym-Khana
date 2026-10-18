@@ -200,16 +200,15 @@ env = gym.make("gymkhana:gymkhana-v0", config=drift_config(map="Drift", track_di
 ```
 
 ### Starting the car in a specific state
-Use `reset_at_state` (`gymkhana/envs/reset/frenet_reset.py`) instead of building a `states` array by hand. It
-places the car at a Frenet pose on the centerline with the given dynamic state:
+Use the `frenet_states` reset option (handled in `GKEnv.reset`) instead of converting a pose to Cartesian by hand.
+It is the `states` array with the pose columns 0, 1, 4 as `[s, ey, ephi]` on the active centerline. For hand-written
+starts, pass it (or `poses` / `states`) as a dict keyed by column name; values left out are 0:
 
 ```python
-from gymkhana import reset_at_state
-
-obs, info = reset_at_state(env, s=96.0, ephi=0.1, v=4.0, r=2.0, beta=0.5)
+obs, info = env.reset(options={"frenet_states": {"s": 96.0, "v": 4.0, "ephi": 0.1, "yaw_rate": 2.0, "slip_angle": 0.5}})
 ```
 
-The `gymkhana-env` skill covers its limits (single agent, fixed `track_direction`, ST/STP/STD models).
+The `gymkhana-env` skill covers the column names, required keys, and limits.
 
 ### Frequently overridden keys
 - `model`: `ks`, `st`, `stp`, `mb`, or `std` (drift, PAC2002 tires).

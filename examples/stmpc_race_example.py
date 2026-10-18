@@ -4,7 +4,6 @@ import gymnasium as gym
 from controllers.mpc.gym_bridge import STMPCGymBridge
 
 from examples.examples_utils import display_frenet_dynamic_state_obs
-from gymkhana import reset_at_state
 from train.config.env_config import get_drift_test_config, get_env_id
 
 REF_SPEED = 4.0
@@ -27,7 +26,8 @@ def main():
 
     bridge = STMPCGymBridge(env, ref_speed=REF_SPEED)
 
-    obs, info = reset_at_state(env, s=0, v=REF_SPEED)
+    start = {"frenet_states": {"s": 0.0, "v": REF_SPEED}}  # start line at REF_SPEED
+    obs, info = env.reset(options=start)
     bridge.init_from_obs(obs)
 
     env.render()
@@ -40,7 +40,7 @@ def main():
 
         if done or truncated:
             print(f"Episode ended at step {step} (recovered={info.get('recovered', False)})")
-            obs, info = reset_at_state(env, s=0, v=REF_SPEED)
+            obs, info = env.reset(options=start)
             bridge.init_from_obs(obs)
 
     print("Done")

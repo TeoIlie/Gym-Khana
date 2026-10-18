@@ -42,7 +42,7 @@ from .integrator import IntegratorType
 from .observation import observation_factory
 from .params import load_params
 from .rendering import make_renderer
-from .reset import frenet_state, make_reset_fn
+from .reset import RESET_COLUMNS, frenet_to_states, make_reset_fn, reset_dict_to_array
 from .track import Track
 from .utils import deep_update
 
@@ -219,6 +219,10 @@ class GKEnv(gym.Env):
                         "Recovery mode requires Frenet-based boundary checking (predictive_collision=False)."
                     )
 
+                # recovery starts set yaw rate and slip, which KS and MB lack
+                if self.model not in (DynamicModel.ST, DynamicModel.STP, DynamicModel.STD):
+                    raise ValueError(f"Recovery mode requires the ST, STP, or STD model, got {self.model.name}.")
+
                 # set recovery map and episode length
                 self.map = self.config["recovery_map"]
                 self.track_direction_config = self.config["recovery_track_direction"]
@@ -227,6 +231,11 @@ class GKEnv(gym.Env):
                 # set initial and final arc-lengths
                 self.recovery_s_init = self.config["recovery_s_init"]
                 self.recovery_s_max = self.config["recovery_s_max"]
+                if self.recovery_s_init >= self.recovery_s_max:
+                    raise ValueError(
+                        f"recovery_s_init={self.recovery_s_init} must be below recovery_s_max={self.recovery_s_max}, "
+                        "otherwise every recovery episode is truncated on its first step."
+                    )
 
                 # set ranges for initial state perturbation
                 self.recovery_v_range = self.config["recovery_v_range"]
@@ -971,6 +980,17 @@ class GKEnv(gym.Env):
         self.recovery_r_range = r_range
         self.recovery_yaw_range = yaw_range
 
+    def _sample_recovery_start(self) -> dict:
+        """Sample a random recovery start at ``recovery_s_init``, in the dict form of ``frenet_states``."""
+        # values are drawn in this order; keep it for seeded runs
+        return {
+            "v": np.random.uniform(*self.recovery_v_range),
+            "slip_angle": np.random.uniform(*self.recovery_beta_range),
+            "yaw_rate": np.random.uniform(*self.recovery_r_range),
+            "ephi": np.random.uniform(*self.recovery_yaw_range),
+            "s": self.recovery_s_init,
+        }
+
     def _get_reward(self):
         """Compute the reward for the current step.
 
@@ -1135,22 +1155,57 @@ class GKEnv(gym.Env):
 
         return obs, reward, terminated, truncated, info
 
+    def _reset_start(self, options) -> tuple:
+        """Return ``(key, value)`` for the start in ``options``, a recovery sample, or ``(None, None)``."""
+        given = {key: options[key] for key in RESET_COLUMNS if options and options.get(key) is not None}
+        if len(given) > 1:
+            raise ValueError(f"Provide at most one of {list(RESET_COLUMNS)} in reset options, got {list(given)}.")
+        if given:
+            return next(iter(given.items()))
+        if self.training_mode == "recover":
+            return "frenet_states", self._sample_recovery_start()
+        return None, None
+
+    def _reset_array(self, key: str, value) -> np.ndarray:
+        """Return a reset option value as a checked ``(num_agents, width)`` array, converting dicts."""
+        widths = (3,) if key == "poses" else self.model.user_state_lens()  # raises its own error for MB
+        if isinstance(value, dict):
+            return reset_dict_to_array(key, value, widths, self.num_agents)
+        if not (
+            isinstance(value, np.ndarray)
+            and value.ndim == 2
+            and value.shape[0] == self.num_agents
+            and value.shape[1] in widths
+        ):
+            shapes = " or ".join(f"(num_agents={self.num_agents}, {n})" for n in widths)
+            got = value.shape if isinstance(value, np.ndarray) else type(value).__name__
+            raise ValueError(
+                f"'{key}' must be a dict keyed by column name, or a numpy array of shape {shapes} "
+                f"for model {self.model.name}; got {got}."
+            )
+        return value
+
     def reset(self, seed=None, options=None):
         """Reset the environment and return an initial observation.
 
         Args:
             seed: Random seed for reproducibility.
-            options: Optional dict with one of:
+            options: Optional dict with at most one of the keys below, each an
+                array or a dict keyed by column name
+                (:data:`~gymkhana.envs.reset.RESET_COLUMNS`); dict keys not in
+                :data:`~gymkhana.envs.reset.RESET_REQUIRED` default to 0, and
+                dict values are scalars or one per agent.
 
-                - ``"poses"``: ``np.ndarray`` of shape ``(num_agents, 3)``
-                  — ``[x, y, yaw]`` per agent.
-                - ``"states"``: ``np.ndarray`` of shape ``(num_agents, n)`` where
-                  ``n`` is the model-specific row width; see
-                  :meth:`gymkhana.envs.dynamic_models.DynamicModel.user_state_lens`
-                  for accepted widths and layouts. MB does not support
-                  full-state reset.
+                - ``"poses"``: ``(num_agents, 3)``, ``[x, y, yaw]``.
+                - ``"states"``: ``(num_agents, n)``, ``n`` per
+                  :meth:`~gymkhana.envs.dynamic_models.DynamicModel.user_state_lens`
+                  (not MB). A dict without ``omega_f, omega_r`` derives them
+                  from ``v``.
+                - ``"frenet_states"``: as ``"states"``, but columns 0, 1, 4 are
+                  ``s, ey, ephi`` on the centerline active after the reset.
 
-                Cannot specify both keys simultaneously.
+                In recover mode, no key gives a random start at
+                ``recovery_s_init``, and a start past ``recovery_s_max`` raises.
 
         Returns:
             Tuple ``(obs, info)``.
@@ -1192,66 +1247,29 @@ class GKEnv(gym.Env):
         self.toggle_list = np.zeros((self.num_agents,))
         self.current_step = 0
 
-        # Parse options for poses and states
-        poses = None
-        states = None
-
-        if options is not None:
-            has_poses = "poses" in options
-            has_states = "states" in options
-
-            # Mutual exclusion check
-            if has_poses and has_states:
-                raise ValueError("Cannot provide both 'poses' and 'states' in reset options.")
-
-            if has_states:
-                # Per-model accepted widths (and MB rejection) come from
-                # DynamicModel.user_state_lens; this layer only validates that
-                # the supplied 2-D array matches (num_agents, accepted_len).
-                accepted_lens = self.model.user_state_lens()
-
-                states = options["states"]
-                valid = (
-                    isinstance(states, np.ndarray)
-                    and states.ndim == 2
-                    and states.shape[0] == self.num_agents
-                    and states.shape[1] in accepted_lens
-                )
-                if not valid:
-                    accepted_str = " or ".join(f"(num_agents={self.num_agents}, {n})" for n in accepted_lens)
-                    raise ValueError(
-                        f"States must be a numpy array of shape {accepted_str} "
-                        f"for model {self.model.name}, got "
-                        f"{states.shape if isinstance(states, np.ndarray) else type(states).__name__}"
-                    )
-
-                # Save poses for downstream use (x, y, yaw indices unchanged
-                # across all accepted widths)
-                poses = np.column_stack([states[:, 0], states[:, 1], states[:, 4]])
-
-            elif has_poses:
-                poses = options["poses"]
-
-        # Recovery mode: generate perturbed initial state if no options given
-        if self.training_mode == "recover" and states is None and poses is None:
-            # uniformly sample ranges for perturbations
-            v = np.random.uniform(*self.recovery_v_range)
-            beta = np.random.uniform(*self.recovery_beta_range)
-            r = np.random.uniform(*self.recovery_r_range)
-            yaw_perturbation = np.random.uniform(*self.recovery_yaw_range)
-
-            # generate initial states and poses
-            states = frenet_state(self.track, self.recovery_s_init, ephi=yaw_perturbation, v=v, r=r, beta=beta)[None, :]
-            poses = np.column_stack([states[:, 0], states[:, 1], states[:, 4]])
-
-        # If no poses derived yet, sample from reset function
-        if poses is None:
+        # after set_direction, so frenet starts use the active centerline
+        key, value = self._reset_start(options)
+        poses = states = None
+        if key == "poses":
+            poses = self._reset_array(key, value)
+        elif key is not None:
+            states = self._reset_array(key, value)
+            if key == "frenet_states":
+                states = frenet_to_states(self.track, states)
+            # x, y, yaw are columns 0, 1, 4 at every accepted width
+            poses = states[:, [0, 1, 4]]
+        else:
             poses = self.reset_fn.sample()
+            assert poses.shape == (self.num_agents, 3), "reset_fn must sample (num_agents, 3) poses"
 
-        assert isinstance(poses, np.ndarray) and poses.shape == (
-            self.num_agents,
-            3,
-        ), "Initial poses must be a numpy array of shape (num_agents, 3)"
+        # start arc lengths, for the first-step reward and the recovery check
+        self.last_s = [self.track.cartesian_to_frenet(x, y, yaw, use_raceline=False)[0] for x, y, yaw in poses]
+        # same s and comparison as the truncation in _check_done; recover mode is single-agent
+        if self.training_mode == "recover" and self.last_s[0] > self.recovery_s_max:
+            raise ValueError(
+                f"The start is at s={self.last_s[0]:.2f}, past recovery_s_max={self.recovery_s_max}, so the recovery "
+                "episode would be truncated on its first step."
+            )
 
         self.start_xs = poses[:, 0]
         self.start_ys = poses[:, 1]
@@ -1271,12 +1289,6 @@ class GKEnv(gym.Env):
 
         # call reset to simulator (pass states if provided)
         self.sim.reset(poses, states=states)
-
-        # Initialize last_s to actual starting arc lengths for accurate first-step reward
-        self.last_s = []
-        for i in range(self.num_agents):
-            s, _, _ = self.track.cartesian_to_frenet(poses[i, 0], poses[i, 1], poses[i, 2], use_raceline=False)
-            self.last_s.append(s)
 
         # get no input observations without integrating dynamics, so that RaceCar states are not changed
         action = np.zeros((self.num_agents, 2))

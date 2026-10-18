@@ -11,6 +11,7 @@ from unittest.mock import patch
 import gymnasium as gym
 import numpy as np
 
+from gymkhana import frenet_to_states
 from gymkhana.envs import GKEnv
 
 
@@ -30,16 +31,30 @@ def _make_recovery_env(**overrides):
     return env
 
 
-class TestRecoveryConfig(unittest.TestCase):
-    """Test that recovery config keys are correctly extracted in __init__."""
+_ENV = None  # recovery env shared by every test in this module
+
+
+def setUpModule():
+    global _ENV
+    _ENV = _make_recovery_env()
+
+
+def tearDownModule():
+    _ENV.close()
+
+
+class _RecoveryEnvTestCase(unittest.TestCase):
+    """Uses the module's shared recovery env; setUp resets it so every test starts from the same state."""
 
     def setUp(self):
-        self.env = _make_recovery_env()
-        self.env.reset(seed=0)  # deterministic recovery perturbations
-        self.uw = self.env.unwrapped
+        self.env = _ENV
+        self.uw = _ENV.unwrapped
+        # deterministic recovery perturbations; also clears state left by earlier tests
+        self.env.reset(seed=0)
 
-    def tearDown(self):
-        self.env.close()
+
+class TestRecoveryConfig(_RecoveryEnvTestCase):
+    """Test that recovery config keys are correctly extracted in __init__."""
 
     def test_recovery_config_initialization(self):
         """All recovery-specific attributes are set on the unwrapped env."""
@@ -84,24 +99,23 @@ class TestRecoveryConfig(unittest.TestCase):
         self.assertFalse(self.uw.recovery_succeeded)
 
     def test_recovery_config_validation(self):
-        """num_agents>1 and predictive_collision=True are rejected."""
+        """num_agents>1, predictive_collision=True, s_init >= s_max, and models without yaw rate/slip are rejected."""
         with self.assertRaises(ValueError, msg="Should reject num_agents > 1"):
             _make_recovery_env(num_agents=2)
 
         with self.assertRaises(ValueError, msg="Should reject predictive_collision=True"):
             _make_recovery_env(predictive_collision=True)
 
+        with self.assertRaisesRegex(ValueError, "must be below recovery_s_max"):
+            _make_recovery_env(recovery_s_init=150, recovery_s_max=140)
 
-class TestRecoveryReset(unittest.TestCase):
+        for model in ["ks", "mb"]:
+            with self.assertRaisesRegex(ValueError, "requires the ST, STP, or STD model", msg=f"Should reject {model}"):
+                _make_recovery_env(model=model)
+
+
+class TestRecoveryReset(_RecoveryEnvTestCase):
     """Test that reset() generates correct perturbed initial states."""
-
-    def setUp(self):
-        self.env = _make_recovery_env()
-        self.env.reset(seed=0)  # deterministic recovery perturbations
-        self.uw = self.env.unwrapped
-
-    def tearDown(self):
-        self.env.close()
 
     def test_recovery_reset_generates_perturbed_state(self):
         """Auto-reset samples random state within configured ranges; explicit state overrides."""
@@ -145,17 +159,60 @@ class TestRecoveryReset(unittest.TestCase):
         self.assertAlmostEqual(state_after[5], 0.0, places=4)  # r
         self.assertAlmostEqual(state_after[6], 0.0, places=4)  # beta
 
+    def test_recovery_reset_applies_yaw_perturbation(self):
+        """The sampled yaw perturbation offsets the heading only, on the active centerline."""
 
-class TestRecoverySuccess(unittest.TestCase):
+        def uniform(low, high):  # deterministic, distinct per range and away from 0
+            return low + 0.75 * (high - low)
+
+        reverse_env = _make_recovery_env(recovery_track_direction="reverse")
+        self.addCleanup(reverse_env.close)
+        for direction, env in [("normal", self.env), ("reverse", reverse_env)]:
+            with self.subTest(direction=direction):
+                uw = env.unwrapped
+                with patch("numpy.random.uniform", side_effect=uniform):
+                    env.reset()
+
+                line = uw.track.centerline_reversed if direction == "reverse" else uw.track.centerline
+                x, y = line.spline.calc_position(uw.recovery_s_init)
+                yaw = line.spline.calc_yaw(uw.recovery_s_init) + uniform(*uw.recovery_yaw_range)
+                expected = [
+                    x,
+                    y,
+                    0.0,
+                    uniform(*uw.recovery_v_range),
+                    yaw,
+                    uniform(*uw.recovery_r_range),
+                    uniform(*uw.recovery_beta_range),
+                ]
+                np.testing.assert_allclose(uw.sim.agents[0].state[:7], expected, atol=1e-6)
+
+    def test_frenet_states_start_runs_episode(self):
+        """An explicit frenet_states start at recovery_s_init is applied as given and is not truncated."""
+        frenet_states = np.array([[self.uw.recovery_s_init, 0.0, 0.0, 4.0, 0.0, 2.0, 0.5]])
+        self.env.reset(options={"frenet_states": frenet_states})
+
+        expected = frenet_to_states(self.uw.track, frenet_states)[0]
+        np.testing.assert_allclose(self.uw.sim.agents[0].state[:7], expected, atol=1e-6)
+        _, _, _, truncated, _ = self.env.step(np.zeros((1, 2)))
+        self.assertFalse(truncated)
+
+    def test_start_past_s_max_rejected(self):
+        """Any start past recovery_s_max raises, since the episode would truncate on its first step."""
+        s_max = self.uw.recovery_s_max
+        x, y, yaw = self.uw.track.frenet_to_cartesian(s_max + 5.0, ey=0.0, ephi=0.0)
+        starts = [
+            ("frenet_states", {"s": s_max + 5.0}),
+            ("frenet_states", {"s": -5.0}),  # wraps to the end of the lap
+            ("states", {"x": x, "y": y, "yaw": yaw}),
+        ]
+        for key, start in starts:
+            with self.subTest(key=key, start=start), self.assertRaisesRegex(ValueError, "past recovery_s_max"):
+                self.env.reset(options={key: start})
+
+
+class TestRecoverySuccess(_RecoveryEnvTestCase):
     """Test _check_recovery_success() threshold logic."""
-
-    def setUp(self):
-        self.env = _make_recovery_env()
-        self.env.reset(seed=0)  # deterministic recovery perturbations
-        self.uw = self.env.unwrapped
-
-    def tearDown(self):
-        self.env.close()
 
     def test_recovery_success_near_zero_state(self):
         """Near-equilibrium state should satisfy all 6 recovery conditions."""
@@ -181,16 +238,8 @@ class TestRecoverySuccess(unittest.TestCase):
         self.assertFalse(self.uw._check_recovery_success())
 
 
-class TestRecoveryReward(unittest.TestCase):
+class TestRecoveryReward(_RecoveryEnvTestCase):
     """Test recovery reward components and done conditions."""
-
-    def setUp(self):
-        self.env = _make_recovery_env()
-        self.env.reset(seed=0)  # deterministic recovery perturbations
-        self.uw = self.env.unwrapped
-
-    def tearDown(self):
-        self.env.close()
 
     def test_recovery_reward_components(self):
         """Verify collision, success, and timestep penalty components."""

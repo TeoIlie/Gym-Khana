@@ -11,7 +11,6 @@ from examples.controllers.steer_controller import (
     LOOKAHEAD_N_POINTS,
 )
 from examples.examples_utils import display_drift_obs
-from gymkhana import reset_at_state
 from train.config.env_config import get_env_id
 
 NUM_STEPS = 20_000
@@ -27,7 +26,7 @@ def main():
         render_mode="human",
     )
 
-    obs, _ = reset_at_state(env, s=0, v=TARGET_SPEED)
+    obs, _ = env.reset(options={"frenet_states": {"s": 0.0, "v": TARGET_SPEED}})
 
     print("Centerline Tracking Controller")
     print("==============================")
