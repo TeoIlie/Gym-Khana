@@ -17,6 +17,9 @@ RESET_REQUIRED = {
     "frenet_states": {"s"},
 }
 
+# Columns of a states / frenet_states row that hold the pose: x, y, yaw / s, ey, ephi
+POSE_COLUMNS = [0, 1, 4]
+
 
 def sample_around_waypoint(
     reference_line: Raceline,
@@ -137,13 +140,14 @@ def frenet_to_states(track: Track, frenet_states: np.ndarray) -> np.ndarray:
             one lap; ``ey`` is positive to the left.
 
     Returns:
-        A copy with columns 0, 1, 4 converted from ``s, ey, ephi`` to ``x, y, yaw``.
+        A copy with the ``POSE_COLUMNS`` converted from ``s, ey, ephi`` to ``x, y, yaw``.
     """
     states = np.array(frenet_states, dtype=float)  # copy, so the input is not mutated
     length = track.centerline.spline.s[-1]
     for row in states:
-        # the spline's position lookup does not wrap
-        row[0], row[1], row[4] = track.frenet_to_cartesian(row[0] % length, ey=row[1], ephi=row[4])
+        s, ey, ephi = row[POSE_COLUMNS]
+        # calc_position does not wrap s, so fold it into one lap
+        row[POSE_COLUMNS] = track.frenet_to_cartesian(s % length, ey=ey, ephi=ephi)
     return states
 
 
@@ -170,11 +174,11 @@ def reset_dict_to_array(option: str, values: dict, widths: tuple[int, ...], num_
     missing = RESET_REQUIRED[option] - values.keys()
     if missing:
         raise ValueError(f"'{option}' needs {sorted(missing)}; other keys default to 0. Valid keys: {list(columns)}.")
-    if len({"omega_f", "omega_r"} & values.keys()) == 1:
+    if ("omega_f" in values) != ("omega_r" in values):
         raise ValueError(f"'{option}' needs omega_f and omega_r together, or neither to derive them from v.")
 
-    last = max(index[key] for key in values) + 1
-    width = min((w for w in widths if w >= last), default=None)
+    min_width = max(index[key] for key in values) + 1
+    width = min((w for w in widths if w >= min_width), default=None)
     if width is None:
         too_wide = [key for key in values if index[key] >= max(widths)]
         raise ValueError(f"'{option}' keys {too_wide} are not supported by this model (row widths {widths}).")
