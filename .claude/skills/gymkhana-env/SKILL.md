@@ -72,8 +72,6 @@ env.reset(options={"frenet_states": {"s": s0, "v": 4.0, "ephi": 0.1, "yaw_rate":
   SB3's `VecEnv.set_options`.
 - The Frenet pose is on the centerline active after the reset, so with `track_direction: "random"` it
   follows the direction drawn for that episode.
-- `frenet_to_states(track, frenet_states)` (from `gymkhana`) converts a `frenet_states` array without
-  resetting, for expected values in tests or for inspecting a state.
 
 ## 4. In unit tests, build a full env only when the test needs one
 
@@ -82,9 +80,9 @@ existing env takes about 1 ms. The first reset in a process also pays about 1 s 
 which later envs do not repeat. Use the cheapest option that still exercises the code under test:
 
 1. **No env.** Call the component directly:
-   - Frenet and track geometry: `Track.from_track_name(...)` (about 0.16 s) with `frenet_to_states`,
-     `frenet_to_cartesian`, `cartesian_to_frenet` (`tests/test_track.py`, and the `frenet_to_states` tests in
-     `tests/test_frenet_reset.py`).
+   - Frenet and track geometry: `Track.from_track_name(...)` (about 0.16 s) with `frenet_to_cartesian`,
+     `cartesian_to_frenet` (`tests/test_track.py`).
+   - Reset option parsing: `reset_option_to_array` (`tests/test_reset_options.py`).
    - Dynamics: the model functions such as `vehicle_dynamics_st` (`tests/test_dynamics.py`).
    - Actions, LiDAR, collisions: `CarAction(...)`, `ScanSimulator2D(...)`, `get_vertices` / `collision`
      (`tests/test_action.py`, `tests/test_scan_sim.py`, `tests/test_collision_checks.py`).
@@ -110,7 +108,7 @@ which later envs do not repeat. Use the cheapest option that still exercises the
      `update_map`, and attributes set by hand all persist. A test that needs one of these gets its own env.
 4. **A fresh env**, only when the test needs a config no shared env has. Build it inside that test and close
    it afterwards (`self.addCleanup(env.close)` in `unittest`, the `make_env` factory fixture in
-   `tests/test_frenet_reset.py`), and reuse it across parametrized cases with the same config. Tests that
+   `tests/test_reset_options.py`), and reuse it across parametrized cases with the same config. Tests that
    expect `__init__` to reject a config are cheap (about 0.02 s) when the check runs early, before the
    track and simulator load, so place new config validation there.
 

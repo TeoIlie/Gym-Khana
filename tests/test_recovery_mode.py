@@ -11,7 +11,6 @@ from unittest.mock import patch
 import gymnasium as gym
 import numpy as np
 
-from gymkhana import frenet_to_states
 from gymkhana.envs import GKEnv
 
 
@@ -189,11 +188,11 @@ class TestRecoveryReset(_RecoveryEnvTestCase):
 
     def test_frenet_states_start_runs_episode(self):
         """An explicit frenet_states start at recovery_s_init is applied as given and is not truncated."""
-        frenet_states = np.array([[self.uw.recovery_s_init, 0.0, 0.0, 4.0, 0.0, 2.0, 0.5]])
-        self.env.reset(options={"frenet_states": frenet_states})
+        s0 = self.uw.recovery_s_init
+        self.env.reset(options={"frenet_states": {"s": s0, "v": 4.0, "yaw_rate": 2.0, "slip_angle": 0.5}})
 
-        expected = frenet_to_states(self.uw.track, frenet_states)[0]
-        np.testing.assert_allclose(self.uw.sim.agents[0].state[:7], expected, atol=1e-6)
+        x, y, yaw = self.uw.track.frenet_to_cartesian(s0, ey=0.0, ephi=0.0)
+        np.testing.assert_allclose(self.uw.sim.agents[0].state[:7], [x, y, 0.0, 4.0, yaw, 2.0, 0.5], atol=1e-6)
         _, _, _, truncated, _ = self.env.step(np.zeros((1, 2)))
         self.assertFalse(truncated)
 

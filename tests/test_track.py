@@ -170,6 +170,17 @@ class TestTrack(unittest.TestCase):
             self.assertAlmostEqual(x, x_, places=4)
             self.assertAlmostEqual(y, y_, places=4)
 
+    def test_frenet_to_cartesian_wraps_arc_length(self):
+        track = Track.from_track_name("Spielberg")
+        length = track.centerline.spline.s[-1]
+
+        np.testing.assert_allclose(
+            track.frenet_to_cartesian(length + 10.0, 0.2, 0.1), track.frenet_to_cartesian(10.0, 0.2, 0.1)
+        )
+        np.testing.assert_allclose(
+            track.frenet_to_cartesian(-5.0, 0.2, 0.1), track.frenet_to_cartesian(length - 5.0, 0.2, 0.1)
+        )
+
     def test_frenet_to_cartesian_to_frenet(self):
         track_name = "Spielberg"
         track = Track.from_track_name(track_name)

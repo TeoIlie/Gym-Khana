@@ -1,6 +1,6 @@
 import numpy as np
 
-from ..track import Raceline, Track
+from ..track import Raceline
 
 # Reset option columns in array order, also the dict-form keys. KS rows use the first 5, ST/STP/STD the first 7,
 # and STD with wheel speeds all 9.
@@ -131,64 +131,46 @@ def sample_around_pose(
     return np.array(poses)
 
 
-def frenet_to_states(track: Track, frenet_states: np.ndarray) -> np.ndarray:
-    """Convert a ``frenet_states`` array to a ``states`` array.
+def reset_option_to_array(option: str, value, widths: tuple[int, ...], num_agents: int) -> np.ndarray:
+    """Return a reset option, given as an array or a dict, as a new ``(num_agents, width)`` float array.
 
-    Args:
-        track: Track whose active centerline is the Frenet frame.
-        frenet_states: ``(num_agents, n)`` array with columns ``RESET_COLUMNS["frenet_states"]``. ``s`` wraps to
-            one lap; ``ey`` is positive to the left.
-
-    Returns:
-        A copy with the ``POSE_COLUMNS`` converted from ``s, ey, ephi`` to ``x, y, yaw``.
-    """
-    states = np.array(frenet_states, dtype=float)  # copy, so the input is not mutated
-    length = track.centerline.spline.s[-1]
-    for row in states:
-        s, ey, ephi = row[POSE_COLUMNS]
-        # calc_position does not wrap s, so fold it into one lap
-        row[POSE_COLUMNS] = track.frenet_to_cartesian(s % length, ey=ey, ephi=ephi)
-    return states
-
-
-def reset_dict_to_array(option: str, values: dict, widths: tuple[int, ...], num_agents: int) -> np.ndarray:
-    """Convert a reset option's dict form to a ``(num_agents, width)`` array.
-
-    Missing columns are 0. The width is the narrowest of ``widths`` covering the given keys, so leaving out
+    A dict is keyed by column name (``RESET_COLUMNS[option]``), each value a scalar shared by all agents or one value
+    per agent, and columns left out are 0. Its row is the narrowest of ``widths`` that holds its keys, so leaving out
     ``omega_f, omega_r`` gives a 7-wide row whose wheel speeds STD derives from ``v``.
 
     Args:
         option: ``"poses"``, ``"states"``, or ``"frenet_states"``.
-        values: Column name to a scalar (shared by all agents) or ``num_agents`` values.
+        value: Array-like of shape ``(num_agents, width)``, or a dict keyed by column name.
         widths: Row widths the model accepts.
         num_agents: Number of rows.
 
     Raises:
-        ValueError: On unknown, missing, or unsupported keys, half-given wheel speeds, or a wrong-length value.
+        ValueError: On an array of the wrong shape, or a dict with unknown, missing, or unsupported keys.
     """
+    if not isinstance(value, dict):
+        array = np.array(value, dtype=float)  # copy, so the caller's array is never modified
+        if array.ndim != 2 or array.shape[0] != num_agents or array.shape[1] not in widths:
+            shapes = " or ".join(f"({num_agents}, {w})" for w in widths)
+            raise ValueError(
+                f"'{option}' must be a dict keyed by column name, or an array of shape {shapes}; got {array.shape}."
+            )
+        return array
+
     columns = RESET_COLUMNS[option]
-    index = {name: i for i, name in enumerate(columns)}
-    unknown = values.keys() - index.keys()
+    unknown = value.keys() - set(columns)
     if unknown:
         raise ValueError(f"Unknown '{option}' keys {sorted(unknown)}; valid keys are {list(columns)}.")
-    missing = RESET_REQUIRED[option] - values.keys()
+    missing = RESET_REQUIRED[option] - value.keys()
     if missing:
-        raise ValueError(f"'{option}' needs {sorted(missing)}; other keys default to 0. Valid keys: {list(columns)}.")
-    if ("omega_f" in values) != ("omega_r" in values):
-        raise ValueError(f"'{option}' needs omega_f and omega_r together, or neither to derive them from v.")
+        raise ValueError(f"'{option}' needs {sorted(missing)}; other keys default to 0.")
 
-    min_width = max(index[key] for key in values) + 1
-    width = min((w for w in widths if w >= min_width), default=None)
+    needed = max(columns.index(key) for key in value) + 1
+    width = min((w for w in widths if w >= needed), default=None)
     if width is None:
-        too_wide = [key for key in values if index[key] >= max(widths)]
-        raise ValueError(f"'{option}' keys {too_wide} are not supported by this model (row widths {widths}).")
+        unsupported = [key for key in value if columns.index(key) >= max(widths)]
+        raise ValueError(f"'{option}' keys {unsupported} are not supported by this model (row widths {widths}).")
 
     array = np.zeros((num_agents, width))
-    for key, value in values.items():
-        try:
-            array[:, index[key]] = value  # broadcasts a scalar, length-checks a sequence
-        except (ValueError, TypeError) as ex:
-            raise ValueError(
-                f"'{option}' key {key!r} must be a scalar or have num_agents={num_agents} values, got {value!r}."
-            ) from ex
+    for key, column in value.items():
+        array[:, columns.index(key)] = column
     return array

@@ -42,7 +42,7 @@ from .integrator import IntegratorType
 from .observation import observation_factory
 from .params import load_params
 from .rendering import make_renderer
-from .reset import POSE_COLUMNS, RESET_COLUMNS, frenet_to_states, make_reset_fn, reset_dict_to_array
+from .reset import POSE_COLUMNS, RESET_COLUMNS, make_reset_fn, reset_option_to_array
 from .track import Track
 from .utils import deep_update
 
@@ -1155,69 +1155,42 @@ class GKEnv(gym.Env):
 
         return obs, reward, terminated, truncated, info
 
-    def _reset_option(self, options) -> tuple[str | None, dict | np.ndarray | None]:
-        """Return the ``(option, value)`` start in ``options``, a sampled recovery start, or ``(None, None)``."""
-        options = options or {}
-        given = {option: options[option] for option in RESET_COLUMNS if options.get(option) is not None}
-        if len(given) > 1:
-            raise ValueError(f"Provide at most one of {list(RESET_COLUMNS)} in reset options, got {list(given)}.")
-        if given:
-            return next(iter(given.items()))
-        if self.training_mode == "recover":
-            return "frenet_states", self._sample_recovery_start()
-        return None, None
-
-    def _reset_option_array(self, option: str, value) -> np.ndarray:
-        """Return a reset option value as a checked ``(num_agents, width)`` array, converting dicts."""
-        widths = (3,) if option == "poses" else self.model.user_state_lens()  # raises its own error for MB
-        if isinstance(value, dict):
-            return reset_dict_to_array(option, value, widths, self.num_agents)
-        if not (
-            isinstance(value, np.ndarray)
-            and value.ndim == 2
-            and value.shape[0] == self.num_agents
-            and value.shape[1] in widths
-        ):
-            shapes = " or ".join(f"(num_agents={self.num_agents}, {n})" for n in widths)
-            got = value.shape if isinstance(value, np.ndarray) else type(value).__name__
-            raise ValueError(
-                f"'{option}' must be a dict keyed by column name, or a numpy array of shape {shapes} "
-                f"for model {self.model.name}; got {got}."
-            )
-        return value
-
-    def _reset_poses_and_states(self, options) -> tuple[np.ndarray, np.ndarray | None]:
+    def _start_poses_and_states(self, options) -> tuple[np.ndarray, np.ndarray | None]:
         """Return the start ``(poses, states)`` for :meth:`reset`; ``states`` is None for a pose-only start."""
-        option, value = self._reset_option(options)
-        if option is None:
+        starts = {key: value for key, value in (options or {}).items() if key in RESET_COLUMNS}
+        if len(starts) > 1:
+            raise ValueError(f"Provide at most one of {list(RESET_COLUMNS)} in reset options, got {list(starts)}.")
+        if not starts and self.training_mode == "recover":
+            starts = {"frenet_states": self._sample_recovery_start()}
+        if not starts:
             poses = self.reset_fn.sample()
             assert poses.shape == (self.num_agents, 3), "reset_fn must sample (num_agents, 3) poses"
             return poses, None
 
-        array = self._reset_option_array(option, value)
-        if option == "poses":
+        [(key, value)] = starts.items()
+        widths = (3,) if key == "poses" else self.model.user_state_lens()  # raises its own error for MB
+        array = reset_option_to_array(key, value, widths, self.num_agents)
+        if key == "poses":
             return array, None
-        states = frenet_to_states(self.track, array) if option == "frenet_states" else array
-        return states[:, POSE_COLUMNS], states
+        if key == "frenet_states":
+            for row in array:  # convert the pose columns from s, ey, ephi to x, y, yaw
+                row[POSE_COLUMNS] = self.track.frenet_to_cartesian(*row[POSE_COLUMNS])
+        return array[:, POSE_COLUMNS], array
 
     def reset(self, seed=None, options=None):
         """Reset the environment and return an initial observation.
 
         Args:
             seed: Random seed for reproducibility.
-            options: Optional dict with at most one of the start keys below;
-                a key set to None is ignored. Each start is a numpy array or a
-                dict keyed by column name
-                (:data:`~gymkhana.envs.reset.RESET_COLUMNS`). In the dict form,
-                keys not in :data:`~gymkhana.envs.reset.RESET_REQUIRED` default
-                to 0, and each value is a scalar shared by all agents or one
-                value per agent.
+            options: Optional dict with at most one of the start keys below,
+                each an array with one row per agent or a dict keyed by column
+                name (:data:`~gymkhana.envs.reset.RESET_COLUMNS`). See
+                ``docs/configuration.rst`` (Reset options) for the dict rules.
 
-                - ``"poses"``: ``(num_agents, 3)``, ``[x, y, yaw]``.
-                - ``"states"``: ``(num_agents, n)``, ``n`` per
+                - ``"poses"``: ``[x, y, yaw]`` rows.
+                - ``"states"``: model-width rows, see
                   :meth:`~gymkhana.envs.dynamic_models.DynamicModel.user_state_lens`
-                  (not MB). A dict without ``omega_f, omega_r`` derives them
-                  from ``v``.
+                  (not MB).
                 - ``"frenet_states"``: as ``"states"``, but columns 0, 1, 4 are
                   ``s, ey, ephi`` on the centerline active after the reset.
 
@@ -1229,8 +1202,7 @@ class GKEnv(gym.Env):
 
         Raises:
             ValueError: If more than one start key is given, a start is
-                malformed or has columns the model lacks, or, in recover mode,
-                the start is past ``recovery_s_max``.
+                malformed, or, in recover mode, the start is past ``recovery_s_max``.
         """
         if seed is not None:
             np.random.seed(seed=seed)
@@ -1270,7 +1242,7 @@ class GKEnv(gym.Env):
         self.current_step = 0
 
         # after set_direction, so frenet starts use the active centerline
-        poses, states = self._reset_poses_and_states(options)
+        poses, states = self._start_poses_and_states(options)
 
         # start arc lengths, for the first-step reward and the recovery check
         self.last_s = [self.track.cartesian_to_frenet(x, y, yaw, use_raceline=False)[0] for x, y, yaw in poses]

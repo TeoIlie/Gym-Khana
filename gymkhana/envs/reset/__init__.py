@@ -4,13 +4,7 @@ from ..track import Track
 from .map_reset import AllMapResetFn
 from .masked_reset import AllTrackResetFn, GridResetFn
 from .reset_fn import ResetFn
-from .reset_utils import (  # noqa: F401
-    POSE_COLUMNS,
-    RESET_COLUMNS,
-    RESET_REQUIRED,
-    frenet_to_states,
-    reset_dict_to_array,
-)
+from .reset_utils import POSE_COLUMNS, RESET_COLUMNS, RESET_REQUIRED, reset_option_to_array  # noqa: F401
 
 
 def make_reset_fn(type: str | None, track: Track, num_agents: int, **kwargs) -> ResetFn:

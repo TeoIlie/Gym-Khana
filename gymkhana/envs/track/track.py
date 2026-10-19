@@ -344,7 +344,7 @@ class Track:
         """Convert Frenet coordinates to Cartesian.
 
         Args:
-            s: Arc length distance along the centerline/raceline (meters).
+            s: Arc length distance along the centerline/raceline (meters); wraps around the lap.
             ey: Lateral deviation from the reference line (meters).
             ephi: Heading deviation (vehicle yaw minus track yaw, radians).
             use_raceline: If True, convert relative to raceline; else centerline.
@@ -353,6 +353,8 @@ class Track:
             Tuple ``(x, y, psi)`` — Cartesian position and yaw angle.
         """
         line = self.raceline if use_raceline else self.centerline
+        # the spline does not wrap s, so fold it into one lap
+        s = s % line.spline.s[-1]
         x, y = line.spline.calc_position(s)
         psi = line.spline.calc_yaw(s)
 
