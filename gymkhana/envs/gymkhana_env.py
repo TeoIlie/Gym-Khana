@@ -219,7 +219,7 @@ class GKEnv(gym.Env):
                         "Recovery mode requires Frenet-based boundary checking (predictive_collision=False)."
                     )
 
-                # recovery starts set yaw rate and slip, which KS and MB lack
+                # recovery starts are full states with yaw rate and slip: KS lacks them, and MB has no full-state reset
                 if self.model not in (DynamicModel.ST, DynamicModel.STP, DynamicModel.STD):
                     raise ValueError(f"Recovery mode requires the ST, STP, or STD model, got {self.model.name}.")
 

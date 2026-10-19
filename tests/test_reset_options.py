@@ -197,3 +197,9 @@ def test_errors_surface_through_reset(env):
         env.reset(options={"frenet_states": {"s": 0.0, "yaw": 0.0}})
     with pytest.raises(ValueError, match=r"'frenet_states' must be a dict keyed by column name, or an array of shape"):
         env.reset(options={"frenet_states": np.zeros((1, 6))})
+
+
+@pytest.mark.parametrize("key", ["poses", "states", "frenet_states"])
+def test_none_option_rejected(env, key):
+    with pytest.raises(ValueError, match=f"'{key}' is None; leave it out of the reset options"):
+        env.reset(options={key: None})

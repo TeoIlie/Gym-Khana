@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - **`ObsMinMaxSnapshotCallback` logs via SB3 logger**: bounds-violation metrics now go through `self.logger.record` + `dump` instead of direct `wandb.log`, aligning steps with PPO's own writes.
 - **Per-step Frenet projection cache**: `cartesian_to_frenet` was called 2–3× per env step from independent sites (observation, boundary check, recovery success, reward, done). Now projected once per agent in `GKEnv._update_frenet_cache` immediately after `sim.step`, and all consumers read `(s, ey, ephi)` from `self._frenet_cache`. Measured **~20% end-to-end speedup** (3.03 → 2.44 ms/step) with `observation.observe` cost halved (647 → 325 µs) on the drift training config. Behaviour preserved — cached values are identical to the previous independent recomputations.
+- **`None` reset options raise**: `env.reset(options={"poses": None})` previously fell back to a random start; it now raises a `ValueError`, as `"states": None` already did, and so does `"frenet_states": None`. Leave the key out of `options` for the default start (random, or the sampled recovery start in recover mode).
 
 ### Fixed
 - **`Track.frenet_to_cartesian` wraps `s` around the lap**: an arc length below 0 or past the lap length now maps to the matching point on the track, instead of a wrong position extrapolated from the spline.

@@ -145,8 +145,10 @@ def reset_option_to_array(option: str, value, widths: tuple[int, ...], num_agent
         num_agents: Number of rows.
 
     Raises:
-        ValueError: On an array of the wrong shape, or a dict with unknown, missing, or unsupported keys.
+        ValueError: On None, an array of the wrong shape, or a dict with unknown, missing, or unsupported keys.
     """
+    if value is None:
+        raise ValueError(f"'{option}' is None; leave it out of the reset options for the default start.")
     if not isinstance(value, dict):
         array = np.array(value, dtype=float)  # copy, so the caller's array is never modified
         if array.ndim != 2 or array.shape[0] != num_agents or array.shape[1] not in widths:
