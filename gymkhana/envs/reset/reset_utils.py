@@ -135,8 +135,8 @@ def reset_option_to_array(option: str, value, widths: tuple[int, ...], num_agent
     """Return a reset option, given as an array or a dict, as a new ``(num_agents, width)`` float array.
 
     A dict is keyed by column name (``RESET_COLUMNS[option]``), each value a scalar shared by all agents or one value
-    per agent, and columns left out are 0. Its row is the narrowest of ``widths`` that holds its keys, so leaving out
-    ``omega_f, omega_r`` gives a 7-wide row whose wheel speeds STD derives from ``v``.
+    per agent, and columns left out are 0. Its row is the model's narrowest width, or its widest when ``omega_f`` or
+    ``omega_r`` is given, so leaving them out gives a 7-wide row whose wheel speeds STD derives from ``v``.
 
     Args:
         option: ``"poses"``, ``"states"``, or ``"frenet_states"``.
@@ -166,10 +166,11 @@ def reset_option_to_array(option: str, value, widths: tuple[int, ...], num_agent
     if missing:
         raise ValueError(f"'{option}' needs {sorted(missing)}; other keys default to 0.")
 
-    needed = max(columns.index(key) for key in value) + 1
-    width = min((w for w in widths if w >= needed), default=None)
-    if width is None:
-        unsupported = [key for key in value if columns.index(key) >= max(widths)]
+    gives_wheel_speeds = "omega_f" in value or "omega_r" in value
+    # STD derives the wheel speeds from v in a 7-wide row; giving them needs the 9-wide row
+    width = max(widths) if gives_wheel_speeds else min(widths)
+    unsupported = [key for key in value if columns.index(key) >= width]
+    if unsupported:
         raise ValueError(f"'{option}' keys {unsupported} are not supported by this model (row widths {widths}).")
 
     array = np.zeros((num_agents, width))
