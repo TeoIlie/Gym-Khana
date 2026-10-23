@@ -178,7 +178,7 @@ Vehicles can be initialized at specific configurations via ``env.reset(options=.
                      [x2, y2, yaw2]])
    env.reset(options={"poses": poses})
 
-**States** — reset agents to a full 7-d state (only for ``model='std'``):
+**States** — reset agents to a full 7-d state (``st``, ``stp``, and ``std`` models; ``ks`` takes the first 5 elements):
 
 .. code:: python
 
@@ -197,7 +197,52 @@ For the STD model an explicit 9-element row is also accepted, in which case the 
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]])
    env.reset(options={"states": states})
 
-Only one of ``poses`` or ``states`` can be used per reset call. To use Frenet coordinates, convert first using ``frenet_to_cartesian()`` in ``gymkhana/envs/track/track.py``.
+**Frenet states** — the same array as ``states`` (same shape, widths, and column order), except the pose columns 0, 1, 4 are Frenet coordinates on the centerline instead of ``[x, y, yaw]``: arc length ``s``, lateral offset ``ey`` (positive to the left), and heading offset ``ephi`` from the track. Use it to start cars at a point on the track without converting the pose by hand:
+
+.. code:: python
+
+   # [s, ey, delta, v, ephi, yaw_rate, slip_angle]
+   frenet_states = np.array([[s, ey, delta, v, ephi, yaw_rate, slip_angle]])
+   env.reset(options={"frenet_states": frenet_states})
+
+   # race start: on the start line at 4 m/s (dict form, see below)
+   env.reset(options={"frenet_states": {"s": 0.0, "v": 4.0}})
+
+   # recovery start (training_mode="recover") at recovery_s_init, with yaw rate and sideslip
+   s0 = env.unwrapped.recovery_s_init
+   env.reset(options={"frenet_states": {"s": s0, "v": 4.0, "ephi": 0.1, "yaw_rate": 2.0, "slip_angle": 0.5}})
+
+Every width ``states`` accepts works the same way: 5-wide ``[s, ey, delta, v, ephi]`` for ``ks``, and the 9-wide STD row with wheel speeds. Multiple agents take one row each. ``s`` wraps around the lap, so negative values and values past the finish line are valid. The pose is built on the centerline that is active after the reset, so with ``track_direction="random"`` it follows the direction drawn for that episode. In recover mode, any start past ``recovery_s_max`` (with ``poses``, ``states``, or ``frenet_states``) raises a ``ValueError``, since the episode would be truncated on its first step.
+
+**Dict form** — each of the three options also accepts a dict keyed by column name, so you only write the values you care about and do not need to know the column order. Values left out are 0, except the required ones below:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Option
+     - Columns (array order and dict keys)
+     - Required in the dict
+   * - ``poses``
+     - ``x, y, yaw``
+     - all
+   * - ``states``
+     - ``x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r``
+     - ``x, y, yaw``
+   * - ``frenet_states``
+     - ``s, ey, delta, v, ephi, yaw_rate, slip_angle, omega_f, omega_r``
+     - ``s``
+
+.. code:: python
+
+   env.reset(options={"states": {"x": x, "y": y, "yaw": yaw, "v": 4.0}})
+   env.reset(options={"frenet_states": {"s": 96.0, "v": 4.0, "yaw_rate": 2.0, "slip_angle": 0.5}})
+
+   # multiple agents: a scalar applies to every agent, a sequence gives one value per agent
+   env.reset(options={"frenet_states": {"s": [10.0, 20.0], "ey": [0.3, -0.3], "v": 3.0}})
+
+The env builds the narrowest row the model accepts: 5-wide for ``ks``, 7-wide for ``st``, ``stp``, and ``std``. Leaving out ``omega_f`` and ``omega_r`` lets STD derive them from ``v``; give both to set them. Unknown keys, missing required keys, and keys the model does not have (``yaw_rate`` on ``ks``, wheel speeds on ``st``) raise a ``ValueError``, so a typo or a Cartesian key in ``frenet_states`` cannot be silently ignored. Use the dict form for starts you write by hand, and arrays for computed or recorded states.
+
+Only one of ``poses``, ``states``, or ``frenet_states`` can be used per reset call.
 
 Debugging and visualization
 ---------------------------
@@ -217,7 +262,7 @@ Debugging and visualization
        'instability_slip_bound': 1.5708,          # |slip| bound used by the sanity check (default pi/2 rad)
    }
 
-Debug with breakpoints by looping through environment steps (see ``tests/drift_debug.py``).
+Debug with breakpoints by looping through environment steps (see ``examples/drift_debug.py``).
 
 Rendering configuration
 ^^^^^^^^^^^^^^^^^^^^^^^

@@ -25,19 +25,26 @@ The simulator models realistic vehicle dynamics, sensor data (LiDAR), and racing
 
 ### Installation
 ```bash
-# With pip (recommended for this project)
-pip install -e .
-
-# Or with poetry
+# With poetry (recommended for this project)
 poetry install
 source $(poetry env info -p)/bin/activate
+
+# Or with pip
+pip install -e .
 ```
 
 ### Virtual Environment
-This project uses a virtual environment at `rl_env/`. Always activate it before running commands:
+This project uses an in-project virtual environment at `.venv/` (from the tracked `poetry.toml`).
+Always activate it before running commands:
 ```bash
-source rl_env/bin/activate
+source .venv/bin/activate
 ```
+The tracked `mise.toml` pins Python 3.12; if the system `python3` is outside `>=3.10,<3.13`,
+run `mise install` before `poetry install --all-groups`.
+
+Note that some versions and older checkouts of this repo use `rl_env/` as the virtual environment
+name instead of `.venv/`. If `.venv/` is absent, check for `rl_env/` and activate that
+(`source rl_env/bin/activate`), or run `poetry env info -p` to locate the active environment.
 
 ### Testing
 Run all tests:
@@ -99,6 +106,12 @@ Configuration (`pyproject.toml` under `[tool.ruff]`):
 - Line length: 120 characters
 - Target: Python 3.10+
 - Lint rules: E (pycodestyle), F (pyflakes/unused imports), W (warnings), I (isort)
+──
+### Documenting Changes
+After implementing a user-facing feature, config option, behaviour change, or user-visible fix, run the
+`document-change` skill before reporting the work as done. It updates `CHANGELOG.md` `[Unreleased]`, the
+matching `docs/*.rst` page, and `README.md` for headline features. Skip it for pure refactors, tests, and
+internal-only changes.
 
 ## Architecture Overview
 
@@ -166,25 +179,47 @@ Configuration (`pyproject.toml` under `[tool.ruff]`):
 
 ## Important Configuration Options
 
-### Vehicle Models and Control
+### Choosing a config
+Never hand-write a full env config. Start from one of these and override only the keys you need:
+
+- **`drift_config(map=..., **overrides)`** (`gymkhana/presets.py`): the standard drift setup used for
+  training. Read the function for its current values.
+- **`train/config/env_config.py`**: `get_drift_test_config()`, `get_drift_train_config()`,
+  `get_recovery_test_config()`, `get_recovery_train_config()`. These are `drift_config` plus the experiment
+  settings in `gym_config.yaml` (map, track pool, track direction, debug renders; domain randomization for
+  train). They change whenever that YAML is edited for an experiment.
+- **`GKEnv.default_config()`**: the env's built-in defaults, which any key left out of a partial dict falls
+  back to. These are the original f1tenth defaults, not the drift setup.
+
+The `gymkhana-env` skill says which one to use for tests, prototypes, analysis, and training.
+
 ```python
-env = gym.make('gymkhana:gymkhana-v0', config={
-    'model': 'std',  # Use 'std' for drifting with PAC2002 tire model
-    'control_input': ['accl', 'steering_angle'],  # Order-independent; action array is always [steer, longitudinal]
-    'params': GKEnv.f1tenth_std_vehicle_params(),  # Drift parameters for 1/10 scale
-})
+from gymkhana import drift_config
+
+env = gym.make("gymkhana:gymkhana-v0", config=drift_config(map="Drift", track_direction="reverse"))
 ```
 
-### Observation Configuration
+### Starting the car in a specific state
+Use the `frenet_states` reset option (handled in `GKEnv.reset`) instead of converting a pose to Cartesian by hand.
+It is the `states` array with the pose columns 0, 1, 4 as `[s, ey, ephi]` on the active centerline. For hand-written
+starts, pass it (or `poses` / `states`) as a dict keyed by column name; values left out are 0:
+
 ```python
-config = {
-    'observation_config': {'type': 'drift'},  # or 'rl' for standard RL observations
-    'lookahead_n_points': 10,  # Number of lookahead points (default: 10)
-    'lookahead_ds': 0.3,  # Spacing between points in meters (default: 0.3m)
-    'normalize_obs': True,  # Enable observation normalization (only for 'drift' obs)
-    'normalize_act': True,  # Enable action normalization
-}
+obs, info = env.reset(options={"frenet_states": {"s": 96.0, "v": 4.0, "ephi": 0.1, "yaw_rate": 2.0, "slip_angle": 0.5}})
 ```
+
+The `gymkhana-env` skill covers the column names, required keys, and limits.
+
+### Frequently overridden keys
+- `model`: `ks`, `st`, `stp`, `mb`, or `std` (drift, PAC2002 tires).
+- `control_input`: order-independent; the action array is always `[steer, longitudinal]`.
+- `observation_config`: `{"type": ...}` with `drift_real`, `drift`, `rl`, `frenet_dynamic_state`, and others
+  (see `observation_factory`). Models trained before 2026-05-14 use `drift` with `accl` control.
+- `predictive_collision`: `True` for TTC collision checking, `False` for Frenet-based boundary checks.
+- `wall_deflection`: `False` treats track edges as boundaries, `True` as walls.
+- Debug rendering: `render_track_lines`, `render_lookahead_curvatures`, `debug_frenet_projection`. Pass
+  `render_mode="human"` to `gym.make`, not inside `config`.
+- `record_obs_min_max`: records observation min/max for tuning normalization bounds.
 
 The `drift_real_vref` observation type appends `raceline_vxs` — the raceline's precomputed
 velocity profile (`vx_mps` in `<map>_raceline.csv`) sampled ahead of the car in m/s, starting at
@@ -199,28 +234,9 @@ config = {
 }
 ```
 
-### Collision and Safety
-```python
-config = {
-    'predictive_collision': True,  # True for TTC collision checking, False for Frenet-based
-    'wall_deflection': False,  # False treats edges as boundaries, True as walls causing collision
-}
-```
+Debug with breakpoints by looping through environment steps (see `examples/drift_debug.py`).
 
-### Debugging and Visualization
-```python
-config = {
-    'render_mode': 'human',  # Enable visualization
-    'render_track_lines': True,  # Render centerline (green) and raceline (red)
-    'render_lookahead_curvatures': True,  # Visualize lookahead curvature points (yellow)
-    'debug_frenet_projection': True,  # Visualize Frenet coordinate accuracy
-    'record_obs_min_max': True,  # Record min/max observations for normalization tuning
-}
-```
-
-Debug with breakpoints by looping through environment steps (see `tests/drift_debug.py`).
-
-### Saving Frames
+### Saving Frames and Videos
 
 Press `P` in a render window to save the current frame under `figures/frames/` (gitignored), or call
 `env.unwrapped.save_frame(path=None, scale=None)` from a script. The pyqt6 renderer re-renders the window
@@ -233,6 +249,16 @@ config = {
     'render_config': {'screenshot_scale': 8, 'show_ctr_debug': False, 'show_info': False},
 }
 ```
+
+Press `R` to start recording a video to `figures/videos/` (gitignored), and press `R` again to stop. The
+window title shows `● REC` while recording. You can also pass `--record` to `train/ppo_race.py` /
+`train/ppo_recover.py` in modes `e`, `d`, `x` to record the whole evaluation episode, or call
+`env.unwrapped.start_recording(path=None)` / `stop_recording()` from a script. Frames are sampled in sim time
+at `video_fps` (`rendering.yaml`, default 30), so playback is real time in both `human` and `human_fast`
+modes, and one video continues across episode resets. `video_scale` (default 1) supersamples like
+`screenshot_scale` (pyqt6 only; values above 2 slow the sim). The mp4 (`mp4v` codec) is only playable once
+recording stops: press `R`, let the episode end, or call `env.close()`. The pyqt6 renderer makes Ctrl+C kill
+the process immediately, so a recording still in progress is lost.
 
 ## Branches and Fork History
 

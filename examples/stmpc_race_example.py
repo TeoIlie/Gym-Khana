@@ -1,7 +1,6 @@
 """Runner script for the Single Track MPC controller on the F1TENTH gym (race mode)."""
 
 import gymnasium as gym
-import numpy as np
 from controllers.mpc.gym_bridge import STMPCGymBridge
 
 from examples.examples_utils import display_frenet_dynamic_state_obs
@@ -27,13 +26,8 @@ def main():
 
     bridge = STMPCGymBridge(env, ref_speed=REF_SPEED)
 
-    # Build initial state
-    # State format: [x, y, delta, v, yaw, yaw_rate, slip_angle]
-    track = env.unwrapped.track
-    x, y, yaw = track.frenet_to_cartesian(0, ey=0, ephi=0)
-    init_states = np.array([[x, y, 0.0, REF_SPEED, yaw, 0.0, 0.0]])
-
-    obs, info = env.reset(options={"states": init_states})
+    start = {"frenet_states": {"s": 0.0, "v": REF_SPEED}}  # start line at REF_SPEED
+    obs, info = env.reset(options=start)
     bridge.init_from_obs(obs)
 
     env.render()
@@ -46,7 +40,7 @@ def main():
 
         if done or truncated:
             print(f"Episode ended at step {step} (recovered={info.get('recovered', False)})")
-            obs, info = env.reset(options={"states": init_states})
+            obs, info = env.reset(options=start)
             bridge.init_from_obs(obs)
 
     print("Done")

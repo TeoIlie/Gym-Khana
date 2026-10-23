@@ -2,6 +2,24 @@ import numpy as np
 
 from ..track import Raceline
 
+# Reset option columns in array order, also the dict-form keys. KS rows use the first 5, ST/STP/STD the first 7,
+# and STD with wheel speeds all 9.
+RESET_COLUMNS = {
+    "poses": ("x", "y", "yaw"),
+    "states": ("x", "y", "delta", "v", "yaw", "yaw_rate", "slip_angle", "omega_f", "omega_r"),
+    "frenet_states": ("s", "ey", "delta", "v", "ephi", "yaw_rate", "slip_angle", "omega_f", "omega_r"),
+}
+
+# Dict-form keys with no natural zero; all others default to 0
+RESET_REQUIRED = {
+    "poses": {"x", "y", "yaw"},
+    "states": {"x", "y", "yaw"},
+    "frenet_states": {"s"},
+}
+
+# Columns of a states / frenet_states row that hold the pose: x, y, yaw / s, ey, ephi
+POSE_COLUMNS = [0, 1, 4]
+
 
 def sample_around_waypoint(
     reference_line: Raceline,
@@ -111,3 +129,51 @@ def sample_around_pose(
         current_pose = np.array([x, y, theta])
 
     return np.array(poses)
+
+
+def reset_option_to_array(option: str, value, widths: tuple[int, ...], num_agents: int) -> np.ndarray:
+    """Return a reset option, given as an array or a dict, as a new ``(num_agents, width)`` float array.
+
+    A dict is keyed by column name (``RESET_COLUMNS[option]``), each value a scalar shared by all agents or one value
+    per agent, and columns left out are 0. Its row is the model's narrowest width, or its widest when ``omega_f`` or
+    ``omega_r`` is given, so leaving them out gives a 7-wide row whose wheel speeds STD derives from ``v``.
+
+    Args:
+        option: ``"poses"``, ``"states"``, or ``"frenet_states"``.
+        value: Array-like of shape ``(num_agents, width)``, or a dict keyed by column name.
+        widths: Row widths the model accepts.
+        num_agents: Number of rows.
+
+    Raises:
+        ValueError: On None, an array of the wrong shape, or a dict with unknown, missing, or unsupported keys.
+    """
+    if value is None:
+        raise ValueError(f"'{option}' is None; leave it out of the reset options for the default start.")
+    if not isinstance(value, dict):
+        array = np.array(value, dtype=float)  # copy, so the caller's array is never modified
+        if array.ndim != 2 or array.shape[0] != num_agents or array.shape[1] not in widths:
+            shapes = " or ".join(f"({num_agents}, {w})" for w in widths)
+            raise ValueError(
+                f"'{option}' must be a dict keyed by column name, or an array of shape {shapes}; got {array.shape}."
+            )
+        return array
+
+    columns = RESET_COLUMNS[option]
+    unknown = value.keys() - set(columns)
+    if unknown:
+        raise ValueError(f"Unknown '{option}' keys {sorted(unknown)}; valid keys are {list(columns)}.")
+    missing = RESET_REQUIRED[option] - value.keys()
+    if missing:
+        raise ValueError(f"'{option}' needs {sorted(missing)}; other keys default to 0.")
+
+    gives_wheel_speeds = "omega_f" in value or "omega_r" in value
+    # STD derives the wheel speeds from v in a 7-wide row; giving them needs the 9-wide row
+    width = max(widths) if gives_wheel_speeds else min(widths)
+    unsupported = [key for key in value if columns.index(key) >= width]
+    if unsupported:
+        raise ValueError(f"'{option}' keys {unsupported} are not supported by this model (row widths {widths}).")
+
+    array = np.zeros((num_agents, width))
+    for key, column in value.items():
+        array[:, columns.index(key)] = column
+    return array

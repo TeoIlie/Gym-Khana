@@ -47,29 +47,9 @@ def reset_at_beta_r(eval_env, beta_deg: float, r_deg: float):
     Returns:
         Initial observation
     """
-    # Convert degrees to radians for internal state representation
-    beta_rad = np.deg2rad(beta_deg)
-    r_rad = np.deg2rad(r_deg)
-
-    # Get Cartesian position from Frenet coordinates
-    x, y, yaw = eval_env.unwrapped.track.frenet_to_cartesian(S, ey=0, ephi=0)
-
-    init_state = np.array(
-        [
-            [
-                x,  # x position (Cartesian coordinates)
-                y,  # y position (Cartesian coordinates)
-                0.0,  # delta (steering angle) [rad]
-                TARGET_SPEED,  # v (velocity) [m/s]
-                yaw,  # yaw angle (Cartesian orientation) [rad]
-                r_rad,  # yaw_rate [rad/s]
-                beta_rad,  # slip_angle [rad]
-            ]
-        ]
-    )
-
     np.random.seed()
-    obs, _ = eval_env.reset(options={"states": init_state})
+    frenet_states = {"s": S, "v": TARGET_SPEED, "yaw_rate": np.deg2rad(r_deg), "slip_angle": np.deg2rad(beta_deg)}
+    obs, _ = eval_env.reset(options={"frenet_states": frenet_states})
 
     return obs
 
