@@ -37,7 +37,7 @@ RACELINE_VX_DS = 0.4  # Spacing between velocity samples [m]
 A_BRAKE = 5.0  # Deceleration assumed by the braking envelope [m/s^2], below a_max = 7.36
 SPEED_SCALE = 0.5  # Derate the optimizer's profile toward the STD tire model's real limits
 
-TARGET_SPEED = 2.0  # m/s
+TARGET_SPEED = 1.5  # m/s
 
 # config constants
 LOOKAHEAD_N_POINTS = 10

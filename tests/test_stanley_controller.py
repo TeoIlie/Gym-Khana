@@ -39,7 +39,7 @@ def test_stanley_preset_is_previous_controller():
     controller = StanleyController(**STANLEY_PRESETS["stanley"])
 
     assert (controller.k, controller.k_soft, controller.k_heading) == (0.1, 0.1, 1.0)
-    assert controller.compute_speed(DRIFT_REAL_PART) == TARGET_SPEED == 2.0
+    assert controller.compute_speed(DRIFT_REAL_PART) == TARGET_SPEED == 1.5
 
 
 def test_race_preset_follows_raceline_speed():

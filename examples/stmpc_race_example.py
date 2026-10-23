@@ -6,7 +6,7 @@ from controllers.mpc.gym_bridge import STMPCGymBridge
 from examples.examples_utils import display_frenet_dynamic_state_obs
 from train.config.env_config import get_drift_test_config, get_env_id
 
-REF_SPEED = 4.0
+REF_SPEED = 1.5
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
     config["observation_config"] = {"type": "frenet_dynamic_state"}
     config["normalize_act"] = False
     config["normalize_obs"] = False
-    config["track_direction"] = "normal"
+    config["track_direction"] = "reverse"
 
     env = gym.make(
         get_env_id(),
@@ -26,7 +26,7 @@ def main():
 
     bridge = STMPCGymBridge(env, ref_speed=REF_SPEED)
 
-    start = {"frenet_states": {"s": 0.0, "v": REF_SPEED}}  # start line at REF_SPEED
+    start = {"frenet_states": {"s": 10.0, "v": REF_SPEED}}  # start line at REF_SPEED
     obs, info = env.reset(options=start)
     bridge.init_from_obs(obs)
 
