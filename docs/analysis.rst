@@ -35,6 +35,18 @@ Scripts in ``examples/analysis/`` provide tools for evaluating trained policies 
 ``beta_r_avg_plot.py``
    Evaluates recovery capability across a grid of initial (beta, r, velocity, yaw) conditions. Generates heatmaps showing recovery success rates per state for a given controller. Supports multiple controller types via ``--controller_type`` (``learned``, ``stanley``, ``stmpc``, ``steer``) and saves comparison metrics against a Stanley baseline.
 
+``race_metrics.py``
+   Runs a controller for ``--laps`` laps and reports per-lap, average, and best lap time, the number of
+   resets, and peak ``v_x``, ``|v_y|``, and ``|beta|`` over timed laps. Laps are detected from the Frenet
+   arc length wrapping at the start/finish line, so timing does not depend on the reset pose. Every reset
+   is a rolling start on the start line, and the out-lap is never timed. Supports ``--controller_type``
+   ``learned`` (with ``--run_id``), ``stanley_race``, ``stanley``, ``steer``, and
+   ``stmpc``, plus ``--map``, ``--track_direction``, and ``--render``:
+
+   .. code:: bash
+
+      python examples/analysis/race_metrics.py --controller_type stanley_race --laps 10
+
 ``run_all_beta_r.sh``
    Batch script that runs ``beta_r_avg_plot.py`` for multiple learned controller configurations (drift and recover models) to systematically compare their recovery performance.
 

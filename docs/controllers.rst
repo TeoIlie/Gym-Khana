@@ -42,6 +42,23 @@ Three steering controllers are provided, all operating on Frenet-frame observati
 
       delta = k_heading * theta_e + arctan(k * e / (|v| + k_soft))
 
+   By default it tracks the centerline at a constant ``target_speed``. Set
+   ``frenet_reference="raceline"`` to track the raceline instead, which also follows the raceline's
+   velocity profile from the ``drift_real_vref`` observation (see :doc:`configuration`) in place of
+   a constant speed. ``create_controller`` offers two variants,
+   whose gains are defined in ``STANLEY_PRESETS``:
+
+   - ``"stanley"``: centerline, gentle gains (``k=0.1``, ``k_heading=1.0``), constant speed. The
+     baseline for the recovery analysis.
+   - ``"stanley_race"``: racing gains (``k=2.0``, ``k_heading=2.0``) on the raceline, with raceline speed tracking. Requires a map
+     that ships a ``<map>_raceline.csv``.
+
+   .. code:: python
+
+      from examples.controllers import create_controller
+
+      controller = create_controller("stanley_race", map="Drift")
+
 MPC Controllers
 ---------------
 

@@ -113,8 +113,27 @@ Observation configuration
        'normalize_obs': True,                     # Enable observation normalization (only 'drift' obs)
    }
 
+Frenet reference line
+^^^^^^^^^^^^^^^^^^^^^
+
+Vector observation types measure ``frenet_u`` (heading error) and ``frenet_n`` (lateral
+offset) against the centerline by default. Set ``frenet_reference: 'raceline'`` to measure
+them against the raceline instead, for controllers that track the raceline:
+
+.. code:: python
+
+   config = {
+       'observation_config': {'type': 'drift_real', 'frenet_reference': 'raceline'},
+   }
+
+Only these two features follow the reference line. Lookahead curvatures and widths, reward
+progress, boundary checks, and recovery success stay centerline-based. The map must ship a
+``<map>_raceline.csv``; otherwise the env raises a ``ValueError``. With ``normalize_obs``,
+the ``frenet_n`` bound is the full track width instead of half, since a raceline can sit
+close to one edge.
+
 Raceline velocity reference
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ``drift_real_vref`` observation type appends ``raceline_vxs``: the raceline's
 precomputed velocity profile (the ``vx_mps`` column of ``<map>_raceline.csv``) sampled

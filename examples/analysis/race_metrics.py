@@ -13,7 +13,7 @@ Usage — learned (PPO) controller:
     python examples/analysis/race_metrics.py --controller_type learned --run_id <wandb_run_id>
 
 Usage — classic baselines:
-    python examples/analysis/race_metrics.py --controller_type stanley
+    python examples/analysis/race_metrics.py --controller_type stanley_race
     python examples/analysis/race_metrics.py --controller_type stmpc
 
 The learned controller expects the model at outputs/downloads/<run_id>/model.zip; download
@@ -28,7 +28,7 @@ import os
 import gymnasium as gym
 import numpy as np
 
-from examples.controllers import TARGET_SPEED, create_controller
+from examples.controllers import create_controller
 from train.config.env_config import get_env_id
 from train.train_utils import get_output_dirs, print_header
 
@@ -40,8 +40,8 @@ CONTROLLER_TYPE = "learned"
 RUN_ID = "3u6p3rlt"
 DESC = "drift model - CW & CCW on track pool of [Drift_large, Drift_large_mirror], with `sparse_width_obs` = True, and 128 net_arch layer sizes"
 
-# CONTROLLER_TYPE = "stanley"
-# DESC = "stanley"
+# CONTROLLER_TYPE = "stanley_race"
+# DESC = "stanley_race"
 # RUN_ID = ""
 
 MAP = "Drift_mirror"
@@ -52,7 +52,12 @@ SEED = 42
 # Speed the car is launched at on every reset. A standing start leaves the tire model at near-zero
 # slip velocity, where steering produces almost no yaw, so the car ploughs straight off the track.
 # Launching rolling avoids that. Only affects the out-lap, which is never timed.
-INIT_SPEED = TARGET_SPEED
+INIT_SPEED = 1.5  # m/s
+
+# Every reset starts the car at the start/finish line (s=0), on the centerline, rolling. The s=0
+# placement only affects reproducibility: lap timing is anchored to `s`, so it would be correct from
+# a random spawn too.
+RESET_OPTIONS = {"frenet_states": {"s": 0.0, "v": INIT_SPEED}}
 
 # Give up rather than loop forever if the controller cannot string laps together.
 MAX_RESETS = 50
@@ -79,21 +84,6 @@ def build_env(controller, map_name, track_direction, render=False):
     return env
 
 
-def reset_at_start_line(env):
-    """Reset the car at the track's start/finish line (s=0), on the centerline, rolling.
-
-    Resets via ``states`` rather than ``poses``: a ``poses`` reset zeroes the whole state
-    vector apart from x/y/yaw, so the car would start from rest. The 7-wide STD user state
-    is ``[x, y, delta, v, yaw, r, beta]``.
-
-    The s=0 placement only affects reproducibility — lap timing is anchored to ``s``, so it
-    would be correct from a random spawn too.
-    """
-    x, y, yaw = env.unwrapped.track.frenet_to_cartesian(s=0, ey=0, ephi=0)
-    obs, _ = env.reset(options={"states": np.array([[x, y, 0.0, INIT_SPEED, yaw, 0.0, 0.0]])})
-    return obs
-
-
 def collect_lap_times(env, controller, n_laps, render=False):
     """Drive until ``n_laps`` complete laps have been timed.
 
@@ -106,7 +96,7 @@ def collect_lap_times(env, controller, n_laps, render=False):
     track_length = env.unwrapped.track.centerline.spline.s[-1]
     print(f"Track length: {track_length:.2f} m")
 
-    obs = reset_at_start_line(env)
+    obs, _ = env.reset(options=RESET_OPTIONS)
     controller.on_reset(obs)
 
     lap_times = []
@@ -139,7 +129,8 @@ def collect_lap_times(env, controller, n_laps, render=False):
         if not armed and s > 0.5 * track_length:
             armed = True
         elif armed and s_prev > 0.75 * track_length and s < 0.25 * track_length:
-            if lap_start_step is not None:
+            # A wrap on the step the car leaves the track is not a completed lap
+            if lap_start_step is not None and not done:
                 lap_times.append((step - lap_start_step) * dt)
                 timed_states.extend(lap_states)
                 print(f"  Lap {len(lap_times)}/{n_laps}: {lap_times[-1]:.3f} s")
@@ -155,7 +146,7 @@ def collect_lap_times(env, controller, n_laps, render=False):
                     "The controller cannot complete laps on this track."
                 )
             print(f"  Episode ended ({'terminated' if done else 'truncated'}) — discarding partial lap, resetting")
-            obs = reset_at_start_line(env)
+            obs, _ = env.reset(options=RESET_OPTIONS)
             controller.on_reset(obs)
             s_prev = env.unwrapped._frenet_cache[AGENT_IDX, 0]
             lap_start_step, armed = None, False
@@ -210,7 +201,9 @@ def save_metrics(lap_times, resets, peaks, output_path, controller_label="", map
 def parse_args():
     parser = argparse.ArgumentParser(description="Racing Lap-Time Metrics")
     parser.add_argument(
-        "--controller_type", default=CONTROLLER_TYPE, help="Controller type: 'learned', 'stanley', 'steer', 'stmpc'"
+        "--controller_type",
+        default=CONTROLLER_TYPE,
+        help="Controller type: 'learned', 'stanley_race', 'stanley', 'steer', 'stmpc'",
     )
     parser.add_argument("--run_id", default=RUN_ID, help="Wandb run ID for the learned model")
     parser.add_argument("--desc", default=None, help="Short description of the model")

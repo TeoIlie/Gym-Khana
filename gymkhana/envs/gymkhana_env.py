@@ -399,7 +399,7 @@ class GKEnv(gym.Env):
         obs_type = self.observation_config["type"]
 
         # Validate drift observation requires STD model
-        if obs_type in ("drift", "drift_real") and self.model != DynamicModel.STD:
+        if obs_type in ("drift", "drift_real", "drift_real_vref") and self.model != DynamicModel.STD:
             raise ValueError(
                 f"The '{obs_type}' observation type requires the single_track_drift (STD) model. "
                 f"Current model: {self.model}. "
@@ -454,15 +454,7 @@ class GKEnv(gym.Env):
         # truth. getattr default keeps dict-based observation types working unchanged.
         self._use_raceline_frenet = getattr(self.observation_type, "frenet_reference", "centerline") == "raceline"
 
-        # Track.__init__ aliases the raceline to the centerline when a map ships none, which would
-        # make frenet_reference="raceline" a silent no-op.
-        if self._use_raceline_frenet and self.track.raceline_regular is self.track.centerline_regular:
-            raise ValueError(
-                f"observation_config requested frenet_reference='raceline', but track "
-                f"'{getattr(self.track.spec, 'name', self.map)}' has no raceline "
-                f"(no <map>_raceline.csv found, so the raceline falls back to the centerline). "
-                f"Use a map with a raceline, or set frenet_reference='centerline'."
-            )
+        self._check_raceline(self.track, self.map)
 
         # Initialize observation min/max tracking if requested.
         if self.record_obs_min_max:
@@ -1357,8 +1349,24 @@ class GKEnv(gym.Env):
         Args:
             map_name: Name of the map.
         """
+        track = Track.from_track_name(map_name)
+        self._check_raceline(track, map_name)
         self.sim.set_map(map_name)
-        self.track = Track.from_track_name(map_name)
+        self.track = track
+
+    def _check_raceline(self, track, map_name: str):
+        """Raise if the observation needs a raceline that ``track`` does not have.
+
+        Track.__init__ aliases the raceline to the centerline when a map ships none, which would
+        make frenet_reference="raceline" a silent no-op.
+        """
+        if self._use_raceline_frenet and track.raceline_regular is track.centerline_regular:
+            raise ValueError(
+                f"observation_config requested frenet_reference='raceline', but track "
+                f"'{getattr(track.spec, 'name', map_name)}' has no raceline "
+                f"(no <map>_raceline.csv found, so the raceline falls back to the centerline). "
+                f"Use a map with a raceline, or set frenet_reference='centerline'."
+            )
 
     def update_params(self, params, index=-1):
         """Update vehicle parameters for the simulation.

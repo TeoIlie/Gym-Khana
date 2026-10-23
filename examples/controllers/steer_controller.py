@@ -1,5 +1,5 @@
 """
-Simple path-tracking controllers: PD on the centerline, Stanley on the raceline
+Simple path-tracking controllers: PD on the centerline, Stanley on the centerline or raceline
 """
 
 from typing import Any
@@ -17,20 +17,27 @@ FRENET_U_GAIN = 0.5  # Heading error gain
 BETA_GAIN = 1.0  # Sideslip angle gain
 R_GAIN = 0.5  # Yaw rate gain
 
-# Stanley controller constants
-K_STANLEY = 2.0  # Cross-track gain
-K_SOFT_STANLEY = 0.1  # Velocity softening constant [m/s]
-K_HEADING_STANLEY = 2.0  # Heading error gain
-STANLEY_FRENET_REFERENCE = "raceline"  # Stanley tracks the raceline; the PD controllers track the centerline
-STANLEY_OBS_TYPE = "drift_real_vref"  # drift_real plus the raceline velocity window
+# StanleyController arguments for each create_controller Stanley type.
+# k: cross-track gain, k_soft: velocity softening constant [m/s], k_heading: heading error gain
+STANLEY_PRESETS = {
+    # Centerline, constant speed: the recovery baseline
+    "stanley": {"k": 0.1, "k_soft": 0.1, "k_heading": 1.0},
+    # Raceline, following the raceline velocity profile
+    "stanley_race": {
+        "k": 2.0,
+        "k_soft": 0.1,
+        "k_heading": 2.0,
+        "frenet_reference": "raceline",
+    },
+}
 
 # Raceline speed tracking constants
 RACELINE_VX_N_POINTS = 15  # Velocity samples ahead (15 x 0.4m = 6.0m preview)
 RACELINE_VX_DS = 0.4  # Spacing between velocity samples [m]
 A_BRAKE = 5.0  # Deceleration assumed by the braking envelope [m/s^2], below a_max = 7.36
-SPEED_SCALE = 0.7  # Derate the optimizer's profile toward the STD tire model's real limits
+SPEED_SCALE = 0.5  # Derate the optimizer's profile toward the STD tire model's real limits
 
-TARGET_SPEED = 2.7  # m/s
+TARGET_SPEED = 2.0  # m/s
 
 # config constants
 LOOKAHEAD_N_POINTS = 10
@@ -126,9 +133,10 @@ class StanleyController(Controller):
     and gentle high-speed corrections:
         δ = k_heading * θ_e + arctan(k * e / (|v| + k_soft))
 
-    Longitudinally it tracks the raceline's precomputed velocity profile (the ``raceline_vxs``
-    observation) instead of a constant speed. Set ``track_raceline_speed=False`` to fall back to
-    the constant ``target_speed`` baseline.
+    By default it tracks the centerline at constant ``target_speed``. With
+    ``frenet_reference="raceline"`` it tracks the raceline instead, and follows the raceline's
+    precomputed velocity profile (the ``raceline_vxs`` observation) in place of target_speed.
+    STANLEY_PRESETS holds the named variants.
 
     Tuning:
     - Heading error correction (k_heading): How aggressively to align with path
@@ -139,12 +147,12 @@ class StanleyController(Controller):
 
     def __init__(
         self,
-        k: float = K_STANLEY,
-        k_soft: float = K_SOFT_STANLEY,
-        k_heading: float = K_HEADING_STANLEY,
+        k: float,
+        k_soft: float,
+        k_heading: float,
         target_speed: float = TARGET_SPEED,
         map: str = "IMS",
-        track_raceline_speed: bool = True,
+        frenet_reference: str = "centerline",
         a_brake: float = A_BRAKE,
         speed_scale: float = SPEED_SCALE,
         raceline_vx_n_points: int = RACELINE_VX_N_POINTS,
@@ -157,9 +165,10 @@ class StanleyController(Controller):
             k: Cross-track gain
             k_soft: Velocity softening constant [m/s]
             k_heading: Heading error gain
-            target_speed: Constant target speed [m/s], used when track_raceline_speed is False
+            target_speed: Constant target speed [m/s], used when tracking the centerline
             map: Map name for environment configuration
-            track_raceline_speed: Track the raceline velocity profile instead of target_speed
+            frenet_reference: Line to track, "centerline" or "raceline". "raceline" also tracks the
+                raceline velocity profile instead of target_speed
             a_brake: Deceleration assumed by the braking envelope [m/s^2]
             speed_scale: Multiplier applied to the raceline profile
             raceline_vx_n_points: Velocity samples ahead in the observation
@@ -170,7 +179,7 @@ class StanleyController(Controller):
         self.k_heading = k_heading
         self.target_speed = target_speed
         self.map = map
-        self.track_raceline_speed = track_raceline_speed
+        self.frenet_reference = frenet_reference
         self.a_brake = a_brake
         self.speed_scale = speed_scale
         self.raceline_vx_n_points = raceline_vx_n_points
@@ -188,9 +197,9 @@ class StanleyController(Controller):
 
     def get_env_config(self) -> dict[str, Any]:
         return get_config(
-            obs_type=STANLEY_OBS_TYPE,
+            obs_type="drift_real_vref" if self.frenet_reference == "raceline" else OBS_TYPE,
             map=self.map,
-            frenet_reference=STANLEY_FRENET_REFERENCE,
+            frenet_reference=self.frenet_reference,
             raceline_vx_n_points=self.raceline_vx_n_points,
             raceline_vx_ds=self.raceline_vx_ds,
         )
@@ -201,7 +210,7 @@ class StanleyController(Controller):
 
         The raceline velocity window is the tail of the drift_real_vref observation.
         """
-        if not self.track_raceline_speed:
+        if self.frenet_reference != "raceline":
             return self.target_speed
 
         return self.compute_reference_speed(obs[-self.raceline_vx_n_points :])

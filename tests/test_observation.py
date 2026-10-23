@@ -1225,3 +1225,34 @@ class TestRacelineVxsObservation(unittest.TestCase):
             self.assertTrue(env.observation_space.contains(obs))
         finally:
             env.close()
+
+    def test_requires_std_model(self):
+        """drift_real_vref includes the STD-only wheel speed, like drift_real."""
+        with self.assertRaises(ValueError) as ctx:
+            self._make_env(overrides={"model": "st", "params": GKEnv.f1tenth_vehicle_params()})
+        self.assertIn("STD", str(ctx.exception))
+
+    def test_update_map_without_raceline_raises(self):
+        """update_map applies the same raceline check as __init__, before changing the map."""
+        from unittest.mock import patch
+
+        from gymkhana.envs.track import Track
+
+        env = self._make_env()
+        try:
+            old_track = env.unwrapped.track
+            no_raceline = Track(
+                spec=old_track.spec,
+                occupancy_map=old_track.occupancy_map,
+                filepath=old_track.filepath,
+                ext=old_track.ext,
+                centerline=old_track.centerline_regular,
+                raceline=None,
+            )
+            with patch.object(Track, "from_track_name", return_value=no_raceline):
+                with self.assertRaises(ValueError) as ctx:
+                    env.unwrapped.update_map(self.config["map"])
+            self.assertIn("has no raceline", str(ctx.exception))
+            self.assertIs(env.unwrapped.track, old_track)
+        finally:
+            env.close()
