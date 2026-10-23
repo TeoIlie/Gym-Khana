@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`None` reset options raise**: `env.reset(options={"poses": None})` previously fell back to a random start; it now raises a `ValueError`, as `"states": None` already did, and so does `"frenet_states": None`. Leave the key out of `options` for the default start (random, or the sampled recovery start in recover mode).
 
 ### Fixed
+- **Example controllers no longer require acados**: `examples.controllers` imported the STMPC controller at package import, so `create_controller("stanley")`, `controller_example.py`, and the analysis scripts failed without acados installed. STMPC is now imported only when `create_controller("stmpc")` is called, which is the only path that needs acados. `STMPCController` is no longer exported from `examples.controllers`; import it from `examples.controllers.mpc.stmpc_controller`.
 - **`Track.frenet_to_cartesian` wraps `s` around the lap**: an arc length below 0 or past the lap length now maps to the matching point on the track, instead of a wrong position extrapolated from the spline.
 
 ## [1.2.0] - 2026-04-11

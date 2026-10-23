@@ -2,7 +2,6 @@
 
 from .base import Controller
 from .learned_controller import LearnedController
-from .mpc.stmpc_controller import STMPCController
 from .steer_controller import (
     BETA_GAIN,
     FRENET_N_GAIN,
@@ -63,6 +62,9 @@ def create_controller(
             return StanleyController(target_speed=target_speed, map=map, **STANLEY_PRESETS[controller_type])
 
         case "stmpc":
+            # Imported here so the other controllers work without acados, which STMPC needs
+            from .mpc.stmpc_controller import STMPCController
+
             return STMPCController(ref_speed=target_speed, map=map)
 
         case _:
@@ -77,7 +79,6 @@ __all__ = [
     "PDStabilityController",
     "StanleyController",
     "LearnedController",
-    "STMPCController",
     # Factory
     "create_controller",
     # Configuration utilities

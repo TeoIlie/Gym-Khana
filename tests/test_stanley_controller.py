@@ -7,6 +7,7 @@ Pure unit tests: they build env configs and feed hand-made observations, but nev
 import numpy as np
 import pytest
 
+from examples.controllers import create_controller
 from examples.controllers.steer_controller import (
     RACELINE_VX_N_POINTS,
     SPEED_SCALE,
@@ -50,8 +51,7 @@ def test_race_preset_follows_raceline_speed():
 
 
 def test_factory_builds_presets():
-    controllers = pytest.importorskip("examples.controllers")
-    controller = controllers.create_controller("stanley_race", map="Drift")
+    controller = create_controller("stanley_race", map="Drift")
 
     assert isinstance(controller, StanleyController)
     assert controller.frenet_reference == "raceline"
