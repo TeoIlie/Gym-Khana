@@ -68,7 +68,7 @@ That is enough to run the simulator and the examples below. For other features, 
 | Group | Adds |
 |---|---|
 | `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export |
-| `sysid` | system identification: optuna, cmaes, SALib |
+| `sysid` | system identification: optuna, cmaes, SALib, wandb |
 | `mpc` | casadi, for the MPC controllers (acados is installed separately, see below) |
 | `examples` | omegaconf, pydantic, for some example scripts |
 | `docs` | Sphinx, to build the docs |
@@ -76,7 +76,7 @@ That is enough to run the simulator and the examples below. For other features, 
 
 `uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` or `sysid` are skipped when those groups are missing.
 
-Gym-Khana requires Python 3.10–3.12. uv downloads the Python 3.12 pinned in `.python-version` if your system has no matching interpreter.
+Gym-Khana requires Python 3.10–3.12. uv uses the Python 3.12 pinned in `.python-version`, and downloads it if it is not installed.
 
 On Linux, rendering also needs `sudo apt install libxcb-cursor0` (Fedora/Arch: `xcb-util-cursor`).
 

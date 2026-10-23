@@ -901,6 +901,7 @@ sysid = [
     { name = "optuna" },
     { name = "optuna-dashboard" },
     { name = "salib" },
+    { name = "wandb" },
 ]
 train = [
     { name = "onnx" },
@@ -955,6 +956,7 @@ sysid = [
     { name = "optuna", specifier = ">=4.8.0,<5" },
     { name = "optuna-dashboard", specifier = ">=0.20.0,<0.21" },
     { name = "salib", specifier = ">=1.5.2,<2" },
+    { name = "wandb", specifier = ">=0.27.0,<0.28" },
 ]
 train = [
     { name = "onnx", specifier = ">=1.20.1,<2" },

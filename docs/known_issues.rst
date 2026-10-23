@@ -38,6 +38,19 @@ macOS Big Sur and above
 
    This can be safely ignored. The environment will still work without error.
 
+Map download fails with ``CERTIFICATE_VERIFY_FAILED`` on macOS
+--------------------------------------------------------------
+
+.. warning::
+
+   Maps not in the local ``maps/`` directory are downloaded with Python's ``urllib``, which uses the
+   system's CA certificates. A Python installed from python.org on macOS has none until its certificate
+   installer has been run, so the download fails with
+   ``ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED]``.
+
+   **Fix.** Run ``Install Certificates.command`` from the ``/Applications/Python 3.x/`` folder once.
+   Python from Homebrew, uv, or pyenv is not affected.
+
 .. _acados-vcs-versioning:
 
 acados_template install fails with ``No module named 'vcs_versioning'``

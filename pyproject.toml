@@ -22,7 +22,6 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
@@ -81,6 +80,7 @@ sysid = [
     "optuna-dashboard>=0.20.0,<0.21",
     "cmaes>=0.13.0,<0.14",
     "salib>=1.5.2,<2",
+    "wandb>=0.27.0,<0.28",  # examples/analysis/sysid/study.py logs runs
 ]
 mpc = [
     "casadi>=3.7.2,<4",

@@ -36,9 +36,9 @@ Install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_, then:
    uv sync  # simulator, examples, tests and dev tools
    source .venv/bin/activate  # or prefix commands with `uv run`
 
-uv creates the virtual environment at ``.venv/`` and installs the exact versions in ``uv.lock``. If no
-Python 3.10-3.12 is on your system, it downloads the Python 3.12 pinned in ``.python-version``, so no
-separate Python manager is needed.
+uv creates the virtual environment at ``.venv/`` and installs the exact versions in ``uv.lock``. It uses
+the Python 3.12 pinned in ``.python-version``, and downloads it if none is installed, so no separate Python
+manager is needed.
 
 .. note::
 
@@ -62,7 +62,7 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
    * - ``train``
      - RL training: stable-baselines3, torch, wandb, tensorboard, and ``onnx``/``onnxruntime`` for ONNX export
    * - ``sysid``
-     - System identification in ``examples/analysis/sysid``: optuna, optuna-dashboard, cmaes, SALib
+     - System identification in ``examples/analysis/sysid``: optuna, optuna-dashboard, cmaes, SALib, wandb
    * - ``mpc``
      - casadi, for the MPC controllers (acados is installed separately, see :ref:`additional-dependencies`)
    * - ``examples``

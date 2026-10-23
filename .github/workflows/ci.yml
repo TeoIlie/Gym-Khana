@@ -57,7 +57,7 @@ jobs:
         # Exact match only: a cache from older sources can hold stale code that numba's checks miss
         key: numba-v2-${{ runner.os }}-py${{ matrix.python-version }}-${{ hashFiles('gymkhana/**/*.py', 'uv.lock') }}
 
-    # --no-sync: a plain `uv run` re-syncs to the default groups and swaps CUDA torch back in.
+    # --no-sync: the env was synced above with every group; skip uv run's re-sync to the default groups.
     # -n logical: private-repo runners have 2 vCPUs on 1 physical core, so `-n auto` starts one worker.
     - name: Test with pytest
       run: uv run --no-sync pytest -n logical

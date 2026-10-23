@@ -1,7 +1,6 @@
 """Controller abstraction layer for F1TENTH analysis scripts."""
 
 from .base import Controller
-from .learned_controller import LearnedController
 from .steer_controller import (
     BETA_GAIN,
     FRENET_N_GAIN,
@@ -50,6 +49,9 @@ def create_controller(
         case "learned":
             if model_path is None:
                 raise ValueError("model_path required for learned controller")
+            # Imported here so the other controllers work without the train group, which this one needs
+            from .learned_controller import LearnedController
+
             return LearnedController(model_path=model_path, map=map)
 
         case "stable":
@@ -78,7 +80,6 @@ __all__ = [
     "PDSteerController",
     "PDStabilityController",
     "StanleyController",
-    "LearnedController",
     # Factory
     "create_controller",
     # Configuration utilities
