@@ -2,17 +2,14 @@
 
 from .base import Controller
 from .learned_controller import LearnedController
-from .mpc.stmpc_controller import STMPCController
 from .steer_controller import (
     BETA_GAIN,
     FRENET_N_GAIN,
     FRENET_N_I,
     FRENET_U_GAIN,
     FRENET_U_I,
-    K_HEADING_STANLEY,
-    K_SOFT_STANLEY,
-    K_STANLEY,
     R_GAIN,
+    STANLEY_PRESETS,
     TARGET_SPEED,
     PDStabilityController,
     PDSteerController,
@@ -31,8 +28,9 @@ def create_controller(
     Factory function to create controllers.
 
     Args:
-        controller_type: One of "learned", "stable", "steer", "stanley"
-        target_speed: Target speed for all controllers
+        controller_type: One of "learned", "stable", "steer", "stanley", "stanley_race", "stmpc"
+            (Stanley variants are defined in STANLEY_PRESETS)
+        target_speed: Target speed for all controllers (unused by "stanley_race", which follows the raceline profile)
         model_path: Path to PPO model (required for "learned")
         map: Map name for environment configuration (default: "IMS")
 
@@ -60,10 +58,13 @@ def create_controller(
         case "steer":
             return PDSteerController(target_speed=target_speed, map=map)
 
-        case "stanley":
-            return StanleyController(target_speed=target_speed, map=map)
+        case "stanley" | "stanley_race":
+            return StanleyController(target_speed=target_speed, map=map, **STANLEY_PRESETS[controller_type])
 
         case "stmpc":
+            # Imported here so the other controllers work without acados, which STMPC needs
+            from .mpc.stmpc_controller import STMPCController
+
             return STMPCController(ref_speed=target_speed, map=map)
 
         case _:
@@ -78,7 +79,6 @@ __all__ = [
     "PDStabilityController",
     "StanleyController",
     "LearnedController",
-    "STMPCController",
     # Factory
     "create_controller",
     # Configuration utilities
@@ -90,8 +90,6 @@ __all__ = [
     "FRENET_U_GAIN",
     "BETA_GAIN",
     "R_GAIN",
-    "K_STANLEY",
-    "K_SOFT_STANLEY",
-    "K_HEADING_STANLEY",
+    "STANLEY_PRESETS",
     "TARGET_SPEED",
 ]
