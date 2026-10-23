@@ -24,27 +24,31 @@ The simulator models realistic vehicle dynamics, sensor data (LiDAR), and racing
 ## Development Commands
 
 ### Installation
+Dependencies are managed with uv (`pyproject.toml` + `uv.lock`):
 ```bash
-# With poetry (recommended for this project)
-poetry install
-source $(poetry env info -p)/bin/activate
+uv sync --group train --group sysid   # what most work needs: simulator, tests, training, sysid
+uv sync --all-groups --no-group gpu   # everything with CPU-only torch (what CI runs)
 
-# Or with pip
+# Or with pip (core dependencies only)
 pip install -e .
 ```
+Plain `uv sync` installs only the `dev` group. Other groups: `train`, `sysid`, `mpc` (casadi),
+`examples` (omegaconf, pydantic), `docs`, and `cpu` for CPU-only torch (default torch is the CUDA build on
+Linux). `--all-groups` alone fails because `cpu` and `gpu` conflict. `uv sync` removes every package not in
+the requested groups, including a manually installed `acados_template`; use `uv run` or
+`uv sync --inexact` to keep it. Add dependencies with `uv add` / `uv add --group <name>`, never by hand
+editing the lock.
 
 ### Virtual Environment
-This project uses an in-project virtual environment at `.venv/` (from the tracked `poetry.toml`).
-Always activate it before running commands:
+uv creates an in-project virtual environment at `.venv/` and pins Python 3.12 via `.python-version`
+(downloading it if needed). Always activate it before running commands, or prefix them with `uv run`:
 ```bash
 source .venv/bin/activate
 ```
-The tracked `mise.toml` pins Python 3.12; if the system `python3` is outside `>=3.10,<3.13`,
-run `mise install` before `poetry install --all-groups`.
 
 Note that some versions and older checkouts of this repo use `rl_env/` as the virtual environment
 name instead of `.venv/`. If `.venv/` is absent, check for `rl_env/` and activate that
-(`source rl_env/bin/activate`), or run `poetry env info -p` to locate the active environment.
+(`source rl_env/bin/activate`).
 
 ### Testing
 Run all tests:
@@ -306,13 +310,13 @@ The download URL is configured in `gymkhana/envs/track/track_utils.py::MAPS_URL`
 
 ### `maps/` runs in its own Python 3.8 environment
 
-The `maps/` submodule is **not** installable into the parent simulator's poetry env. Its scripts (`extract_centerline.py`, `extract_raceline.py`, `mirror_centerline.py`, `convert_to_grayscale.py`) depend on a strict pin set mirroring [ETH race_stack](https://github.com/ForzaETH/race_stack)'s Docker stack: `trajectory_planning_helpers==0.76`, `scipy==1.6.3`, `quadprog==0.1.7`, `numpy==1.22.4`. None of these have wheels for Python 3.10+, which is why the parent simulator (poetry, Python 3.10–3.12) and `maps/` (pyenv, Python 3.8.18) live in entirely separate environments and never share dependencies.
+The `maps/` submodule is **not** installable into the parent simulator's uv env. Its scripts (`extract_centerline.py`, `extract_raceline.py`, `mirror_centerline.py`, `convert_to_grayscale.py`) depend on a strict pin set mirroring [ETH race_stack](https://github.com/ForzaETH/race_stack)'s Docker stack: `trajectory_planning_helpers==0.76`, `scipy==1.6.3`, `quadprog==0.1.7`, `numpy==1.22.4`. None of these have wheels for Python 3.10+, which is why the parent simulator (uv, Python 3.10–3.12) and `maps/` (pyenv, Python 3.8.18) live in entirely separate environments and never share dependencies.
 
 Dependency management in `maps/`:
 - `.python-version` → contents `maps`; pyenv-virtualenv auto-activates the venv whenever a shell is inside `maps/`
 - `requirements.txt` → race_stack-style loose pins (with the critical ones — numpy, scipy, quadprog, tph — frozen)
 - `requirements.lock.txt` → exact-version lockfile (preferred for reproducibility)
-- **No `pyproject.toml`, no `poetry.lock`, no `setup.py`** — the directory is a script bundle, not a Python package. `pip install -e maps/` will fail by design; the correct flow is `cd maps && pip install -r requirements.lock.txt` inside the `maps` pyenv venv.
+- **No `pyproject.toml`, no lockfile, no `setup.py`** — the directory is a script bundle, not a Python package. `pip install -e maps/` will fail by design; the correct flow is `cd maps && pip install -r requirements.lock.txt` inside the `maps` pyenv venv.
 
 Full bootstrap (pyenv install, system apt deps, venv creation, smoke test) is documented in `maps/README.md` under the Install section. The short version: install `pyenv` + `pyenv-virtualenv`, install Ubuntu build deps (`build-essential libssl-dev libopenblas-dev gfortran ...`), `pyenv install 3.8.18`, `pyenv virtualenv 3.8.18 maps`, `cd maps`, `pip install -r requirements.lock.txt`.
 

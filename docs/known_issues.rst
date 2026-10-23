@@ -60,7 +60,9 @@ acados_template install fails with ``No module named 'vcs_versioning'``
    ``sys.path``, hits the broken egg, and aborts. Nothing is wrong with the cmake build or the environment
    variables.
 
-   **Fix.** Install ``setuptools_scm`` with pip first — pip resolves ``vcs-versioning`` correctly — so the
+   **Fix.** Install with ``uv pip install -e ~/software/acados/interfaces/acados_template`` as in
+   :ref:`additional-dependencies`; uv does not take the legacy egg path, so the error does not occur.
+   With pip, install ``setuptools_scm`` with pip first — pip resolves ``vcs-versioning`` correctly — so the
    legacy path sees the requirement already satisfied and skips the egg download. The stale ``.eggs/``
    directory must also be removed, since it stays on ``sys.path`` and reproduces the error otherwise.
 

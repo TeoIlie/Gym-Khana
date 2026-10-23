@@ -189,8 +189,10 @@ explicit = true
   Add one sentence: uv downloads the pinned Python 3.12 automatically. pip users who want CPU-only torch run `pip install torch --index-url https://download.pytorch.org/whl/cpu` first.
 - **`docs/training.rst`:** the CPU/GPU install variants (`--group cpu`).
 - **`CLAUDE.md`:** Installation, Virtual Environment, and the `maps/` section ("parent's poetry env").
-- **`maps/README.md`:** lines ~68 and ~178 say "poetry env"; change to "uv env".
-- Bump `version` to `1.3.0`: `onnx` leaves core and `inference` is new.
+- **`maps/README.md`:** lines ~68 and ~178 say "poetry env". `maps/` is a submodule (`TeoIlie/F1TENTH_Racetracks`), so the fix is a commit in that repo plus a submodule bump; left out of this PR.
+- **acados:** a uv `.venv` has no `pip`, and `uv sync` removes packages not in the lock. Document `uv pip install -e .../acados_template` after `uv sync --group mpc` (so it reuses the locked casadi), and `uv sync --inexact` to keep it. `uv pip install` does not hit the `vcs_versioning` error from Known Issues.
+- **pyenv:** pyenv reads the root `.python-version` too; note that pyenv users without a 3.12 need `.venv`/`uv run` or `pyenv install 3.12`.
+- No version bump in this PR; set it at release time. `onnx`/`requests` leaving core and the `TrackSpec` method removal are breaking for pip users, so strict semver says 2.0.0.
 - CHANGELOG `[Unreleased]` via the `document-change` skill.
 
 ---
