@@ -16,14 +16,14 @@ The current install is slow and heavy:
 Poetry can't cleanly lock both a CPU and a GPU torch build and choose between them at install time. uv can.
 
 **Goals:**
-- Move to uv, with `--extra cpu` / `--extra gpu` choosing the torch build.
+- Move to uv, with `uv sync --group cpu` opting into the CPU-only torch build.
 - Fix and slim the dependency groups.
 - Cache the uv install and numba compilation in CI, and run tests in parallel.
 
 **Decisions already made:**
 - **One PR, four commits.** Each commit passes tests on its own. Merge with a merge commit or rebase-merge, not squash.
 - Branch name starts with `dev-` (e.g. `dev-uv-migration`), so `ci.yml` runs on every push. Push one commit at a time to get CI and timings per step.
-- The `gpu` extra uses **cu128**. It supports the local Blackwell GPU (driver 580, CUDA 13.0) and matches today's CUDA 12 wheels.
+- **Torch build is chosen with uv-only groups, not published extras.** Nothing in `gymkhana/` imports torch, and pip ignores uv's index sources, so an extra could not pick the build for pip users anyway. Plain `uv sync` keeps PyPI torch, which on Linux is already the CUDA 12.8 build. `--group cpu` switches to the CPU wheel.
 - **Rendering stays in core.** PyQt6, pyqtgraph, pygame and opencv stay. opencv only switches to the headless build.
 - **Commit 1 keeps every dependency version exactly as in `poetry.lock`.** Upgrades come later, in a separate PR.
 - Groups stay as `[dependency-groups]`: local only, never published, same as Poetry groups. Only `inference` becomes a published extra.
@@ -89,62 +89,47 @@ These must be in this commit, or CI breaks without Poetry.
 
 ---
 
-## Commit 2: CPU/GPU torch and faster CI
+## Commit 2: CPU torch option and faster CI
 
 ### `pyproject.toml`
 ```toml
-[project.optional-dependencies]
-cpu = ["torch>=2.10"]
-gpu = ["torch>=2.10"]
+[dependency-groups]
+cpu = ["torch"]
+gpu = ["torch"]
 
 [tool.uv]
-conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+default-groups = ["dev", "train", "docs"]
+conflicts = [[{ group = "cpu" }, { group = "gpu" }]]
 
 [tool.uv.sources]
-torch = [
-  { index = "pytorch-cpu", extra = "cpu" },
-  { index = "pytorch-cu128", extra = "gpu", marker = "sys_platform == 'linux'" },
-]
+torch = [{ index = "pytorch-cpu", group = "cpu" }]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
-
-[[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
 ```
-- Use `uv lock --upgrade-package torch` so only torch and its CUDA dependencies change.
-- Check that it resolves for macOS (`uv pip compile --python-platform macos ...`). There, `gpu` falls back to the PyPI wheel.
+- `uv sync` (or `--group gpu`) installs PyPI torch; `uv sync --group cpu` installs `torch+cpu`.
+- The `gpu` group and the `conflicts` entry are required. Without them the group-conditioned source applies to every resolution and the CUDA build disappears from the lock.
+- `default-groups` lists groups explicitly, so `cpu` is never on by default. `--all-groups` is refused because `cpu` and `gpu` conflict; use `--all-groups --no-group gpu` instead.
+- Lock with `uv lock --upgrade-package torch==2.10.0`, so the only change is the added `+cpu` build. Unpinned, uv moves torch to the latest release.
 - Add `pytest-xdist` to `dev`.
 
 ### `ci.yml`
-- Before this commit, run `uv run pytest --durations=25` and save the output for the PR description.
-- Install with `uv sync --locked --extra cpu`. Delete the "Free disk space" step.
-- numba cache before pytest. Add `.numba_cache/` to `.gitignore`.
-  ```yaml
-  env:
-    NUMBA_CACHE_DIR: ${{ github.workspace }}/.numba_cache
-  - uses: actions/cache@v4
-    with:
-      path: .numba_cache
-      key: numba-${{ runner.os }}-py${{ matrix.python-version }}-${{ hashFiles('gymkhana/**/*.py', 'uv.lock') }}
-      restore-keys: numba-${{ runner.os }}-py${{ matrix.python-version }}-
-  ```
-- Run `uv run pytest -n auto`. `tests/test_lookahead_fast_vs_slow.py` and `tests/test_curvature_validation.py` both write under `figures/`; check their file names don't collide. Group any tests that share state with `@pytest.mark.xdist_group` and `--dist loadgroup`.
-- Add at the top, so the push and PR runs don't both run:
-  ```yaml
-  concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
-  ```
+- Install with `uv sync --locked --group cpu`. Delete the "Free disk space" step.
+- numba cache (`actions/cache@v6`) keyed on `gymkhana/**/*.py` and `uv.lock`, with `NUMBA_CACHE_DIR` set at job level. Add `.numba_cache/` to `.gitignore`.
+- No `restore-keys`: only an exact key match restores the numba cache. After an edit, numba's own checks (mtime, size, function bytecode) miss constant-only edits that keep the file size and edits to called functions in other files, so an older cache could run stale code.
+- Install the apt packages with `awalsh128/cache-apt-pkgs-action` instead of `apt-get`, so a slow mirror doesn't add minutes.
+- numba checks each cached function against its source file's mtime, and checkout gives fresh mtimes. Before pytest, `touch -t 202001010000` every `gymkhana/**/*.py` so a restored cache stays valid.
+- Turn off the `setup-uv` cache. A cold install takes ~20 s, while saving the 3.7 GB cache took 65–97 s.
+- Run `uv run --no-sync pytest -n logical`. Without `--no-sync`, `uv run` re-syncs to the default groups and reinstalls CUDA torch. Private-repo runners have 2 vCPUs on 1 physical core, so `-n auto` starts only one worker. The two tests that write under `figures/` use different file names; the rest use `tmp_path`.
+- Add a `concurrency` group with `cancel-in-progress: true`.
 
 ### Verify
-- `uv sync --extra cpu`: `torch.__version__` ends in `+cpu`, and `.venv` has no `nvidia/` directory.
-- `uv sync --extra gpu`: `torch.cuda.is_available()` is `True` on the laptop. A short `ppo_race.py --m t` run uses `cuda`.
-- CI: re-run the job once the caches are warm. Install should take under 30 s. Record before/after times.
+- `uv sync --group cpu`: `torch.__version__` ends in `+cpu`, and `.venv` has no `nvidia`/`triton` packages.
+- `uv export --frozen` shows `nvidia-*` and `triton` for plain `uv sync`, and none for `--group cpu`.
+- `uv run --group cpu pytest -n auto` passes.
+- CI: re-run the job once the caches are warm. Record before/after step times.
 
 ---
 
@@ -171,12 +156,12 @@ explicit = true
 - **Tests that need optional groups:** add `pytest.importorskip("optuna")` in `tests/sysid/`. Add `pytest.importorskip("stable_baselines3")` in every test that imports `train.*`, SB3 or torch (grep for them).
 
 ### CI and Read the Docs
-- `ci.yml`: `uv sync --locked --extra cpu --all-groups`.
+- `ci.yml`: `uv sync --locked --all-groups --no-group gpu` (all groups, CPU torch).
 - `.readthedocs.yaml`: use `build.jobs` with `uv sync --group docs`, following the RTD uv docs. Delete `docs/requirements.txt`.
 
 ### Verify
 - `uv sync && uv run pytest`: passes, with train and sysid tests skipped.
-- `uv sync --extra cpu --all-groups && uv run pytest -n auto`: everything passes.
+- `uv sync --all-groups --no-group gpu && uv run pytest -n auto`: everything passes.
 - `train/export_onnx.py`, then `ppo_race.py --m e` with the ONNX model.
 - In a clean venv, `pip install "dist/*.whl[inference]"`, then `python -c "import gymkhana.inference"`.
 - Delete `~/.gymkhana/maps/<track>`. `gym.make` with that map downloads it again.
@@ -192,13 +177,13 @@ explicit = true
   ```bash
   # install uv: https://docs.astral.sh/uv/getting-started/installation/
   uv sync                                  # simulator + tests
-  uv sync --extra cpu --group train        # + RL training on CPU
-  uv sync --extra gpu --group train        # + RL training on GPU (CUDA 12.8, driver >= 570)
-  uv sync --extra cpu --all-groups         # everything (CI)
+  uv sync --group train                    # + RL training (GPU on Linux: CUDA 12.8, driver >= 570)
+  uv sync --group train --group cpu        # + RL training, CPU-only torch
+  uv sync --all-groups --no-group gpu      # everything, CPU torch (CI)
   pip install "gymkhana[inference]"        # pip users running ONNX policies
   ```
   Add one sentence: uv downloads the pinned Python 3.12 automatically. pip users who want CPU-only torch run `pip install torch --index-url https://download.pytorch.org/whl/cpu` first.
-- **`docs/training.rst`:** the CPU/GPU install variants.
+- **`docs/training.rst`:** the CPU/GPU install variants (`--group cpu`).
 - **`CLAUDE.md`:** Installation, Virtual Environment, and the `maps/` section ("parent's poetry env").
 - **`maps/README.md`:** lines ~68 and ~178 say "poetry env"; change to "uv env".
 - Bump `version` to `1.3.0`: `onnx` leaves core and `inference` is new.
