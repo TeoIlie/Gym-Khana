@@ -56,15 +56,22 @@ class CollisionTests(unittest.TestCase):
             plt.show()
         self.assertTrue(vertices.shape == (4, 2))
 
-    def test_get_vert_fps(self):
-        test_pose = np.array([2.3, 6.7, 0.8])
-        start = time.time()
-        for _ in range(1000):
-            get_vertices(test_pose, self.length, self.width)
-        elapsed = time.time() - start
-        fps = 1000 / elapsed
-        print("get vertices fps:", fps)
-        self.assertGreater(fps, 500)
+    def test_get_vert_at_origin(self):
+        # rear-left, rear-right, front-right, front-left
+        half_l, half_w = self.length / 2, self.width / 2
+        expected = np.array([[-half_l, half_w], [-half_l, -half_w], [half_l, -half_w], [half_l, half_w]])
+        vertices = get_vertices(np.zeros(3), self.length, self.width)
+        np.testing.assert_allclose(vertices, expected, atol=1e-12)
+
+    def test_get_vert_posed(self):
+        x, y, yaw = 2.3, 6.7, 0.8
+        rl, rr, fr, fl = get_vertices(np.array([x, y, yaw]), self.length, self.width)
+
+        np.testing.assert_allclose((rl + rr + fr + fl) / 4, [x, y], atol=1e-12)
+        self.assertAlmostEqual(np.linalg.norm(fr - rr), self.length)
+        self.assertAlmostEqual(np.linalg.norm(fl - fr), self.width)
+        # the rear-to-front side points along the heading
+        np.testing.assert_allclose((fr - rr) / self.length, [np.cos(yaw), np.sin(yaw)], atol=1e-12)
 
     def test_random_collision(self):
         # perturb the body by a small amount and make sure it all collides with the original body
