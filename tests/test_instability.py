@@ -9,6 +9,9 @@ import numpy as np
 import pytest
 
 from gymkhana.envs.gymkhana_env import GKEnv
+
+pytest.importorskip("stable_baselines3", reason="needs the train group")
+
 from train.train_utils import aggregate_and_print_instability_count
 
 

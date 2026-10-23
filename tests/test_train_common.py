@@ -7,7 +7,11 @@ from unittest.mock import patch
 
 import gymnasium as gym
 import numpy as np
-import torch
+import pytest
+
+pytest.importorskip("stable_baselines3", reason="needs the train group")
+
+import torch  # noqa: E402
 from stable_baselines3 import PPO
 from stable_baselines3.common.policies import BasePolicy
 

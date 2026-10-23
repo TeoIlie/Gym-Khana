@@ -138,12 +138,12 @@ explicit = true
 ### `pyproject.toml`
 - **Core:**
   - Remove `onnx`, `yamldataclassconfig`, `requests`.
-  - Change `opencv-python` to `opencv-python-headless`.
+  - Change `opencv-python` to `opencv-python-headless`. Pin it to the locked opencv (`uv lock --upgrade-package opencv-python-headless==4.13.0.92`); otherwise uv picks a newer opencv. opencv stays for the `R`-key / `--record` video recorder (`cv2.VideoWriter`), `cv2.dilate` in map resets and `cv2.resize` in rendering.
   - Raise stale lower bounds: `numpy>=1.22`, `scipy>=1.8`, `numba>=0.57`, `pillow>=9.1`, `PyYAML>=6.0`. Check them against `uv.lock`.
 - **New published extra:** `inference = ["onnxruntime>=1.12,<1.24"]`.
 - **Groups:**
   - `dev`: `pytest`, `pytest-cov`, `pytest-xdist`, `ruff==0.15.6`, `pre-commit`, `ipykernel`, `matplotlib`. Add a comment that the ruff pin, pre-commit `rev` and `lint.yml` change together.
-  - `train`: `stable-baselines3` without `[extra]` (this drops `ale-py` and a second copy of opencv/pygame). Also `tqdm`, `rich` (needed for `progress_bar=True`), `tensorboard`, `wandb`, `onnx`, `onnxruntime`. Drop `lark` if the full pytest still passes without it; otherwise keep it with a comment.
+  - `train`: `stable-baselines3` without `[extra]` (this drops `ale-py` and a second copy of opencv/pygame). Also `tqdm`, `rich` (needed for `progress_bar=True`), `tensorboard`, `wandb`, `onnx`, `onnxruntime`. `onnx` is needed: `torch.onnx.export(..., dynamo=False)` fails with "Module onnx is not installed!" without it. `lark` is dropped; the full pytest passes without it.
   - `sysid`: `optuna`, `optuna-dashboard`, `cmaes`, `salib`.
   - `mpc`: `casadi`.
   - `examples`: `omegaconf`, `pydantic`. Grep to confirm which examples use them.
@@ -153,11 +153,15 @@ explicit = true
 - **`gymkhana/envs/track/track.py`:** make `TrackSpec` a plain `@dataclass` and drop the `YamlDataClassConfig` import. `load_spec` already uses `yaml.safe_load`.
 - **`gymkhana/envs/track/track_utils.py`:** replace `requests.get` with `urllib.request.urlopen`. On `HTTPError` with code 404, raise `FileNotFoundError`. `urlopen` follows GitHub's redirects.
 - **`tests/test_track.py`:** patch `urllib.request.urlopen`. The success mock works as a context manager whose `.read()` returns the tar bytes. The 404 mock raises `HTTPError(url, 404, "Not Found", None, None)`.
-- **Tests that need optional groups:** add `pytest.importorskip("optuna")` in `tests/sysid/`. Add `pytest.importorskip("stable_baselines3")` in every test that imports `train.*`, SB3 or torch (grep for them).
+- **Tests that need optional groups** (found by running pytest with only `dev` installed):
+  - Module-level `pytest.importorskip("stable_baselines3")`: `test_train_common`, `test_training_utils`, `test_obs_min_max`, `test_instability`, `test_curriculum_callback`, `test_stanley_controller` (`examples.controllers` imports the SB3-based `LearnedController`).
+  - Module-level `pytest.importorskip("optuna")`: `tests/sysid/test_study.py`, `tests/sysid/test_search_spaces.py`.
+  - Inside the test function: `test_gymkhana_env::test_multi_map_environment_creation_and_execution`, `test_domain_randomization::test_make_eval_env_disables_train_only_features`.
+  - `train.config.env_config` only needs core, so tests that import just that need no guard.
 
 ### CI and Read the Docs
 - `ci.yml`: `uv sync --locked --all-groups --no-group gpu` (all groups, CPU torch).
-- `.readthedocs.yaml`: use `build.jobs` with `uv sync --group docs`, following the RTD uv docs. Delete `docs/requirements.txt`.
+- `.readthedocs.yaml`: RTD's built-in uv support (`python.install: - method: uv, command: sync, groups: [docs]`), with `tools.python: "3.12"` to match `.python-version`. Delete `docs/requirements.txt`. The docs use autodoc (`docs/api/`), so the project itself must be installed, which `uv sync` does.
 
 ### Verify
 - `uv sync && uv run pytest`: passes, with train and sysid tests skipped.

@@ -7,6 +7,9 @@ Pure unit tests: they build env configs and feed hand-made observations, but nev
 import numpy as np
 import pytest
 
+# examples.controllers also imports the SB3-based LearnedController
+pytest.importorskip("stable_baselines3", reason="needs the train group")
+
 from examples.controllers import create_controller
 from examples.controllers.steer_controller import (
     RACELINE_VX_N_POINTS,

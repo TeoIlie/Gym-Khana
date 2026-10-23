@@ -44,7 +44,7 @@ jobs:
         enable-cache: false
 
     - name: Install
-      run: uv sync --locked --group cpu
+      run: uv sync --locked --all-groups --no-group gpu  # every group, CPU torch
 
     # numba invalidates cached functions when the source mtime changes, and checkout sets a fresh one
     - name: Fix source mtimes for the numba cache

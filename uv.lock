@@ -5,26 +5,26 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version < '3.11' and sys_platform != 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version < '3.11' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version < '3.11' and sys_platform != 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version < '3.11' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 conflicts = [[
@@ -48,34 +48,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
-]
-
-[[package]]
-name = "ale-py"
-version = "0.11.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2c/85/fffbe95501efc9ecf73e02fb62e7a99401e12dcb8217313016dd00b13cdc/ale_py-0.11.2.tar.gz", hash = "sha256:cc6fed9d994d796d76b0d042fbe0a7101834faa55b5e70b1e1f14367ed9e2a8a", size = 512258, upload-time = "2025-07-12T22:19:16.348Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/0b/bba78b2cc30d4c96c6d23c80c8d1334114b6f02ac66082dc50ffba6764ab/ale_py-0.11.2-cp310-cp310-macosx_13_0_arm64.whl", hash = "sha256:58f18a60cdb6d48f7a4eb978327965c121674333a622a92ba60250776d8351c6", size = 2336589, upload-time = "2025-07-12T22:18:41.512Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/f0/eceff946e855c6900590cdfa899ac7cad74912f91cbf628b12043846425e/ale_py-0.11.2-cp310-cp310-macosx_13_0_x86_64.whl", hash = "sha256:c9730aa819fac17915fa72fe85feaeaa4c5181616af0783b3cb340930bfd285f", size = 2466155, upload-time = "2025-07-12T22:18:43.309Z" },
-    { url = "https://files.pythonhosted.org/packages/ae/bf/b5b5f33481deee327c5c57dd1a7f0cd92e34e0a5ce749d3ff93f7aad7459/ale_py-0.11.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:cdb8ce821c70bc60dfca1871b0b1608ba5d269e56370aad7aaae62a698d3746d", size = 5065728, upload-time = "2025-07-12T22:18:44.732Z" },
-    { url = "https://files.pythonhosted.org/packages/a3/62/7cd40874f0b0a7a59d890135d4887669ebaf9c1e4c850e8f7dd1f1ba2b31/ale_py-0.11.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a8a2777db64e181faf69318aaf8098769ee48b84e377d6f8163c024a54967bf8", size = 5052639, upload-time = "2025-07-12T22:18:45.906Z" },
-    { url = "https://files.pythonhosted.org/packages/26/f6/f1ed23ce9664291ea476fdb984363cd4075c6645114087472fdce2893f9c/ale_py-0.11.2-cp310-cp310-win_amd64.whl", hash = "sha256:b70ab0eee7f5215dc2ab047b7c3e1d76a524d6764d496c2a6512c3a0beb96f70", size = 3470350, upload-time = "2025-07-12T22:18:47.455Z" },
-    { url = "https://files.pythonhosted.org/packages/c3/9c/ac9735b7a8776323fba54a0a3a8eac4706edb8fdac8a621516550b77ee14/ale_py-0.11.2-cp311-cp311-macosx_13_0_arm64.whl", hash = "sha256:808c98685a607cc5483238f73915c23426537259f9cece506f47f5213c370734", size = 2337280, upload-time = "2025-07-12T22:18:48.839Z" },
-    { url = "https://files.pythonhosted.org/packages/7b/00/9ec89f60c14a378096f23c190a60155b9551e521a00046dd8bb3279b00ea/ale_py-0.11.2-cp311-cp311-macosx_13_0_x86_64.whl", hash = "sha256:d80311cf92ca6ca777dec363865891dbb5447e0c9f57774f72c8618851c9fd4b", size = 2467834, upload-time = "2025-07-12T22:18:50.072Z" },
-    { url = "https://files.pythonhosted.org/packages/13/39/293fab6925966076112a49683ac71ccfe6cd75a1790856e90e3ef0a11bd1/ale_py-0.11.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:44838121ab5c2ef50033ebf0cc69aadf3954418d2f8812bdb76fced3797eb33f", size = 5067629, upload-time = "2025-07-12T22:18:51.554Z" },
-    { url = "https://files.pythonhosted.org/packages/3d/92/623e8b3157fdd39a0d78026a1c2727c9215d882d67bfb72697661c7dba6f/ale_py-0.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f7a2082e00fc81b6706daf945bd4c97b69c5542739707638c65ddf65ad74db38", size = 5054969, upload-time = "2025-07-12T22:18:53.177Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/41/a7de8030021b478e8829b47e8667e79c910c3bb1539d72b6c8052b14cc3c/ale_py-0.11.2-cp311-cp311-win_amd64.whl", hash = "sha256:858a644ed92409cdef47a88d177d18421260b74d3f5cdb45963f21de870a6fd9", size = 3471162, upload-time = "2025-07-12T22:18:54.343Z" },
-    { url = "https://files.pythonhosted.org/packages/fa/b6/e71cf04cc71eb0131aeb31be51440ca2081bcdfe44af06a09dee5fab0431/ale_py-0.11.2-cp312-cp312-macosx_13_0_arm64.whl", hash = "sha256:5ab4bfac7c17fdbd96e8068424f491a16c18584f7bbe2797cbb6c13cc4930e76", size = 2336652, upload-time = "2025-07-12T22:18:55.788Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/58/21de6504fd571ea827d71d436ca196d1253de7a6d2ba26b4e0c19c08d2b4/ale_py-0.11.2-cp312-cp312-macosx_13_0_x86_64.whl", hash = "sha256:db47d52e75ee0bc08899e32e3c2b05822c3a75f4e6f34e7896bd1133bec3dee7", size = 2469261, upload-time = "2025-07-12T22:18:57.269Z" },
-    { url = "https://files.pythonhosted.org/packages/42/de/942044cadbbba73a2c15f1e9a6603106afd53a8c1e6c91ec6eca0e8ca021/ale_py-0.11.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7c42fa8a76caf04dd435bd3fc8682a9d25128102d1df96c35b7971ee31f137d0", size = 5063866, upload-time = "2025-07-12T22:18:58.86Z" },
-    { url = "https://files.pythonhosted.org/packages/1a/ff/154caf6b05b7993dd438b78bcd2a8c7d97c6ecd4a3fee82a610d83711b84/ale_py-0.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:212927f98357390e651b830835e1d24690816416d0e0d2148ad2d4c679941e1c", size = 5051643, upload-time = "2025-07-12T22:19:00.371Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/dc/55f404bf4c8a2c707ef05eba9a8986fc943d192e26d2b4bb6889de02abc9/ale_py-0.11.2-cp312-cp312-win_amd64.whl", hash = "sha256:bb8c4d6d8b6cbecfff2915c9f1787101f033719b66f8149dbc4685a2ff22514a", size = 3471735, upload-time = "2025-07-12T22:19:01.895Z" },
 ]
 
 [[package]]
@@ -150,7 +122,7 @@ version = "3.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/92/62/1e98662024915ecb09c6894c26a3f497f4afa66570af3f53db4651fc45f1/casadi-3.7.2.tar.gz", hash = "sha256:b4d7bd8acdc4180306903ae1c9eddaf41be2a3ae2fa7154c57174ae64acdc60d", size = 6053600, upload-time = "2025-09-10T10:05:49.521Z" }
 wheels = [
@@ -188,7 +160,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "pycparser" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -302,7 +274,7 @@ name = "click"
 version = "8.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3d/fa/656b739db8587d7b5dfa22e22ed02566950fbfbcdc20311993483657a5c0/click-8.3.1.tar.gz", hash = "sha256:12ff4785d337a1bb490bb7e9c2b1ee5da3112e94a8622f26a6c77f5d2fc6842a", size = 295065, upload-time = "2025-11-15T20:45:42.706Z" }
 wheels = [
@@ -324,7 +296,7 @@ version = "0.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3d/9f/ae4edb7dec820e84fef7a90b753ae5c72c66a05ffa69a7894771024386a7/cmaes-0.13.0.tar.gz", hash = "sha256:69a252b0291d08100351e37c2918c7c6d929b02ab7dcd9dd14fc02c7c98cc1b9", size = 61265, upload-time = "2026-03-28T07:41:55.249Z" }
 wheels = [
@@ -357,7 +329,7 @@ name = "colorlog"
 version = "6.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a2/61/f083b5ac52e505dfc1c624eafbf8c7589a0d7f32daa398d2e7590efa5fda/colorlog-6.10.1.tar.gz", hash = "sha256:eb4ae5cb65fe7fec7773c2306061a8e63e02efc2c72eba9d27b0fa23c94f1321", size = 17162, upload-time = "2025-10-16T16:14:11.978Z" }
 wheels = [
@@ -434,26 +406,26 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880", size = 13466174, upload-time = "2025-07-26T12:03:12.549Z" }
 wheels = [
@@ -549,7 +521,7 @@ name = "cuda-bindings"
 version = "12.9.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
+    { name = "cuda-pathfinder", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/37/31/bfcc870f69c6a017c4ad5c42316207fc7551940db6f3639aa4466ec5faf3/cuda_bindings-12.9.4-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a022c96b8bd847e8dc0675523431149a4c3e872f440e3002213dbb9e08f0331a", size = 11800959, upload-time = "2025-10-21T14:51:26.458Z" },
@@ -578,19 +550,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a9/95/a3dbbb5028f35eafb79008e7522a75244477d2838f38cbb722248dabc2a8/cycler-0.12.1.tar.gz", hash = "sha256:88bb128f02ba341da8ef447245a9e138fae777f6a23943da4540077d3601eb1c", size = 7615, upload-time = "2023-10-07T05:32:18.335Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl", hash = "sha256:85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30", size = 8321, upload-time = "2023-10-07T05:32:16.783Z" },
-]
-
-[[package]]
-name = "dataclasses-json"
-version = "0.6.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "marshmallow" },
-    { name = "typing-inspect" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/64/a4/f71d9cf3a5ac257c993b5ca3f93df5f7fb395c725e7f1e6479d2514173c3/dataclasses_json-0.6.7.tar.gz", hash = "sha256:b6b3e528266ea45b9535223bc53ca645f5208833c29229e847b3f26a1cc55fc0", size = 32227, upload-time = "2024-06-09T16:20:19.103Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/be/d0d44e092656fe7a06b55e6103cbce807cdbdee17884a5367c68c9860853/dataclasses_json-0.6.7-py3-none-any.whl", hash = "sha256:0dbf33f26c8d5305befd61b39d2b3414e8a407bedc2834dea9b8d642666fb40a", size = 28686, upload-time = "2024-06-09T16:20:16.715Z" },
 ]
 
 [[package]]
@@ -664,20 +623,20 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
@@ -818,18 +777,14 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b0/03/84359833f7e1d49a883e92777637c592306030e30cee5e2b1e6476f95c88/greenlet-3.5.0-cp310-cp310-macosx_11_0_universal2.whl", hash = "sha256:29ea813b2e1f45fa9649a17853b2b5465c4072fbcb072e5af6cd3a288216574a", size = 283502, upload-time = "2026-04-27T12:20:55.213Z" },
     { url = "https://files.pythonhosted.org/packages/25/ce/6f9f008266273aa14a2e011945797ac5802b97b8b40efe7afe1ee6c1afc9/greenlet-3.5.0-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:804a70b328e706b785c6ef16187051c394a63dd1a906d89be24b6ad77759f13f", size = 600508, upload-time = "2026-04-27T12:52:37.876Z" },
     { url = "https://files.pythonhosted.org/packages/e0/6d/b0f3272c2368ea2c1aa19a5ad70db0be8f8dff6e6d3d1eb82efa00cbcf19/greenlet-3.5.0-cp310-cp310-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:884f649de075b84739713d41dd4dfd41e2b910bfb769c4a3ea02ec1da52cd9bb", size = 613283, upload-time = "2026-04-27T12:59:37.957Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/ae/1db979ff6ae7958d80b288f63d5f6c30df96682700ea9fc340ce994d94a1/greenlet-3.5.0-cp310-cp310-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4d0eadc7e4d9ffb2af4247b606cae307be8e448911e5a0d0b16d72fc3d224cfd", size = 619894, upload-time = "2026-04-27T13:02:35.13Z" },
     { url = "https://files.pythonhosted.org/packages/ed/ac/0b509b6fb93551ce5a01612ee1acda7f7dda4bbb66c99aeb2ab403d205dc/greenlet-3.5.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4b28037cb07768933c54d81bfe47a85f9f402f57d7d69743b991a713b63954eb", size = 613418, upload-time = "2026-04-27T12:25:23.852Z" },
-    { url = "https://files.pythonhosted.org/packages/ce/94/b0590e3d1978f02419f30502341c40d72f77eb0a2198119fe27df47714ee/greenlet-3.5.0-cp310-cp310-manylinux_2_39_riscv64.whl", hash = "sha256:f8c30c2225f40dd76c50790f0eb3b5c7c18431efb299e2782083e1981feed243", size = 415681, upload-time = "2026-04-27T13:05:11.494Z" },
     { url = "https://files.pythonhosted.org/packages/03/03/2b2b680ec87aaa97998fb5b8d76658d4d3560386864f17efab33ba7c2e24/greenlet-3.5.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:cda05425526240807408156b6960a17a79a0c760b813573b67027823be760977", size = 1572229, upload-time = "2026-04-27T12:53:23.509Z" },
     { url = "https://files.pythonhosted.org/packages/61/e4/42b259e7a19aff1a270a4bd82caf6353109ed6860c9454e18f37162b83ae/greenlet-3.5.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:9c615f869163e14bb1ced20322d8038fb680b08236521ac3f30cd4c1288785a0", size = 1639886, upload-time = "2026-04-27T12:25:22.325Z" },
     { url = "https://files.pythonhosted.org/packages/6f/b4/733ca47b883b67c57f90d3ecb21055c9ec753597d10754ac201644061f9d/greenlet-3.5.0-cp310-cp310-win_amd64.whl", hash = "sha256:ba8f0bdc2fae6ce915dfd0c16d2d00bca7e4247c1eae4416e06430e522137858", size = 237795, upload-time = "2026-04-27T12:21:40.118Z" },
     { url = "https://files.pythonhosted.org/packages/8b/0f/a91f143f356523ff682309732b175765a9bc2836fd7c081c2c67fedc1ad4/greenlet-3.5.0-cp311-cp311-macosx_11_0_universal2.whl", hash = "sha256:8f1cc966c126639cd152fdaa52624d2655f492faa79e013fea161de3e6dda082", size = 284726, upload-time = "2026-04-27T12:20:51.402Z" },
     { url = "https://files.pythonhosted.org/packages/95/82/800646c7ffc5dbabd75ddd2f6b519bb898c0c9c969e5d0473bfe5d20bcce/greenlet-3.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:362624e6a8e5bca3b8233e45eef33903a100e9539a2b995c364d595dbc4018b3", size = 604264, upload-time = "2026-04-27T12:52:39.494Z" },
     { url = "https://files.pythonhosted.org/packages/ca/ac/354867c0bba812fc33b15bc55aedafedd0aee3c7dd91dfca22444157dc0c/greenlet-3.5.0-cp311-cp311-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:5ecd83806b0f4c2f53b1018e0005cd82269ea01d42befc0368730028d850ed1c", size = 616099, upload-time = "2026-04-27T12:59:39.623Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/ab/192090c4a5b30df148c22bf4b8895457d739a7c7c5a7b9c41e5dd7f537f2/greenlet-3.5.0-cp311-cp311-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:fa94cb2288681e3a11645958f1871d48ee9211bd2f66628fdace505927d6e564", size = 623976, upload-time = "2026-04-27T13:02:37.363Z" },
     { url = "https://files.pythonhosted.org/packages/ff/b0/815bece7399e01cadb69014219eebd0042339875c59a59b0820a46ece356/greenlet-3.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0ff251e9a0279522e62f6176412869395a64ddf2b5c5f782ff609a8216a4e662", size = 615198, upload-time = "2026-04-27T12:25:25.928Z" },
-    { url = "https://files.pythonhosted.org/packages/24/11/05eb2b9b188c6df7d68a89c99134d644a7af616a40b9808e8e6ced315d5d/greenlet-3.5.0-cp311-cp311-manylinux_2_39_riscv64.whl", hash = "sha256:64d6ac45f7271f48e45f67c95b54ef73534c52ec041fcda8edf520c6d811f4bc", size = 418379, upload-time = "2026-04-27T13:05:12.755Z" },
     { url = "https://files.pythonhosted.org/packages/10/80/3b2c0a895d6698f6ddb31b07942ebfa982f3e30888bc5546a5b5990de8b2/greenlet-3.5.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6d874e79afd41a96e11ff4c5d0bc90a80973e476fda1c2c64985667397df432b", size = 1574927, upload-time = "2026-04-27T12:53:25.81Z" },
     { url = "https://files.pythonhosted.org/packages/44/0e/f354af514a4c61454dbc68e44d47544a5a4d6317e30b77ddfa3a09f4c5f3/greenlet-3.5.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:0ed006e4b86c59de7467eb2601cd1b77b5a7d657d1ee55e30fe30d76451edba4", size = 1642683, upload-time = "2026-04-27T12:25:23.9Z" },
     { url = "https://files.pythonhosted.org/packages/fa/6a/87f38255201e993a1915265ebb80cd7c2c78b04a45744995abbf6b259fd8/greenlet-3.5.0-cp311-cp311-win_amd64.whl", hash = "sha256:703cb211b820dbffbbc55a16bfc6e4583a6e6e990f33a119d2cc8b83211119c8", size = 238115, upload-time = "2026-04-27T12:21:48.845Z" },
@@ -837,9 +792,7 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/32/f2ce6d4cac3e55bc6173f92dbe627e782e1850f89d986c3606feb63aafa7/greenlet-3.5.0-cp312-cp312-macosx_11_0_universal2.whl", hash = "sha256:db2910d3c809444e0a20147361f343fe2798e106af8d9d8506f5305302655a9f", size = 286228, upload-time = "2026-04-27T12:20:34.421Z" },
     { url = "https://files.pythonhosted.org/packages/b7/aa/caed9e5adf742315fc7be2a84196373aab4816e540e38ba0d76cb7584d68/greenlet-3.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3ec9ea74e7268ace7f9aab1b1a4e730193fc661b39a993cd91c606c32d4a3628", size = 601775, upload-time = "2026-04-27T12:52:41.045Z" },
     { url = "https://files.pythonhosted.org/packages/c7/af/90ae08497400a941595d12774447f752d3dfe0fbb012e35b76bc5c0ff37e/greenlet-3.5.0-cp312-cp312-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:54d243512da35485fc7a6bf3c178fdda6327a9d6506fcdd62b1abd1e41b2927b", size = 614436, upload-time = "2026-04-27T12:59:41.595Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/e9/4eeadf8cb3403ac274245ba75f07844abc7fa5f6787583fc9156ba741e0f/greenlet-3.5.0-cp312-cp312-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:41353ec2ecedf7aa8f682753a41919f8718031a6edac46b8d3dc7ed9e1ceb136", size = 620610, upload-time = "2026-04-27T13:02:39.194Z" },
     { url = "https://files.pythonhosted.org/packages/2b/e0/2e13df68f367e2f9960616927d60857dd7e56aaadd59a47c644216b2f920/greenlet-3.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9d280a7f5c331622c69f97eb167f33577ff2d1df282c41cd15907fc0a3ca198c", size = 611388, upload-time = "2026-04-27T12:25:28.008Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/ef/f913b3c0eb7d26d86a2401c5e1546c9d46b657efee724b06f6f4ac5d8824/greenlet-3.5.0-cp312-cp312-manylinux_2_39_riscv64.whl", hash = "sha256:58c1c374fe2b3d852f9b6b11a7dff4c85404e51b9a596fd9e89cf904eb09866d", size = 422775, upload-time = "2026-04-27T13:05:14.261Z" },
     { url = "https://files.pythonhosted.org/packages/82/f7/393c64055132ac0d488ef6be549253b7e6274194863967ddc0bc8f5b87b8/greenlet-3.5.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1eb67d5adefb5bd2e182d42678a328979a209e4e82eb93575708185d31d1f588", size = 1570768, upload-time = "2026-04-27T12:53:28.099Z" },
     { url = "https://files.pythonhosted.org/packages/b8/4b/eaf7735253522cf56d1b74d672a58f54fc114702ceaf05def59aae72f6e1/greenlet-3.5.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:2628d6c86f6cb0cb45e0c3c54058bbec559f57eaae699447748cb3928150577e", size = 1635983, upload-time = "2026-04-27T12:25:26.903Z" },
     { url = "https://files.pythonhosted.org/packages/4c/fe/4fb3a0805bd5165da5ebf858da7cc01cce8061674106d2cf5bdab32cbfde/greenlet-3.5.0-cp312-cp312-win_amd64.whl", hash = "sha256:d4d9f0624c775f2dfc56ba54d515a8c771044346852a918b405914f6b19d7fd8", size = 238840, upload-time = "2026-04-27T12:23:54.806Z" },
@@ -891,23 +844,24 @@ wheels = [
 name = "gymkhana"
 version = "1.2.0"
 source = { editable = "." }
-default-groups = ["dev", "docs", "train"]
 dependencies = [
     { name = "gymnasium" },
     { name = "numba" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "onnx" },
-    { name = "opencv-python" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "opencv-python-headless" },
     { name = "pillow" },
     { name = "pygame" },
     { name = "pyqt6" },
     { name = "pyqtgraph" },
     { name = "pyyaml" },
-    { name = "requests" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "yamldataclassconfig" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+
+[package.optional-dependencies]
+inference = [
+    { name = "onnxruntime" },
 ]
 
 [package.dev-dependencies]
@@ -916,86 +870,99 @@ cpu = [
     { name = "torch", version = "2.10.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 dev = [
-    { name = "cmaes" },
     { name = "ipykernel" },
     { name = "matplotlib" },
-    { name = "optuna" },
-    { name = "optuna-dashboard" },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
     { name = "ruff" },
-    { name = "salib" },
 ]
 docs = [
     { name = "myst-parser", version = "4.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "myst-parser", version = "5.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "myst-parser", version = "5.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "sphinx-rtd-theme" },
+]
+examples = [
+    { name = "omegaconf" },
+    { name = "pydantic" },
 ]
 gpu = [
     { name = "torch", version = "2.10.0", source = { registry = "https://pypi.org/simple" } },
 ]
-train = [
+mpc = [
     { name = "casadi" },
-    { name = "lark" },
-    { name = "omegaconf" },
+]
+sysid = [
+    { name = "cmaes" },
+    { name = "optuna" },
+    { name = "optuna-dashboard" },
+    { name = "salib" },
+]
+train = [
+    { name = "onnx" },
     { name = "onnxruntime" },
-    { name = "pydantic" },
-    { name = "stable-baselines3", extra = ["extra"] },
+    { name = "rich" },
+    { name = "stable-baselines3" },
     { name = "tensorboard" },
+    { name = "tqdm" },
     { name = "wandb" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "gymnasium", specifier = ">=0.29.1,<0.30" },
-    { name = "numba", specifier = ">=0.55.2" },
-    { name = "numpy", specifier = ">=1.18" },
-    { name = "onnx", specifier = ">=1.20.1,<2" },
-    { name = "opencv-python", specifier = ">=4.9.0.80,<5" },
-    { name = "pillow", specifier = ">=9.0.1" },
+    { name = "numba", specifier = ">=0.57" },
+    { name = "numpy", specifier = ">=1.22" },
+    { name = "onnxruntime", marker = "extra == 'inference'", specifier = ">=1.12,<1.24" },
+    { name = "opencv-python-headless", specifier = ">=4.9.0.80,<5" },
+    { name = "pillow", specifier = ">=9.1" },
     { name = "pygame", specifier = ">=2.5.2,<3" },
     { name = "pyqt6", specifier = ">=6.7.1,<7" },
     { name = "pyqtgraph", specifier = ">=0.13.7,<0.14" },
-    { name = "pyyaml", specifier = ">=5.3.1" },
-    { name = "requests", specifier = ">=2.31.0,<3" },
-    { name = "scipy", specifier = ">=1.7.3" },
-    { name = "yamldataclassconfig", specifier = ">=1.5.0,<2" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "scipy", specifier = ">=1.8" },
 ]
+provides-extras = ["inference"]
 
 [package.metadata.requires-dev]
 cpu = [{ name = "torch", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "gymkhana", group = "cpu" } }]
 dev = [
-    { name = "cmaes", specifier = ">=0.13.0,<0.14" },
     { name = "ipykernel", specifier = ">=6.29.0,<7" },
     { name = "matplotlib", specifier = ">=3.8.2,<4" },
-    { name = "optuna", specifier = ">=4.8.0,<5" },
-    { name = "optuna-dashboard", specifier = ">=0.20.0,<0.21" },
     { name = "pre-commit", specifier = ">=4.5.1,<5" },
     { name = "pytest", specifier = ">=7.4.4,<8" },
     { name = "pytest-cov", specifier = ">=7.0.0,<8" },
     { name = "pytest-xdist", specifier = ">=3.6,<4" },
-    { name = "ruff", specifier = ">=0.15.1,<0.16" },
-    { name = "salib", specifier = ">=1.5.2,<2" },
+    { name = "ruff", specifier = "==0.15.6" },
 ]
 docs = [
     { name = "myst-parser", specifier = ">=3.0" },
     { name = "sphinx", specifier = ">=7.0" },
     { name = "sphinx-rtd-theme", specifier = ">=2.0" },
 ]
-gpu = [{ name = "torch" }]
-train = [
-    { name = "casadi", specifier = ">=3.7.2,<4" },
-    { name = "lark", specifier = ">=1.3.1,<2" },
+examples = [
     { name = "omegaconf", specifier = ">=2.3.0,<3" },
-    { name = "onnxruntime", specifier = ">=1.12,<1.24" },
     { name = "pydantic", specifier = ">=2.12.5,<3" },
-    { name = "stable-baselines3", extras = ["extra"], specifier = ">=2.7.0,<3" },
+]
+gpu = [{ name = "torch" }]
+mpc = [{ name = "casadi", specifier = ">=3.7.2,<4" }]
+sysid = [
+    { name = "cmaes", specifier = ">=0.13.0,<0.14" },
+    { name = "optuna", specifier = ">=4.8.0,<5" },
+    { name = "optuna-dashboard", specifier = ">=0.20.0,<0.21" },
+    { name = "salib", specifier = ">=1.5.2,<2" },
+]
+train = [
+    { name = "onnx", specifier = ">=1.20.1,<2" },
+    { name = "onnxruntime", specifier = ">=1.12,<1.24" },
+    { name = "rich", specifier = ">=14.0,<15" },
+    { name = "stable-baselines3", specifier = ">=2.7.0,<3" },
     { name = "tensorboard", specifier = ">=2.20.0,<3" },
+    { name = "tqdm", specifier = ">=4.67,<5" },
     { name = "wandb", specifier = ">=0.27.0,<0.28" },
 ]
 
@@ -1007,7 +974,7 @@ dependencies = [
     { name = "cloudpickle" },
     { name = "farama-notifications" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/f8/5699ddb3e1c4f6d97b8930e573074849b921da8374fccd141f0f3a9bd713/gymnasium-0.29.1.tar.gz", hash = "sha256:1a532752efcb7590478b1cc7aa04f608eb7a2fdad5570cd217b66b6a35274bb1", size = 820485, upload-time = "2023-08-21T13:07:32.024Z" }
@@ -1020,7 +987,7 @@ name = "humanfriendly"
 version = "10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pyreadline3", marker = "sys_platform == 'win32' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "pyreadline3", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cc/3f/2c29224acb2e2df4d2046e4c73ee2662023c58ff5b113c4c1adac0886c43/humanfriendly-10.0.tar.gz", hash = "sha256:6b0b831ce8f15f7300721aa49829fc4e83921a9a301cc7f606be6686a2288ddc", size = 360702, upload-time = "2021-09-17T21:40:43.31Z" }
 wheels = [
@@ -1068,12 +1035,12 @@ name = "ipykernel"
 version = "6.31.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "appnope", marker = "sys_platform == 'darwin' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "appnope", marker = "sys_platform == 'darwin'" },
     { name = "comm" },
     { name = "debugpy" },
     { name = "ipython", version = "8.38.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "ipython", version = "9.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "ipython", version = "9.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "ipython", version = "9.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "jupyter-client" },
     { name = "jupyter-core" },
     { name = "matplotlib-inline" },
@@ -1168,16 +1135,16 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "colorama", marker = "(python_full_version >= '3.12' and sys_platform == 'win32') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "decorator", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "ipython-pygments-lexers", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "jedi", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "matplotlib-inline", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "pexpect", marker = "(python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "prompt-toolkit", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "pygments", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "stack-data", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "traitlets", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "decorator" },
+    { name = "ipython-pygments-lexers" },
+    { name = "jedi" },
+    { name = "matplotlib-inline" },
+    { name = "pexpect", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "prompt-toolkit" },
+    { name = "pygments" },
+    { name = "stack-data" },
+    { name = "traitlets" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/86/28/a4698eda5a8928a45d6b693578b135b753e14fa1c2b36ee9441e69a45576/ipython-9.11.0.tar.gz", hash = "sha256:2a94bc4406b22ecc7e4cb95b98450f3ea493a76bec8896cda11b78d7752a6667", size = 4427354, upload-time = "2026-03-05T08:57:30.549Z" }
 wheels = [
@@ -1189,7 +1156,7 @@ name = "ipython-pygments-lexers"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pygments", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "pygments" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ef/4c/5dd1d8af08107f88c7f741ead7a40854b8ac24ddf9ae850afbcf698aa552/ipython_pygments_lexers-1.1.1.tar.gz", hash = "sha256:09c0138009e56b6854f9535736f4171d855c8c08a563a0dcd8022f78355c7e81", size = 8393, upload-time = "2025-01-17T11:24:34.505Z" }
 wheels = [
@@ -1315,15 +1282,6 @@ wheels = [
 ]
 
 [[package]]
-name = "lark"
-version = "1.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/da/34/28fff3ab31ccff1fd4f6c7c7b0ceb2b6968d8ea4950663eadcb5720591a0/lark-1.3.1.tar.gz", hash = "sha256:b426a7a6d6d53189d318f2b6236ab5d6429eaf09259f1ca33eb716eed10d2905", size = 382732, upload-time = "2025-10-27T18:25:56.653Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/3d/14ce75ef66813643812f3093ab17e46d3a206942ce7376d31ec2d36229e7/lark-1.3.1-py3-none-any.whl", hash = "sha256:c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12", size = 113151, upload-time = "2025-10-27T18:25:54.882Z" },
-]
-
-[[package]]
 name = "llvmlite"
 version = "0.46.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1390,26 +1348,26 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "mdurl", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "mdurl" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/f5/4ec618ed16cc4f8fb3b701563655a69816155e79e24a17b651541804721d/markdown_it_py-4.0.0.tar.gz", hash = "sha256:cb0a2b4aa34f932c007117b194e945bd74e0ec24133ceb5bac59009cda1cb9f3", size = 73070, upload-time = "2025-08-11T12:57:52.854Z" }
 wheels = [
@@ -1458,29 +1416,17 @@ wheels = [
 ]
 
 [[package]]
-name = "marshmallow"
-version = "3.26.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/55/79/de6c16cc902f4fc372236926b0ce2ab7845268dcc30fb2fbb7f71b418631/marshmallow-3.26.2.tar.gz", hash = "sha256:bbe2adb5a03e6e3571b573f42527c6fe926e17467833660bebd11593ab8dfd57", size = 222095, upload-time = "2025-12-22T06:53:53.309Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/2f/5108cb3ee4ba6501748c4908b908e55f42a5b66245b4cfe0c99326e1ef6e/marshmallow-3.26.2-py3-none-any.whl", hash = "sha256:013fa8a3c4c276c24d26d84ce934dc964e2aa794345a0f8c7e5a7191482c8a73", size = 50964, upload-time = "2025-12-22T06:53:51.801Z" },
-]
-
-[[package]]
 name = "matplotlib"
 version = "3.10.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "contourpy", version = "1.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "contourpy", version = "1.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "contourpy", version = "1.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "cycler" },
     { name = "fonttools" },
     { name = "kiwisolver" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "pillow" },
     { name = "pyparsing" },
@@ -1534,7 +1480,7 @@ version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "markdown-it-py", version = "3.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b2/fd/a756d36c0bfba5f6e39a1cdbdbfdd448dc02692467d83816dff4592a1ebc/mdit_py_plugins-0.5.0.tar.gz", hash = "sha256:f4918cb50119f50446560513a8e311d574ff6aaed72606ddae6d35716fe809c6", size = 44655, upload-time = "2025-08-11T07:25:49.083Z" }
 wheels = [
@@ -1556,7 +1502,7 @@ version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0e/4a/c27b42ed9b1c7d13d9ba8b6905dece787d6259152f2309338aed29b2447b/ml_dtypes-0.5.4.tar.gz", hash = "sha256:8ab06a50fb9bf9666dd0fe5dfb4676fa2b0ac0f31ecff72a6c3af8e22c063453", size = 692314, upload-time = "2025-11-17T22:32:31.031Z" }
 wheels = [
@@ -1607,15 +1553,6 @@ wheels = [
 ]
 
 [[package]]
-name = "mypy-extensions"
-version = "1.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a2/6e/371856a3fb9d31ca8dac321cda606860fa4548858c0cc45d9d1d4ca2628b/mypy_extensions-1.1.0.tar.gz", hash = "sha256:52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558", size = 6343, upload-time = "2025-04-22T14:54:24.164Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/7b/2c79738432f5c924bef5071f933bcc9efd0473bac3b4aa584a6f7c1c8df8/mypy_extensions-1.1.0-py3-none-any.whl", hash = "sha256:1be4cccdb0f2482337c4743e60421de3a356cd97508abadd57d47403e94f5505", size = 4963, upload-time = "2025-04-22T14:54:22.983Z" },
-]
-
-[[package]]
 name = "myst-parser"
 version = "4.0.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1646,32 +1583,32 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "jinja2", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "mdit-py-plugins", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "pyyaml", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "jinja2" },
+    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "mdit-py-plugins" },
+    { name = "pyyaml" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/fa/7b45eef11b7971f0beb29d27b7bfe0d747d063aa29e170d9edd004733c8a/myst_parser-5.0.0.tar.gz", hash = "sha256:f6f231452c56e8baa662cc352c548158f6a16fcbd6e3800fc594978002b94f3a", size = 98535, upload-time = "2026-01-15T09:08:18.036Z" }
 wheels = [
@@ -1710,20 +1647,20 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
@@ -1749,7 +1686,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "llvmlite" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/23/c9/a0fb41787d01d621046138da30f6c2100d80857bf34b3390dd68040f27a3/numba-0.64.0.tar.gz", hash = "sha256:95e7300af648baa3308127b1955b52ce6d11889d16e8cfe637b4f85d2fca52b1", size = 2765679, upload-time = "2026-02-18T18:41:20.974Z" }
 wheels = [
@@ -1823,20 +1760,20 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
@@ -1919,7 +1856,7 @@ name = "nvidia-cudnn-cu12"
 version = "9.10.2.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
+    { name = "nvidia-cublas-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fa/41/e79269ce215c857c935fd86bcfe91a451a584dfc27f1e068f568b9ad1ab7/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:c9132cc3f8958447b4910a1720036d9eff5928cc3179b0a51fb6d167c6cc87d8", size = 705026878, upload-time = "2025-06-06T21:52:51.348Z" },
@@ -1932,7 +1869,7 @@ name = "nvidia-cufft-cu12"
 version = "11.3.3.83"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/bc/7771846d3a0272026c416fbb7e5f4c1f146d6d80704534d0b187dd6f4800/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:848ef7224d6305cdb2a4df928759dca7b1201874787083b6e7550dd6765ce69a", size = 193109211, upload-time = "2025-03-07T01:44:56.873Z" },
@@ -1964,9 +1901,9 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.3.90"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
-    { name = "nvidia-cusparse-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
-    { name = "nvidia-nvjitlink-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
+    { name = "nvidia-cublas-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "nvidia-cusparse-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/32/f7cd6ce8a7690544d084ea21c26e910a97e077c9b7f07bf5de623ee19981/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:db9ed69dbef9715071232caa9b69c52ac7de3a95773c2db65bdba85916e4e5c0", size = 267229841, upload-time = "2025-03-07T01:46:54.356Z" },
@@ -1979,7 +1916,7 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.8.93"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(python_full_version < '3.11' and extra != 'group-8-gymkhana-cpu') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bc/f7/cd777c4109681367721b00a106f491e0d0d15cfa1fd59672ce580ce42a97/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:9b6c161cb130be1a07a27ea6923df8141f3c295852f4b260c65f18f3e0a091dc", size = 288117129, upload-time = "2025-03-07T01:47:40.407Z" },
@@ -2055,7 +1992,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ml-dtypes" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "protobuf" },
     { name = "typing-extensions" },
 ]
@@ -2088,7 +2025,7 @@ dependencies = [
     { name = "coloredlogs" },
     { name = "flatbuffers" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "protobuf" },
     { name = "sympy" },
@@ -2112,22 +2049,22 @@ wheels = [
 ]
 
 [[package]]
-name = "opencv-python"
+name = "opencv-python-headless"
 version = "4.13.0.92"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/6f/5a28fef4c4a382be06afe3938c64cc168223016fa520c5abaf37e8862aa5/opencv_python-4.13.0.92-cp37-abi3-macosx_13_0_arm64.whl", hash = "sha256:caf60c071ec391ba51ed00a4a920f996d0b64e3e46068aac1f646b5de0326a19", size = 46247052, upload-time = "2026-02-05T07:01:25.046Z" },
-    { url = "https://files.pythonhosted.org/packages/08/ac/6c98c44c650b8114a0fb901691351cfb3956d502e8e9b5cd27f4ee7fbf2f/opencv_python-4.13.0.92-cp37-abi3-macosx_14_0_x86_64.whl", hash = "sha256:5868a8c028a0b37561579bfb8ac1875babdc69546d236249fff296a8c010ccf9", size = 32568781, upload-time = "2026-02-05T07:01:41.379Z" },
-    { url = "https://files.pythonhosted.org/packages/3e/51/82fed528b45173bf629fa44effb76dff8bc9f4eeaee759038362dfa60237/opencv_python-4.13.0.92-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0bc2596e68f972ca452d80f444bc404e08807d021fbba40df26b61b18e01838a", size = 47685527, upload-time = "2026-02-05T06:59:11.24Z" },
-    { url = "https://files.pythonhosted.org/packages/db/07/90b34a8e2cf9c50fe8ed25cac9011cde0676b4d9d9c973751ac7616223a2/opencv_python-4.13.0.92-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:402033cddf9d294693094de5ef532339f14ce821da3ad7df7c9f6e8316da32cf", size = 70460872, upload-time = "2026-02-05T06:59:19.162Z" },
-    { url = "https://files.pythonhosted.org/packages/02/6d/7a9cc719b3eaf4377b9c2e3edeb7ed3a81de41f96421510c0a169ca3cfd4/opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:bccaabf9eb7f897ca61880ce2869dcd9b25b72129c28478e7f2a5e8dee945616", size = 46708208, upload-time = "2026-02-05T06:59:15.419Z" },
-    { url = "https://files.pythonhosted.org/packages/fd/55/b3b49a1b97aabcfbbd6c7326df9cb0b6fa0c0aefa8e89d500939e04aa229/opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:620d602b8f7d8b8dab5f4b99c6eb353e78d3fb8b0f53db1bd258bb1aa001c1d5", size = 72927042, upload-time = "2026-02-05T06:59:23.389Z" },
-    { url = "https://files.pythonhosted.org/packages/fb/17/de5458312bcb07ddf434d7bfcb24bb52c59635ad58c6e7c751b48949b009/opencv_python-4.13.0.92-cp37-abi3-win32.whl", hash = "sha256:372fe164a3148ac1ca51e5f3ad0541a4a276452273f503441d718fab9c5e5f59", size = 30932638, upload-time = "2026-02-05T07:02:14.98Z" },
-    { url = "https://files.pythonhosted.org/packages/e9/a5/1be1516390333ff9be3a9cb648c9f33df79d5096e5884b5df71a588af463/opencv_python-4.13.0.92-cp37-abi3-win_amd64.whl", hash = "sha256:423d934c9fafb91aad38edf26efb46da91ffbc05f3f59c4b0c72e699720706f5", size = 40212062, upload-time = "2026-02-05T07:02:12.724Z" },
+    { url = "https://files.pythonhosted.org/packages/79/42/2310883be3b8826ac58c3f2787b9358a2d46923d61f88fedf930bc59c60c/opencv_python_headless-4.13.0.92-cp37-abi3-macosx_13_0_arm64.whl", hash = "sha256:1a7d040ac656c11b8c38677cc8cccdc149f98535089dbe5b081e80a4e5903209", size = 46247192, upload-time = "2026-02-05T07:01:35.187Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/1e/6f9e38005a6f7f22af785df42a43139d0e20f169eb5787ce8be37ee7fcc9/opencv_python_headless-4.13.0.92-cp37-abi3-macosx_14_0_x86_64.whl", hash = "sha256:3e0a6f0a37994ec6ce5f59e936be21d5d6384a4556f2d2da9c2f9c5dc948394c", size = 32568914, upload-time = "2026-02-05T07:01:51.989Z" },
+    { url = "https://files.pythonhosted.org/packages/21/76/9417a6aef9def70e467a5bf560579f816148a4c658b7d525581b356eda9e/opencv_python_headless-4.13.0.92-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:5c8cfc8e87ed452b5cecb9419473ee5560a989859fe1d10d1ce11ae87b09a2cb", size = 33703709, upload-time = "2026-02-05T10:24:46.469Z" },
+    { url = "https://files.pythonhosted.org/packages/92/ce/bd17ff5772938267fd49716e94ca24f616ff4cb1ff4c6be13085108037be/opencv_python_headless-4.13.0.92-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:0525a3d2c0b46c611e2130b5fdebc94cf404845d8fa64d2f3a3b679572a5bd22", size = 56016764, upload-time = "2026-02-05T10:26:48.904Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/b4/b7bcbf7c874665825a8c8e1097e93ea25d1f1d210a3e20d4451d01da30aa/opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:eb60e36b237b1ebd40a912da5384b348df8ed534f6f644d8e0b4f103e272ba7d", size = 35010236, upload-time = "2026-02-05T10:28:11.031Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/33/b5db29a6c00eb8f50708110d8d453747ca125c8b805bc437b289dbdcc057/opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:0bd48544f77c68b2941392fcdf9bcd2b9cdf00e98cb8c29b2455d194763cf99e", size = 60391106, upload-time = "2026-02-05T10:30:14.236Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/c3/52cfea47cd33e53e8c0fbd6e7c800b457245c1fda7d61660b4ffe9596a7f/opencv_python_headless-4.13.0.92-cp37-abi3-win32.whl", hash = "sha256:a7cf08e5b191f4ebb530791acc0825a7986e0d0dee2a3c491184bd8599848a4b", size = 30812232, upload-time = "2026-02-05T07:02:29.594Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/90/b338326131ccb2aaa3c2c85d00f41822c0050139a4bfe723cfd95455bd2d/opencv_python_headless-4.13.0.92-cp37-abi3-win_amd64.whl", hash = "sha256:77a82fe35ddcec0f62c15f2ba8a12ecc2ed4207c17b0902c7a3151ae29f37fb6", size = 40070414, upload-time = "2026-02-05T07:02:26.448Z" },
 ]
 
 [[package]]
@@ -2138,7 +2075,7 @@ dependencies = [
     { name = "alembic" },
     { name = "colorlog" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
@@ -2221,28 +2158,28 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "python-dateutil", marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "tzdata", marker = "(python_full_version >= '3.11' and sys_platform == 'emscripten') or (python_full_version >= '3.11' and sys_platform == 'win32') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "python-dateutil" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2e/0c/b28ed414f080ee0ad153f848586d61d1878f91689950f037f976ce15f6c8/pandas-3.0.1.tar.gz", hash = "sha256:4186a699674af418f655dbd420ed87f50d56b4cd6603784279d9eef6627823c8", size = 4641901, upload-time = "2026-02-17T22:20:16.434Z" }
 wheels = [
@@ -2632,7 +2569,7 @@ version = "0.13.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/d9/b62d5cddb3caa6e5145664bee5ed90223dee23ca887ed3ee479f2609e40a/pyqtgraph-0.13.7.tar.gz", hash = "sha256:64f84f1935c6996d0e09b1ee66fe478a7771e3ca6f3aaa05f00f6e068321d9e3", size = 2343380, upload-time = "2024-04-29T02:18:58.467Z" }
 wheels = [
@@ -2653,7 +2590,7 @@ name = "pytest"
 version = "7.4.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "iniconfig" },
     { name = "packaging" },
@@ -2767,7 +2704,7 @@ name = "pyzmq"
 version = "27.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "cffi", marker = "implementation_name == 'pypy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/04/0b/3c9baedbdf613ecaa7aa07027780b8867f57b6293b6ee50de316c9f3222b/pyzmq-27.1.0.tar.gz", hash = "sha256:ac0765e3d44455adb6ddbf4417dcce460fc40a05978c08efdf2948072f6db540", size = 281750, upload-time = "2025-09-08T23:10:18.157Z" }
 wheels = [
@@ -2834,7 +2771,7 @@ version = "14.3.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "markdown-it-py", version = "3.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "markdown-it-py", version = "4.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pygments" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b3/c6/f3b320c27991c46f43ee9d856302c70dc2d0fb2dba4842ff739d5f46b393/rich-14.3.3.tar.gz", hash = "sha256:b8daa0b9e4eef54dd8cf7c86c03713f53241884e814f4e2f5fb342fe520f639b", size = 230582, upload-time = "2026-02-19T17:23:12.474Z" }
@@ -2884,11 +2821,11 @@ dependencies = [
     { name = "matplotlib" },
     { name = "multiprocess" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pandas", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "pandas", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/16/63/bdde6c303e95e2c819c668076fb3255f4453ee2041103d0edd18a90b6839/salib-1.5.2.tar.gz", hash = "sha256:a8eeedc4e87cf070f7ef450b76cdecd120d1e5c602a9c35855ec7777591f949f", size = 725859, upload-time = "2025-10-12T02:38:50.303Z" }
 wheels = [
@@ -2947,26 +2884,26 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
-    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
+    "python_full_version == '3.11.*' and sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
     "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7a/97/5a3609c4f8d58b039179648e62dd220f89864f56f7357f5d4f45c29eb2cc/scipy-1.17.1.tar.gz", hash = "sha256:95d8e012d8cb8816c226aef832200b1d45109ed4464303e997c5b13122b297c0", size = 30573822, upload-time = "2026-02-23T00:26:24.851Z" }
 wheels = [
@@ -3132,23 +3069,23 @@ resolution-markers = [
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-8-gymkhana-cpu' and extra != 'group-8-gymkhana-gpu'",
 ]
 dependencies = [
-    { name = "alabaster", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "babel", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "colorama", marker = "(python_full_version >= '3.12' and sys_platform == 'win32') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "imagesize", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "jinja2", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "packaging", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "pygments", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "requests", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "roman-numerals", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "snowballstemmer", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-applehelp", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-devhelp", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-jsmath", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-qthelp", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
-    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "alabaster" },
+    { name = "babel" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "imagesize" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pygments" },
+    { name = "requests" },
+    { name = "roman-numerals" },
+    { name = "snowballstemmer" },
+    { name = "sphinxcontrib-applehelp" },
+    { name = "sphinxcontrib-devhelp" },
+    { name = "sphinxcontrib-htmlhelp" },
+    { name = "sphinxcontrib-jsmath" },
+    { name = "sphinxcontrib-qthelp" },
+    { name = "sphinxcontrib-serializinghtml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cd/bd/f08eb0f4eed5c83f1ba2a3bd18f7745a2b1525fad70660a1c00224ec468a/sphinx-9.1.0.tar.gz", hash = "sha256:7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb", size = 8718324, upload-time = "2025-12-31T15:09:27.646Z" }
 wheels = [
@@ -3161,10 +3098,10 @@ version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils", version = "0.21.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "sphinxcontrib-jquery" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/84/68/a1bfbf38c0f7bccc9b10bbf76b94606f64acb1552ae394f0b8285bfaea25/sphinx_rtd_theme-3.1.0.tar.gz", hash = "sha256:b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c", size = 7620915, upload-time = "2026-01-12T16:03:31.17Z" }
@@ -3206,7 +3143,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "sphinx", version = "9.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/de/f3/aa67467e051df70a6330fe7770894b3e4f09436dea6881ae0b4f3d87cad8/sphinxcontrib-jquery-4.1.tar.gz", hash = "sha256:1620739f04e36a2c779f1a131a2dfd49b2fd07351bf1968ced074365933abc7a", size = 122331, upload-time = "2023-03-14T15:01:01.944Z" }
 wheels = [
@@ -3245,7 +3182,7 @@ name = "sqlalchemy"
 version = "2.0.49"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64'" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/09/45/461788f35e0364a8da7bda51a1fe1b09762d0c32f12f63727998d85a873b/sqlalchemy-2.0.49.tar.gz", hash = "sha256:d15950a57a210e36dd4cec1aac22787e2a4d57ba9318233e2ef8b2daf9ff2d5f", size = 9898221, upload-time = "2026-04-03T16:38:11.704Z" }
@@ -3283,9 +3220,9 @@ dependencies = [
     { name = "gymnasium" },
     { name = "matplotlib" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pandas", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "pandas", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "torch", version = "2.10.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
     { name = "torch", version = "2.10.0", source = { registry = "https://pypi.org/simple" }, marker = "extra != 'group-8-gymkhana-cpu' or extra == 'group-8-gymkhana-gpu'" },
     { name = "torch", version = "2.10.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-8-gymkhana-cpu') or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
@@ -3293,18 +3230,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c9/42/f284c28272422262a99cdf35ecd2e283fded2f75327e6d5e82a9f6d6fe62/stable_baselines3-2.7.1.tar.gz", hash = "sha256:cd90d12d9ee0d9584053f12215c1682b313be4e3a8d8007739319799c3d2c071", size = 220719, upload-time = "2025-12-05T11:22:03.691Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/df/cc/a3038d3833f329dcd03b2dce8b778e4b41044caff88b48429473b8629623/stable_baselines3-2.7.1-py3-none-any.whl", hash = "sha256:b017e76dfe5ca0ce6eabb29e79c42e8c7e125d5862bfcd43ce04ec19732348d0", size = 188039, upload-time = "2025-12-05T11:22:00.819Z" },
-]
-
-[package.optional-dependencies]
-extra = [
-    { name = "ale-py" },
-    { name = "opencv-python" },
-    { name = "pillow" },
-    { name = "psutil" },
-    { name = "pygame" },
-    { name = "rich" },
-    { name = "tensorboard" },
-    { name = "tqdm" },
 ]
 
 [[package]]
@@ -3342,7 +3267,7 @@ dependencies = [
     { name = "grpcio" },
     { name = "markdown" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "numpy", version = "2.4.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "pillow" },
     { name = "protobuf" },
@@ -3548,7 +3473,7 @@ name = "tqdm"
 version = "4.67.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-8-gymkhana-cpu' and extra == 'group-8-gymkhana-gpu')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/09/a9/6ba95a270c6f1fbcd8dac228323f2777d886cb206987444e4bce66338dd4/tqdm-4.67.3.tar.gz", hash = "sha256:7d825f03f89244ef73f1d4ce193cb1774a8179fd96f31d7e1dcde62092b960bb", size = 169598, upload-time = "2026-02-03T17:35:53.048Z" }
 wheels = [
@@ -3584,19 +3509,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/72/94/1a15dd82efb362ac84269196e94cf00f187f7ed21c242792a923cdb1c61f/typing_extensions-4.15.0.tar.gz", hash = "sha256:0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466", size = 109391, upload-time = "2025-08-25T13:49:26.313Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl", hash = "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548", size = 44614, upload-time = "2025-08-25T13:49:24.86Z" },
-]
-
-[[package]]
-name = "typing-inspect"
-version = "0.9.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mypy-extensions" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/dc/74/1789779d91f1961fa9438e9a8710cdae6bd138c80d7303996933d117264a/typing_inspect-0.9.0.tar.gz", hash = "sha256:b23fc42ff6f6ef6954e4852c1fb512cdd18dbea03134f91f856a95ccc9461f78", size = 13825, upload-time = "2023-05-24T20:25:47.612Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl", hash = "sha256:9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f", size = 8827, upload-time = "2023-05-24T20:25:45.287Z" },
 ]
 
 [[package]]
@@ -3693,17 +3605,4 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/61/f1/ee81806690a87dab5f5653c1f146c92bc066d7f4cebc603ef88eb9e13957/werkzeug-3.1.6.tar.gz", hash = "sha256:210c6bede5a420a913956b4791a7f4d6843a43b6fcee4dfa08a65e93007d0d25", size = 864736, upload-time = "2026-02-19T15:17:18.884Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4d/ec/d58832f89ede95652fd01f4f24236af7d32b70cab2196dfcc2d2fd13c5c2/werkzeug-3.1.6-py3-none-any.whl", hash = "sha256:7ddf3357bb9564e407607f988f683d72038551200c704012bb9a4c523d42f131", size = 225166, upload-time = "2026-02-19T15:17:17.475Z" },
-]
-
-[[package]]
-name = "yamldataclassconfig"
-version = "1.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dataclasses-json" },
-    { name = "pyyaml" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/18/1d111bfca52fdfba9f83bb01e2c914a3859dd985fb19110f8f5c0e997a72/yamldataclassconfig-1.5.0.tar.gz", hash = "sha256:dbbaa499875b9187b1446279440aa3e8e1dc1d5878fe46a27272b0d4b70b85a4", size = 12858, upload-time = "2020-08-17T07:15:56.82Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/ac/b1460a4331bca86ed9f0b71a025586024a962a90a0b454d6dc10e63854cc/yamldataclassconfig-1.5.0-py3-none-any.whl", hash = "sha256:5b06a5ced890f2e18ec2a42b8e57d6659f2134554eb8402319b22c5993a5725f", size = 12913, upload-time = "2020-08-17T07:15:55.43Z" },
 ]

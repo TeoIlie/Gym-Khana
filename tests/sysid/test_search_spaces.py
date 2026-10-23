@@ -7,6 +7,10 @@ from __future__ import annotations
 
 from copy import deepcopy
 
+import pytest
+
+pytest.importorskip("optuna", reason="needs the sysid group")
+
 from optuna.distributions import FloatDistribution
 
 from examples.analysis.sysid.env import SYSID_PARAMS
