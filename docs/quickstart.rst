@@ -29,7 +29,7 @@ The ego agent index is 0.
 
 ``reset(options)`` returns ``(obs, info)``. Pass ``"poses"`` as a ``(num_agents, 3)`` array of ``[x, y, yaw]`` per agent.
 
-``step(action)`` returns ``(obs, reward, terminated, truncated, info)``. The action is a ``(num_agents, 2)`` array of control inputs per agent (see :doc:`api/action`). The reward is the physics timestep. ``terminated`` flips on collision or after 2 laps; ``truncated`` flips at ``max_episode_steps``.
+``step(action)`` returns ``(obs, reward, terminated, truncated, info)``. The action is a ``(num_agents, 2)`` array of control inputs per agent (see :doc:`api/action`). The reward is the physics timestep. ``terminated`` flips on collision or after 2 laps; ``truncated`` flips at ``max_episode_steps``. ``info["agent_0"]`` holds the car's Frenet pose, vehicle state, and lap count (see :ref:`reading-car-state`).
 
 A working example is in ``examples/waypoint_follow.py``.
 

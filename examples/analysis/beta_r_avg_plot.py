@@ -55,9 +55,9 @@ from train.train_utils import get_output_dirs, print_header
 
 CONTROLLER_TYPE = "learned"
 
-# LEARNED_TYPE = "recover"
-# RUN_ID = "f1mgktxe"
-# DESC = "FINAL transfer model - drift model 8ncsx1rk retrained with Fine-Tuning with Fresh Optimizer + LR Reset + log_std reset + Critic Reinitialization. No curriculum learning, small beta-r initial ranges, no Euclidean reward"
+LEARNED_TYPE = "recover"
+RUN_ID = "f1mgktxe"
+DESC = "FINAL transfer model - drift model 8ncsx1rk retrained with Fine-Tuning with Fresh Optimizer + LR Reset + log_std reset + Critic Reinitialization. No curriculum learning, small beta-r initial ranges, no Euclidean reward"
 
 # LEARNED_TYPE = "recover"
 # RUN_ID = "irdqwnhp"
@@ -71,9 +71,9 @@ CONTROLLER_TYPE = "learned"
 # RUN_ID = "8m5f957h"
 # DESC = "ABLATION recovering model - Euclidean reward, larger beta, r ranges"
 
-LEARNED_TYPE = "recover"
-RUN_ID = "qhj88o3r"
-DESC = "ABLATION recovering model - Euclidean reward, curriculum learning, larger beta, r ranges"
+# LEARNED_TYPE = "recover"
+# RUN_ID = "qhj88o3r"
+# DESC = "ABLATION recovering model - Euclidean reward, curriculum learning, larger beta, r ranges"
 
 
 # LEARNED_TYPE = "transfer"

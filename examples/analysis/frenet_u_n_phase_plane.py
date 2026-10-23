@@ -102,16 +102,9 @@ def collect_phase_plane_data(model, env, num_episodes, dt):
             action, _ = model.predict(obs, deterministic=True)
             obs, reward, done, trunc, info = env.step(action)
 
-            # Extract raw Frenet coordinates from environment
-            track = env.unwrapped.track
-            agent = env.unwrapped.sim.agents[0]
-            std_state = agent.standard_state
-
-            x = std_state["x"]
-            y = std_state["y"]
-            theta = std_state["yaw"]
-
-            s, ey, ephi = track.cartesian_to_frenet(x, y, theta, use_raceline=False)
+            # Raw Frenet coordinates on the centerline
+            frenet = info["agent_0"]["frenet"]
+            ey, ephi = frenet["ey"], frenet["ephi"]
 
             frenet_u_traj.append(ephi)  # heading error
             frenet_n_traj.append(ey)  # lateral deviation

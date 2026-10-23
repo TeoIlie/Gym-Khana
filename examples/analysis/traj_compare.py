@@ -88,15 +88,15 @@ def main():
         "params": params,
     }
     env = gym.make("gymkhana:gymkhana-v0", config=config)
-    obs, _ = env.reset(options={"poses": np.array([[vicon_x[0], vicon_y[0], vicon_yaw[0]]])})
+    obs, info = env.reset(options={"poses": np.array([[vicon_x[0], vicon_y[0], vicon_yaw[0]]])})
 
     has_wheel_omegas = args.model == "std"
     sim_omega_front = []
     sim_omega_rear = []
     if has_wheel_omegas:
-        state = env.unwrapped.sim.agents[0].state
-        sim_omega_front.append(float(state[7]))
-        sim_omega_rear.append(float(state[8]))
+        state = info["agent_0"]["vehicle_state"]
+        sim_omega_front.append(state["omega_front"])
+        sim_omega_rear.append(state["omega_rear"])
 
     # Record initial state
     agent_obs = obs["agent_0"]
@@ -113,7 +113,7 @@ def main():
     # Replay commands
     for i in range(len(cmd_speed)):
         action = np.array([[cmd_steer[i], cmd_speed[i]]])
-        obs, _, _, _, _ = env.step(action)
+        obs, _, _, _, info = env.step(action)
 
         agent_obs = obs["agent_0"]
         sim_x.append(float(agent_obs["pose_x"]))
@@ -126,9 +126,9 @@ def main():
         sim_cmd_speed.append(cmd_speed[i])
         sim_cmd_steer.append(cmd_steer[i])
         if has_wheel_omegas:
-            state = env.unwrapped.sim.agents[0].state
-            sim_omega_front.append(float(state[7]))
-            sim_omega_rear.append(float(state[8]))
+            state = info["agent_0"]["vehicle_state"]
+            sim_omega_front.append(state["omega_front"])
+            sim_omega_rear.append(state["omega_rear"])
 
     env.close()
 

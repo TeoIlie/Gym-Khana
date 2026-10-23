@@ -263,6 +263,40 @@ The env builds the narrowest row the model accepts: 5-wide for ``ks``, 7-wide fo
 
 Only one of ``poses``, ``states``, or ``frenet_states`` can be used per reset call.
 
+.. _reading-car-state:
+
+Reading the car's state
+-----------------------
+
+``reset`` and ``step`` return each car's state in ``info``, keyed by agent id (``"agent_0"``, ``"agent_1"``, ...) like the dict observations. Read the state from here in scripts and analysis code, rather than from ``env.unwrapped`` internals such as ``sim.agents`` or ``_frenet_cache``. It works under any observation type and through every wrapper.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Key
+     - Contents
+   * - ``frenet``
+     - ``{"s", "ey", "ephi"}`` on the active centerline. ``s`` wraps to 0 at the start/finish line.
+   * - ``frenet_raceline``
+     - The same on the raceline. Present only with ``frenet_reference: "raceline"``.
+   * - ``vehicle_state``
+     - ``{"x", "y", "delta", "v_x", "v_y", "yaw", "yaw_rate", "slip"}``, plus ``"omega_front"`` and ``"omega_rear"`` (rad/s) on the ``std`` model.
+   * - ``lap_count``
+     - Laps counted by the env's built-in lap counter.
+
+.. code:: python
+
+   obs, info = env.reset(options={"frenet_states": {"s": 0.0, "v": 1.5}})
+   obs, reward, terminated, truncated, info = env.step(action)
+
+   s = info["agent_0"]["frenet"]["s"]
+   slip = info["agent_0"]["vehicle_state"]["slip"]
+   track_length = env.unwrapped.track_length  # arc length at which s wraps to 0
+
+The values are copies, so storing them across steps is safe.
+
+``frenet`` is always measured on the centerline, the frame the env uses for reward, boundary checks, and lap counting, whatever ``frenet_reference`` is set to. ``frenet_raceline`` is measured on the raceline, which has its own start point and length, so its ``s`` wraps at ``env.unwrapped.raceline_length`` rather than ``track_length``. ``raceline_length`` raises a ``ValueError`` on a map without a raceline.
+
 Debugging and visualization
 ---------------------------
 

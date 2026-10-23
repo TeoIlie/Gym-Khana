@@ -210,6 +210,17 @@ obs, info = env.reset(options={"frenet_states": {"s": 96.0, "v": 4.0, "ephi": 0.
 
 The `gymkhana-env` skill covers the column names, required keys, and limits.
 
+### Reading the car's state
+In scripts and examples, read per-step state from `info` (`reset` and `step` both return it), not from
+`env.unwrapped` internals like `_frenet_cache` or `sim.agents`:
+
+```python
+s = info["agent_0"]["frenet"]["s"]                 # also "ey", "ephi"; "frenet_raceline" with a raceline reference
+slip = info["agent_0"]["vehicle_state"]["slip"]    # standard_state keys; omega_front/omega_rear on STD
+track_length = env.unwrapped.track_length      # centerline s wrap; raceline_length for frenet_raceline
+```
+Tests and `gymkhana/envs/` may still read internals directly.
+
 ### Frequently overridden keys
 - `model`: `ks`, `st`, `stp`, `mb`, or `std` (drift, PAC2002 tires).
 - `control_input`: order-independent; the action array is always `[steer, longitudinal]`.

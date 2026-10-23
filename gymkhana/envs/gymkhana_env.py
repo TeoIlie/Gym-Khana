@@ -845,6 +845,31 @@ class GKEnv(gym.Env):
                     poses[i, 0], poses[i, 1], poses[i, 2], use_raceline=True, debug=debug
                 )
 
+    def _agent_info(self, agent_idx: int) -> dict:
+        """Per-step state of one agent, returned under its agent id in the ``info`` dict.
+
+        This is the public way for external code to read the car's state, instead of reaching into
+        ``env.unwrapped`` internals. Values are copies, so they stay valid after the next step.
+
+        Keys:
+            frenet: ``{"s", "ey", "ephi"}`` on the active centerline. ``s`` wraps to 0 at the start line.
+            frenet_raceline: same on the raceline; present only with ``frenet_reference="raceline"``.
+            vehicle_state: ``{"x", "y", "delta", "v_x", "v_y", "yaw", "yaw_rate", "slip"}``, plus
+                ``"omega_front", "omega_rear"`` (wheel speeds, rad/s) on the STD model.
+            lap_count: laps counted by the env's built-in lap counter.
+        """
+        s, ey, ephi = self._frenet_cache[agent_idx]
+        agent_info = {
+            "frenet": {"s": float(s), "ey": float(ey), "ephi": float(ephi)},
+            # plain dict: standard_state is a numba typed Dict
+            "vehicle_state": dict(self.sim.agents[agent_idx].standard_state),
+            "lap_count": int(self.lap_counts[agent_idx]),
+        }
+        if self._use_raceline_frenet:
+            s, ey, ephi = self._frenet_cache_raceline[agent_idx]
+            agent_info["frenet_raceline"] = {"s": float(s), "ey": float(ey), "ephi": float(ephi)}
+        return agent_info
+
     def _update_state(self):
         """Update env state from the simulator after a step.
 
@@ -1042,7 +1067,7 @@ class GKEnv(gym.Env):
 
         else:
             reward = 0.0
-            track_length = self.track.centerline.spline.s[-1]
+            track_length = self.track_length
 
             for i in range(self.num_agents):
                 # current_s calculated as distance along track centerline from start, in meters
@@ -1092,7 +1117,8 @@ class GKEnv(gym.Env):
                 reset to generate an initial observation).
 
         Returns:
-            Tuple ``(obs, reward, terminated, truncated, info)``.
+            Tuple ``(obs, reward, terminated, truncated, info)``. ``info`` holds one entry per agent id
+            (see :meth:`_agent_info`) with that agent's Frenet pose, vehicle state, and lap count.
         """
 
         # call simulation step
@@ -1169,6 +1195,8 @@ class GKEnv(gym.Env):
             "episode_length": self.current_step,
             "instability_truncation": instability_truncation,
         }
+        for i, agent_id in enumerate(self.agent_ids):
+            info[agent_id] = self._agent_info(i)
         if instability_truncation:
             agent_infos = [self.sim.agents[i]._unstable_info for i in unstable_agents]
             info["unstable_agents"] = unstable_agents
@@ -1436,6 +1464,22 @@ class GKEnv(gym.Env):
         if self.renderer is None:
             return None
         return self.renderer.stop_recording()
+
+    @property
+    def track_length(self) -> float:
+        """Centerline length in metres, the arc length at which Frenet ``s`` wraps to 0."""
+        return float(self.track.centerline.spline.s[-1])
+
+    @property
+    def raceline_length(self) -> float:
+        """Raceline length in metres, the arc length at which ``frenet_raceline`` ``s`` wraps to 0.
+
+        Raises:
+            ValueError: If the map has no raceline (the track would fall back to the centerline).
+        """
+        if self.track.raceline_regular is self.track.centerline_regular:
+            raise ValueError("raceline_length: this map has no raceline (<map>_raceline.csv)")
+        return float(self.track.raceline.spline.s[-1])
 
     @property
     def is_recording(self) -> bool:

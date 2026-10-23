@@ -36,7 +36,7 @@ END_S = None  # End arc length [meters] - None means full track
 # Lap-based data collection parameters
 WARMUP_LAPS = 2  # Number of warm-up laps before recording
 COLLECTION_LAPS = 2  # Number of laps to record data
-AGENT_IDX = 0  # Ego agent index (always 0 for single-agent)
+AGENT_ID = "agent_0"  # Ego agent (single-agent)
 
 
 def plot_beta_r_phase_plane(beta, r, s, output_filename, start_s, end_s):
@@ -98,7 +98,7 @@ def main():
     eval_env = gym.make(get_env_id(), config=CONFIG, render_mode="human")
 
     # Get track length for filtering
-    track_length = eval_env.unwrapped.track.centerline.spline.s[-1]
+    track_length = eval_env.unwrapped.track_length
     end_s = END_S if END_S is not None else track_length
 
     print(f"Track length: {track_length:.2f}m")
@@ -118,21 +118,19 @@ def main():
         obs, reward, done, trunc, info = eval_env.step(action)
         eval_env.render()
 
-        current_laps = eval_env.unwrapped.lap_counts[AGENT_IDX]
+        current_laps = info[AGENT_ID]["lap_count"]
         print(f"\rLaps: {current_laps}", end="")
 
         if current_laps >= WARMUP_LAPS:
             # Extract state from environment
-            agent = eval_env.unwrapped.sim.agents[0]
-            std_state = agent.standard_state
+            std_state = info[AGENT_ID]["vehicle_state"]
 
             # Get beta and r
             beta = std_state["slip"]
             r = std_state["yaw_rate"]
 
             # Get Frenet s-coordinate
-            x, y, theta = std_state["x"], std_state["y"], std_state["yaw"]
-            s, ey, ephi = eval_env.unwrapped.track.cartesian_to_frenet(x, y, theta, use_raceline=False)
+            s = info[AGENT_ID]["frenet"]["s"]
 
             # Collect all data (filter later)
             beta_list.append(beta)

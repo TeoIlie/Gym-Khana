@@ -45,13 +45,11 @@ def reset_at_beta_r(eval_env, beta_deg: float, r_deg: float):
         r_deg: Yaw rate in deg/s
 
     Returns:
-        Initial observation
+        Initial observation and info dict
     """
     np.random.seed()
     frenet_states = {"s": S, "v": TARGET_SPEED, "yaw_rate": np.deg2rad(r_deg), "slip_angle": np.deg2rad(beta_deg)}
-    obs, _ = eval_env.reset(options={"frenet_states": frenet_states})
-
-    return obs
+    return eval_env.reset(options={"frenet_states": frenet_states})
 
 
 def plot_beta_r_convergence(trajectories, output_filename, target_speed):
@@ -193,7 +191,7 @@ def main():
         print(f"Initial state: beta={init_beta}°, r={init_r}°/s")
 
         # Reset at specific beta-r state
-        obs = reset_at_beta_r(eval_env, init_beta, init_r)
+        obs, info = reset_at_beta_r(eval_env, init_beta, init_r)
 
         # Data collection for this trajectory
         traj_beta = []
@@ -201,8 +199,7 @@ def main():
         traj_time = []
 
         # Record initial state (timestep 0) before any actions
-        agent = eval_env.unwrapped.sim.agents[0]
-        std_state = agent.standard_state
+        std_state = info["agent_0"]["vehicle_state"]
         beta_rad = std_state["slip"]
         r_rad = std_state["yaw_rate"]
         traj_beta.append(np.rad2deg(beta_rad))
@@ -222,8 +219,7 @@ def main():
             eval_env.render()
 
             # Extract state
-            agent = eval_env.unwrapped.sim.agents[0]
-            std_state = agent.standard_state
+            std_state = info["agent_0"]["vehicle_state"]
 
             # Get beta and r (in radians, rad/s)
             beta_rad = std_state["slip"]

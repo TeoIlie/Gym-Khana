@@ -65,7 +65,7 @@ MAX_RESETS = 50
 # 11 laps of a ~25 m track at ~5 m/s is ~5.5k steps; the env default of 4096 (41 s) is far too low.
 MAX_EPISODE_STEPS = 100_000
 
-AGENT_IDX = 0
+AGENT_ID = "agent_0"
 
 
 def build_env(controller, map_name, track_direction, render=False):
@@ -93,16 +93,16 @@ def collect_lap_times(env, controller, n_laps, render=False):
         peaks: dict of per-run maxima (v_x, v_y, |beta|) over timed laps only.
     """
     dt = env.unwrapped.timestep
-    track_length = env.unwrapped.track.centerline.spline.s[-1]
+    track_length = env.unwrapped.track_length
     print(f"Track length: {track_length:.2f} m")
 
-    obs, _ = env.reset(options=RESET_OPTIONS)
+    obs, info = env.reset(options=RESET_OPTIONS)
     controller.on_reset(obs)
 
     lap_times = []
     resets = 0
     step = 0
-    s_prev = env.unwrapped._frenet_cache[AGENT_IDX, 0]
+    s_prev = info[AGENT_ID]["frenet"]["s"]
     armed = False
     lap_start_step = None  # stays None until the first wrap arms the timer
 
@@ -113,15 +113,15 @@ def collect_lap_times(env, controller, n_laps, render=False):
 
     while len(lap_times) < n_laps:
         action = controller.get_action(obs)
-        obs, _, done, trunc, _ = env.step(action)
+        obs, _, done, trunc, info = env.step(action)
         if render:
             env.render()
         step += 1
 
-        st = env.unwrapped.sim.agents[AGENT_IDX].standard_state
+        st = info[AGENT_ID]["vehicle_state"]
         lap_states.append((st["v_x"], st["v_y"], st["slip"]))
 
-        s = env.unwrapped._frenet_cache[AGENT_IDX, 0]
+        s = info[AGENT_ID]["frenet"]["s"]
 
         # A lap is an `s` wrap: high near the end of the lap, low just after. `armed` forces the
         # car to reach mid-track first, so one oscillating across the start line cannot bank
@@ -146,9 +146,9 @@ def collect_lap_times(env, controller, n_laps, render=False):
                     "The controller cannot complete laps on this track."
                 )
             print(f"  Episode ended ({'terminated' if done else 'truncated'}) — discarding partial lap, resetting")
-            obs, _ = env.reset(options=RESET_OPTIONS)
+            obs, info = env.reset(options=RESET_OPTIONS)
             controller.on_reset(obs)
-            s_prev = env.unwrapped._frenet_cache[AGENT_IDX, 0]
+            s_prev = info[AGENT_ID]["frenet"]["s"]
             lap_start_step, armed = None, False
             lap_states = []
 
