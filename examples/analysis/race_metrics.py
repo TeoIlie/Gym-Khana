@@ -19,7 +19,7 @@ Usage — classic baselines:
 The learned controller expects the model at outputs/downloads/<run_id>/model.zip; download
 it first with `python train/ppo_race.py --m d --run_id <run_id>`.
 
-Output saved to figures/analysis/race_metrics/<controller_type or run_id>/
+Output saved to figures/analysis/race_metrics/<controller_type or run_id>/<map>_<track_direction>/
 """
 
 import argparse
@@ -209,7 +209,7 @@ def parse_args():
     parser.add_argument("--desc", default=None, help="Short description of the model")
     parser.add_argument("--laps", type=int, default=N_LAPS, help="Number of laps to time")
     parser.add_argument("--map", default=MAP, help="Map name")
-    parser.add_argument("--track_direction", default=TRACK_DIRECTION, help="Map name")
+    parser.add_argument("--track_direction", default=TRACK_DIRECTION, help="Track direction: 'normal', 'reverse'")
     parser.add_argument("--render", action="store_true", help="Open a render window to watch the run")
     return parser.parse_args()
 
@@ -235,7 +235,7 @@ def main():
     proj_root, _ = get_output_dirs()
 
     label = run_id if controller_type == "learned" else controller_type
-    subfolder = f"{proj_root}/figures/analysis/race_metrics/{label}"
+    subfolder = f"{proj_root}/figures/analysis/race_metrics/{label}/{map_name}_{track_direction}"
     os.makedirs(subfolder, exist_ok=True)
 
     model_path = f"{proj_root}/outputs/downloads/{run_id}/model.zip" if controller_type == "learned" else None
