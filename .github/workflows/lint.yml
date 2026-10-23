@@ -13,24 +13,13 @@ jobs:
   lint:
 
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.10"]
-
     steps:
     - uses: actions/checkout@v4
 
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
-      with:
-        python-version: ${{ matrix.python-version }}
-
-    - name: Install ruff
-      run: pip install ruff==0.15.6
+    - uses: astral-sh/setup-uv@v10.3.2
 
     - name: Lint with ruff
-      run: ruff check --ignore I .
+      run: uvx ruff@0.15.6 check --ignore I .
 
     - name: Check formatting with ruff
-      run: ruff format --check .
+      run: uvx ruff@0.15.6 format --check .

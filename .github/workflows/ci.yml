@@ -38,18 +38,16 @@ jobs:
       with:
         submodules: recursive
 
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+    - name: Set up uv and Python ${{ matrix.python-version }}
+      uses: astral-sh/setup-uv@v10.3.2
       with:
         python-version: ${{ matrix.python-version }}
-        
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
     - name: Install
-      run: |
-        python -m pip install --upgrade pip
-        pip install poetry
-        poetry install --all-groups
-    
+      run: uv sync --locked
+
     - name: Test with pytest
-      run: |
-        poetry run pytest
+      run: uv run pytest
 
