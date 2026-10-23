@@ -26,22 +26,7 @@ def main():
         render_mode="human",
     )
 
-    x, y, yaw = env.unwrapped.track.frenet_to_cartesian(s=0, ey=0, ephi=0)
-
-    init_state = np.array(
-        [
-            [
-                x,  # x position (Cartesian coordinates)
-                y,  # y position (Cartesian coordinates)
-                0.0,  # delta (steering angle)
-                TARGET_SPEED,  # v (velocity)
-                yaw,  # yaw angle (Cartesian orientation)
-                0.0,  # yaw_rate
-                0.0,  # slip_angle
-            ]
-        ]
-    )
-    obs, _ = env.reset(options={"states": init_state})
+    obs, _ = env.reset(options={"frenet_states": {"s": 0.0, "v": TARGET_SPEED}})
 
     print("Centerline Tracking Controller")
     print("==============================")

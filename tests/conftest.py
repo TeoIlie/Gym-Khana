@@ -8,6 +8,7 @@ MUST NOT mutate the env in ways that leak to other tests.
 import gymnasium as gym
 import pytest
 
+from gymkhana import drift_config
 from gymkhana.envs import GKEnv
 
 
@@ -70,6 +71,15 @@ def spielberg_std_env_unnormalized():
             "control_input": ["accl", "steering_angle"],
         },
     )
+    env.reset()
+    yield env
+    env.close()
+
+
+@pytest.fixture(scope="session")
+def spielberg_drift_env():
+    """Shared Spielberg env built from the public drift_config preset (STD, drift_real observations)."""
+    env = gym.make("gymkhana:gymkhana-v0", config=drift_config(map="Spielberg"))
     env.reset()
     yield env
     env.close()

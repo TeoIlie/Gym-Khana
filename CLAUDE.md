@@ -106,6 +106,12 @@ Configuration (`pyproject.toml` under `[tool.ruff]`):
 - Line length: 120 characters
 - Target: Python 3.10+
 - Lint rules: E (pycodestyle), F (pyflakes/unused imports), W (warnings), I (isort)
+──
+### Documenting Changes
+After implementing a user-facing feature, config option, behaviour change, or user-visible fix, run the
+`document-change` skill before reporting the work as done. It updates `CHANGELOG.md` `[Unreleased]`, the
+matching `docs/*.rst` page, and `README.md` for headline features. Skip it for pure refactors, tests, and
+internal-only changes.
 
 ## Architecture Overview
 
@@ -173,46 +179,49 @@ Configuration (`pyproject.toml` under `[tool.ruff]`):
 
 ## Important Configuration Options
 
-### Vehicle Models and Control
+### Choosing a config
+Never hand-write a full env config. Start from one of these and override only the keys you need:
+
+- **`drift_config(map=..., **overrides)`** (`gymkhana/presets.py`): the standard drift setup used for
+  training. Read the function for its current values.
+- **`train/config/env_config.py`**: `get_drift_test_config()`, `get_drift_train_config()`,
+  `get_recovery_test_config()`, `get_recovery_train_config()`. These are `drift_config` plus the experiment
+  settings in `gym_config.yaml` (map, track pool, track direction, debug renders; domain randomization for
+  train). They change whenever that YAML is edited for an experiment.
+- **`GKEnv.default_config()`**: the env's built-in defaults, which any key left out of a partial dict falls
+  back to. These are the original f1tenth defaults, not the drift setup.
+
+The `gymkhana-env` skill says which one to use for tests, prototypes, analysis, and training.
+
 ```python
-env = gym.make('gymkhana:gymkhana-v0', config={
-    'model': 'std',  # Use 'std' for drifting with PAC2002 tire model
-    'control_input': ['accl', 'steering_angle'],  # Order-independent; action array is always [steer, longitudinal]
-    'params': GKEnv.f1tenth_std_vehicle_params(),  # Drift parameters for 1/10 scale
-})
+from gymkhana import drift_config
+
+env = gym.make("gymkhana:gymkhana-v0", config=drift_config(map="Drift", track_direction="reverse"))
 ```
 
-### Observation Configuration
+### Starting the car in a specific state
+Use the `frenet_states` reset option (handled in `GKEnv.reset`) instead of converting a pose to Cartesian by hand.
+It is the `states` array with the pose columns 0, 1, 4 as `[s, ey, ephi]` on the active centerline. For hand-written
+starts, pass it (or `poses` / `states`) as a dict keyed by column name; values left out are 0:
+
 ```python
-config = {
-    'observation_config': {'type': 'drift'},  # or 'rl' for standard RL observations
-    'lookahead_n_points': 10,  # Number of lookahead points (default: 10)
-    'lookahead_ds': 0.3,  # Spacing between points in meters (default: 0.3m)
-    'normalize_obs': True,  # Enable observation normalization (only for 'drift' obs)
-    'normalize_act': True,  # Enable action normalization
-}
+obs, info = env.reset(options={"frenet_states": {"s": 96.0, "v": 4.0, "ephi": 0.1, "yaw_rate": 2.0, "slip_angle": 0.5}})
 ```
 
-### Collision and Safety
-```python
-config = {
-    'predictive_collision': True,  # True for TTC collision checking, False for Frenet-based
-    'wall_deflection': False,  # False treats edges as boundaries, True as walls causing collision
-}
-```
+The `gymkhana-env` skill covers the column names, required keys, and limits.
 
-### Debugging and Visualization
-```python
-config = {
-    'render_mode': 'human',  # Enable visualization
-    'render_track_lines': True,  # Render centerline (green) and raceline (red)
-    'render_lookahead_curvatures': True,  # Visualize lookahead curvature points (yellow)
-    'debug_frenet_projection': True,  # Visualize Frenet coordinate accuracy
-    'record_obs_min_max': True,  # Record min/max observations for normalization tuning
-}
-```
+### Frequently overridden keys
+- `model`: `ks`, `st`, `stp`, `mb`, or `std` (drift, PAC2002 tires).
+- `control_input`: order-independent; the action array is always `[steer, longitudinal]`.
+- `observation_config`: `{"type": ...}` with `drift_real`, `drift`, `rl`, `frenet_dynamic_state`, and others
+  (see `observation_factory`). Models trained before 2026-05-14 use `drift` with `accl` control.
+- `predictive_collision`: `True` for TTC collision checking, `False` for Frenet-based boundary checks.
+- `wall_deflection`: `False` treats track edges as boundaries, `True` as walls.
+- Debug rendering: `render_track_lines`, `render_lookahead_curvatures`, `debug_frenet_projection`. Pass
+  `render_mode="human"` to `gym.make`, not inside `config`.
+- `record_obs_min_max`: records observation min/max for tuning normalization bounds.
 
-Debug with breakpoints by looping through environment steps (see `tests/drift_debug.py`).
+Debug with breakpoints by looping through environment steps (see `examples/drift_debug.py`).
 
 ### Saving Frames and Videos
 

@@ -268,9 +268,9 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
 ### `env.reset()` Options
 
 1. **Poses** and **States** can be used to initialize vehicles at specific configurations. Note:
-   - Only one of `poses` or `states` can be used per reset call (not both)
+   - Only one of `poses`, `states`, or `frenet_states` can be used per reset call
    - All **[x, y, yaw]** values are in Cartesian coordinates
-   - To use Frenet coordinates, convert first using `frenet_to_cartesian()` in `gymkhana/envs/track/track.py`
+   - To give the pose in Frenet coordinates (arc length, lateral and heading offset) instead, use `frenet_states` (item 4)
 
 2. **Poses**: Reset agents at a specific pose
    ```python
@@ -284,7 +284,7 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
    env.reset(options={"poses": poses})
    ```
 
-3. **States**: Reset agents to a full 7-d state (only for `model='std'`)
+3. **States**: Reset agents to a full 7-d state (`st`, `stp`, and `std` models)
    ```python
    # Single agent: [x, y, delta, v, yaw, yaw_rate, slip_angle]
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle]])
@@ -298,6 +298,19 @@ Works with all observation types (`OriginalObservation`, `FeaturesObservation`, 
    # [x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]  (STD only)
    states = np.array([[x, y, delta, v, yaw, yaw_rate, slip_angle, omega_f, omega_r]])
    env.reset(options={"states": states})
+   ```
+
+4. **Frenet states**: the same array as `states`, with the pose columns 0, 1, 4 as `[s, ey, ephi]` on the active centerline instead of `[x, y, yaw]` (works with `track_direction="random"`). See the [configuration docs](https://gym-khana.readthedocs.io/en/latest/configuration.html#reset-options).
+   ```python
+   # [s, ey, delta, v, ephi, yaw_rate, slip_angle]
+   frenet_states = np.array([[0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0]])  # start line at 4 m/s
+   obs, info = env.reset(options={"frenet_states": frenet_states})
+   ```
+
+5. **Dict form**: `poses`, `states`, and `frenet_states` also accept a dict keyed by column name. Values left out are 0, except the pose (`x`, `y`, `yaw`, or `s` for `frenet_states`), so you do not need to know the column order. See the [configuration docs](https://gym-khana.readthedocs.io/en/latest/configuration.html#reset-options) for the column names.
+   ```python
+   obs, info = env.reset(options={"frenet_states": {"s": 0.0, "v": 4.0}})                 # same start as above
+   obs, info = env.reset(options={"states": {"x": x, "y": y, "yaw": yaw, "v": 4.0}})
    ```
 
 ## Customization
