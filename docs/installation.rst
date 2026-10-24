@@ -69,15 +69,13 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
      - omegaconf and pydantic, used by some example scripts
    * - ``docs``
      - Sphinx and its theme, to build these docs
-   * - ``cpu``
-     - CPU-only torch. Without it, torch comes from PyPI, which on Linux is the CUDA 12.8 build (NVIDIA driver 570 or newer)
+   * - ``gpu`` / ``cpu``
+     - Which torch build to install, see :ref:`torch-build` below
 
 .. code:: bash
 
    uv sync                                      # simulator + dev tools
-   uv sync --group train                        # + RL training, CUDA torch on Linux
-   uv sync --group train --group cpu            # + RL training, CPU-only torch
-   uv sync --all-groups --no-group gpu          # everything, CPU-only torch (what CI runs)
+   uv sync --group train --group sysid          # + RL training and system identification
 
 .. note::
 
@@ -85,9 +83,26 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
    every group you use each time. A plain ``uv sync`` after ``uv sync --group train`` uninstalls the
    training dependencies. ``uv run`` does not remove anything.
 
-``--all-groups`` on its own fails, because the ``cpu`` and ``gpu`` groups select two different torch
-builds; add ``--no-group gpu`` or ``--no-group cpu``. Tests that need the ``train`` or ``sysid`` group
-are skipped when it is not installed, and show as skipped in the pytest summary.
+Tests that need the ``train`` or ``sysid`` group are skipped when it is not installed, and show as
+skipped in the pytest summary.
+
+.. _torch-build:
+
+GPU or CPU torch
+~~~~~~~~~~~~~~~~
+
+Torch comes with the ``train`` group. Add ``gpu`` or ``cpu`` to choose its build; with neither, you get
+``gpu``. Rerun with the other group to switch.
+
+.. code:: bash
+
+   uv sync --group train --group sysid --group gpu   # CUDA 12.8 on Linux, NVIDIA driver 570+
+   uv sync --group train --group sysid --group cpu   # CPU only
+   uv sync --all-groups --no-group cpu               # everything, GPU
+   uv sync --all-groups --no-group gpu               # everything, CPU (what CI runs)
+
+``--all-groups`` alone fails because ``gpu`` and ``cpu`` conflict. Check the build with
+``python -c "import torch; print(torch.cuda.is_available())"``.
 
 Using pip
 ---------
