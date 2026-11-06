@@ -25,12 +25,11 @@ jobs:
     #   QT_QPA_PLATFORM: offscreen
 
     steps:
-    # Restores the packages' files from cache; apt mirrors are occasionally slow (up to ~170 s)
+    # Plain apt so a failed install stops the job; apt mirrors are occasionally slow (up to ~170 s)
     - name: Install openGL
-      uses: awalsh128/cache-apt-pkgs-action@v1.6.3
-      with:
-        packages: freeglut3-dev libglib2.0-0 libsm6 libxrender1 libxext6 libxkbcommon-x11-0 libdbus-1-dev
-        version: 1.0
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends freeglut3-dev libegl1 libglib2.0-0t64 libsm6 libxrender1 libxext6 libxkbcommon-x11-0 libdbus-1-dev
 
     - uses: actions/checkout@v4
       with:
