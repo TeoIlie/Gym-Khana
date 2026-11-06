@@ -24,6 +24,26 @@ rendering aborts with ``Could not load the Qt platform plugin "xcb"``.
    sudo dnf install xcb-util-cursor     # Fedora
    sudo pacman -S xcb-util-cursor       # Arch
 
+.. note::
+
+   The same error appears, along with ``could not connect to display``, when no display is available, for
+   example over SSH or in tmux. In that case, installing the package does not help. Use one of these options
+   instead.
+
+   **Option 1: show the window on the machine's desktop.** This needs a logged-in desktop session. Set
+   ``DISPLAY`` to that session's display number, which varies by machine. To find it, look for an entry like
+   ``:1`` in the output of ``who``, or run ``echo $DISPLAY`` in a terminal on the desktop.
+
+   .. code:: bash
+
+      DISPLAY=:1 python train/ppo_race.py --m e
+
+   **Option 2: skip the window and record a video** to ``figures/videos/``, then copy it to your own machine to watch.
+
+   .. code:: bash
+
+      QT_QPA_PLATFORM=offscreen python train/ppo_race.py --m e --record
+
 Using uv (recommended)
 ----------------------
 
