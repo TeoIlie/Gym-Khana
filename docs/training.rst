@@ -8,6 +8,19 @@ Training
 
 Gym-Khana integrates with `Stable Baselines3 <https://stable-baselines3.readthedocs.io/>`_ for PPO training and `Weights & Biases <https://wandb.ai/>`_ for experiment tracking.
 
+Installing the training dependencies
+------------------------------------
+
+The training scripts need the ``train`` dependency group. Pick the torch build with the ``cpu`` group:
+
+.. code:: bash
+
+   uv sync --group train              # CUDA 12.8 torch on Linux, for GPU training (NVIDIA driver 570+)
+   uv sync --group train --group cpu  # CPU-only torch: evaluation, short runs, machines without an NVIDIA GPU
+
+The CPU build is about 3 GB smaller. SB3 picks the device automatically (``device="auto"``), so the
+same scripts run on either build. See :doc:`installation` for the other groups.
+
 Training scripts
 ----------------
 

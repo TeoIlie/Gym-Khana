@@ -1,9 +1,10 @@
 import pathlib
 import tarfile
 import tempfile
+import urllib.error
+import urllib.request
 
 import numpy as np
-import requests
 from numba import njit
 
 MAPS_URL = "https://github.com/TeoIlie/F1TENTH_Racetracks/releases/download/v1.6.0"
@@ -44,14 +45,19 @@ def find_track_dir(track_name: str) -> pathlib.Path:
     if not (cache_map_dir / track_name).exists():
         print("Downloading Files for: " + track_name)
         tracks_url = f"{MAPS_URL}/{track_name}.tar.xz"
-        tracks_r = requests.get(url=tracks_url, allow_redirects=True)
-        if tracks_r.status_code == 404:
-            raise FileNotFoundError(f"No map exists for {track_name}.")
+        # urlopen follows the redirect from the GitHub release URL to its storage host
+        try:
+            with urllib.request.urlopen(tracks_url) as response:
+                content = response.read()
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                raise FileNotFoundError(f"No map exists for {track_name}.") from ex
+            raise
 
         tempdir = tempfile.gettempdir() + "/"
 
         with open(tempdir + track_name + ".tar.xz", "wb") as f:
-            f.write(tracks_r.content)
+            f.write(content)
 
         print("Extracting Files for: " + track_name)
         tracks_file = tarfile.open(tempdir + track_name + ".tar.xz")

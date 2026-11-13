@@ -7,6 +7,8 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 
+pytest.importorskip("stable_baselines3", reason="needs the train group")
+
 from train.callbacks import CurriculumLearningCallback, CurriculumRange, make_curriculum_callback
 from train.config import env_config as env_config_module
 

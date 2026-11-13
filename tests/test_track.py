@@ -2,6 +2,7 @@ import pathlib
 import tarfile
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import MagicMock, patch
 
 import numpy as np
@@ -106,13 +107,14 @@ class TestTrack(unittest.TestCase):
                 tar.add(track_dir, arcname=fake_track)
             tar_bytes = tar_path.read_bytes()
 
-        mock_resp = MagicMock(status_code=200, content=tar_bytes)
+        mock_resp = MagicMock()
+        mock_resp.__enter__.return_value.read.return_value = tar_bytes
 
         with tempfile.TemporaryDirectory() as fake_home, tempfile.TemporaryDirectory() as fake_tmp:
             with (
                 patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)),
                 patch("gymkhana.envs.track.track_utils.tempfile.gettempdir", return_value=fake_tmp),
-                patch("gymkhana.envs.track.track_utils.requests.get", return_value=mock_resp) as mock_get,
+                patch("gymkhana.envs.track.track_utils.urllib.request.urlopen", return_value=mock_resp) as mock_get,
             ):
                 # First call: should download and extract
                 result = find_track_dir(fake_track)
@@ -120,7 +122,7 @@ class TestTrack(unittest.TestCase):
                 from gymkhana.envs.track.track_utils import MAPS_URL
 
                 expected_url = f"{MAPS_URL}/{fake_track}.tar.xz"
-                mock_get.assert_called_once_with(url=expected_url, allow_redirects=True)
+                mock_get.assert_called_once_with(expected_url)
                 self.assertTrue(result.exists())
                 self.assertEqual(result.stem, fake_track)
                 self.assertTrue((result / f"{fake_track}_map.yaml").exists())
@@ -134,11 +136,11 @@ class TestTrack(unittest.TestCase):
 
     def test_find_track_dir_raises_on_404(self):
         """Test that a 404 response raises FileNotFoundError."""
-        mock_resp = MagicMock(status_code=404)
+        not_found = urllib.error.HTTPError("https://example.invalid", 404, "Not Found", None, None)
 
         with tempfile.TemporaryDirectory() as fake_home:
             with patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)):
-                with patch("gymkhana.envs.track.track_utils.requests.get", return_value=mock_resp):
+                with patch("gymkhana.envs.track.track_utils.urllib.request.urlopen", side_effect=not_found):
                     with self.assertRaises(FileNotFoundError):
                         find_track_dir("NonExistentTrack")
 
@@ -153,7 +155,7 @@ class TestTrack(unittest.TestCase):
             (cache_dir / "dummy.txt").write_text("cached")
 
             with patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)):
-                with patch("gymkhana.envs.track.track_utils.requests.get") as mock_get:
+                with patch("gymkhana.envs.track.track_utils.urllib.request.urlopen") as mock_get:
                     result = find_track_dir(fake_track)
 
                     mock_get.assert_not_called()

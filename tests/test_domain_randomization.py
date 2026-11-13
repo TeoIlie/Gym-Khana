@@ -336,6 +336,7 @@ def test_make_eval_env_disables_train_only_features():
     cumulative obs-bounds tracker that's only meant to summarize training
     rollouts).
     """
+    pytest.importorskip("stable_baselines3", reason="needs the train group")
     from train.config.env_config import get_drift_test_config, get_recovery_test_config
     from train.train_utils import make_eval_env
 

@@ -38,6 +38,19 @@ macOS Big Sur and above
 
    This can be safely ignored. The environment will still work without error.
 
+Map download fails with ``CERTIFICATE_VERIFY_FAILED`` on macOS
+--------------------------------------------------------------
+
+.. warning::
+
+   Maps not in the local ``maps/`` directory are downloaded with Python's ``urllib``, which uses the
+   system's CA certificates. A Python installed from python.org on macOS has none until its certificate
+   installer has been run, so the download fails with
+   ``ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED]``.
+
+   **Fix.** Run ``Install Certificates.command`` from the ``/Applications/Python 3.x/`` folder once.
+   Python from Homebrew, uv, or pyenv is not affected.
+
 .. _acados-vcs-versioning:
 
 acados_template install fails with ``No module named 'vcs_versioning'``
@@ -60,7 +73,9 @@ acados_template install fails with ``No module named 'vcs_versioning'``
    ``sys.path``, hits the broken egg, and aborts. Nothing is wrong with the cmake build or the environment
    variables.
 
-   **Fix.** Install ``setuptools_scm`` with pip first — pip resolves ``vcs-versioning`` correctly — so the
+   **Fix.** Install with ``uv pip install -e ~/software/acados/interfaces/acados_template`` as in
+   :ref:`additional-dependencies`; uv does not take the legacy egg path, so the error does not occur.
+   With pip, install ``setuptools_scm`` with pip first — pip resolves ``vcs-versioning`` correctly — so the
    legacy path sees the requirement already satisfied and skips the egg download. The stale ``.eggs/``
    directory must also be removed, since it stays on ``sys.path`` and reproduces the error otherwise.
 

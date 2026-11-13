@@ -49,21 +49,34 @@ Gym-Khana is available as a PyPI package with only the gym environment, or as a 
 Install the gym environment from PyPI with:
 
 ```bash
-pip install gymkhana
+pip install gymkhana               # the gym environment
+pip install "gymkhana[inference]"  # + onnxruntime, to run exported ONNX policies
 ```
 
-Alternatively, to use all features, or for development (training, controllers, analysis, etc.), clone the full repo and install dependencies using `poetry`:
+Alternatively, to use all features, or for development (training, controllers, analysis, etc.), clone the full repo and install dependencies with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
 git clone --recurse-submodules https://github.com/TeoIlie/Gym-Khana.git
 cd Gym-Khana
-mise install # mise users only: installs the Python 3.12 pinned in mise.toml
-poetry install --all-groups
-source .venv/bin/activate # or instead of sourcing, prefix commands with `poetry run`
+uv sync # simulator, examples, tests and dev tools
+source .venv/bin/activate # or instead of sourcing, prefix commands with `uv run`
 pre-commit install # wire up the git hook for ruff formatting/linting on commit
 ```
 
-Gym-Khana requires Python 3.10–3.12 — check yours with `python3 --version`. Two tracked config files keep the setup identical across machines: `poetry.toml` puts the virtualenv at `.venv/` in the project root, and `mise.toml` pins Python 3.12. If your `python3` falls outside the supported range (common on rolling-release distros), install [mise](https://mise.jdx.dev) and run `mise install` first; poetry then picks up the pinned interpreter on its own. If it is already in range, skip that line.
+That is enough to run the simulator and the examples below. For other features, add a `--group` for each one you need, e.g. `uv sync --group train --group sysid`:
+
+| Group | Adds |
+|---|---|
+| `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export |
+| `sysid` | system identification: optuna, cmaes, SALib, wandb |
+| `mpc` | casadi, for the MPC controllers (acados is installed separately, see below) |
+| `examples` | omegaconf, pydantic, for some example scripts |
+| `docs` | Sphinx, to build the docs |
+| `cpu` | CPU-only torch (smaller); without it, Linux gets the CUDA 12.8 build |
+
+`uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` or `sysid` are skipped when those groups are missing.
+
+Gym-Khana requires Python 3.10–3.12. uv uses the Python 3.12 pinned in `.python-version`, and downloads it if it is not installed.
 
 On Linux, rendering also needs `sudo apt install libxcb-cursor0` (Fedora/Arch: `xcb-util-cursor`).
 
@@ -113,14 +126,18 @@ how older GCC (and therefore the Ubuntu build) treats it:
 cmake -DACADOS_WITH_QPOASES=ON -DCMAKE_C_FLAGS="-Wno-error=incompatible-pointer-types" ..
 ```
 
-Next, install the `acados_template` inside your virtual environment, with editable mode. Activate it with `source .venv/bin/activate` and then run the following command:
+Next, install the `acados_template` Python interface into `.venv` in editable mode. Sync the `mpc` group first so it uses the locked `casadi`:
 
 ```bash
-# Python interface
-pip install -e ~/software/acados/interfaces/acados_template
+uv sync --group mpc                # plus any other groups you use
+uv pip install -e ~/software/acados/interfaces/acados_template
 ```
 
+`acados_template` is not in `uv.lock`, so a later `uv sync` removes it. Pass `--inexact` to keep it (`uv sync --inexact --group mpc ...`), or reinstall it after syncing. `uv run` leaves it in place.
+
 ## Training
+
+Install the training dependencies first with `uv sync --group train`, or `uv sync --group train --group cpu` for CPU-only torch (see [Training](https://gym-khana.readthedocs.io/en/latest/training.html) in the docs).
 
 The main racing training script is at `train/ppo_race.py`. The recovery training script is at `train/ppo_recover.py`. Both include functionality for:
 1. **Train** (`--m t`): Train a new model with parallel environments using `SubprocVecEnv` and `train/config` params
@@ -153,7 +170,7 @@ To use policies in other packages, such as a ROS2 package for sim-to-real transf
 python3 train/export_onnx.py --path <SB3 model path>
 ```
 
-Run the policy with ONNX using `OnnxPolicyRunner` defined in `gymkhana/inference/onnx_runner.py`. For example for a racing policy:
+Run the policy with ONNX using `OnnxPolicyRunner` defined in `gymkhana/inference/onnx_runner.py`, which needs `onnxruntime`: it comes with the `train` group, or with `pip install "gymkhana[inference]"` for PyPI users. For example for a racing policy:
 
 ```bash
 python3 train/ppo_race.py --m x --path <ONNX model path>
@@ -344,7 +361,7 @@ Custom maps can be created using the git submodule <https://github.com/TeoIlie/F
 
 Run formatting and auto-fixes manually with `ruff check --fix . && ruff format .` Fixes also are applied before commits due to `.pre-commit-config.yaml` file, with `pre-commit` dependency.
 
-`poetry install` provides `pre-commit`, but the git hook is wired up once per clone with `pre-commit install`. After that, ruff runs on staged files at every commit. Run `pre-commit run --all-files` to check the whole repo.
+`uv sync` provides `pre-commit`, but the git hook is wired up once per clone with `pre-commit install`. After that, ruff runs on staged files at every commit. Run `pre-commit run --all-files` to check the whole repo.
 
 ### Documentation
 

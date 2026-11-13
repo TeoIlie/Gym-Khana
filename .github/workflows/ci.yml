@@ -9,47 +9,55 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
-    # env:
+    env:
+      NUMBA_CACHE_DIR: ${{ github.workspace }}/.numba_cache
     #   QT_QPA_PLATFORM: offscreen
 
     steps:
-    # torch + CUDA wheels (pulled in by stable-baselines3) exceed the runner's free disk space
-    - name: Free disk space
-      run: |
-        df -h /
-        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
-          /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
-        df -h /
-
-    - name: Update apt
-      run: sudo apt-get update
-
+    # Plain apt so a failed install stops the job; apt mirrors are occasionally slow (up to ~170 s)
     - name: Install openGL
-      run: sudo apt-get install -y freeglut3-dev libglib2.0-0 libsm6 libxrender1 libxext6 libxkbcommon-x11-0 libdbus-1-dev
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends freeglut3-dev libegl1 libglib2.0-0t64 libsm6 libxrender1 libxext6 libxkbcommon-x11-0 libdbus-1-dev
 
     - uses: actions/checkout@v4
       with:
         submodules: recursive
 
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+    - name: Set up uv and Python ${{ matrix.python-version }}
+      uses: astral-sh/setup-uv@v10.3.2
       with:
         python-version: ${{ matrix.python-version }}
-        
+        # A cold install takes ~20 s; saving the multi-GB uv cache took longer than that
+        enable-cache: false
+
     - name: Install
-      run: |
-        python -m pip install --upgrade pip
-        pip install poetry
-        poetry install --all-groups
-    
+      run: uv sync --locked --all-groups --no-group gpu  # every group, CPU torch
+
+    # numba invalidates cached functions when the source mtime changes, and checkout sets a fresh one
+    - name: Fix source mtimes for the numba cache
+      run: find gymkhana -name '*.py' -exec touch -t 202001010000 {} +
+
+    - name: Cache numba compilation
+      uses: actions/cache@v6
+      with:
+        path: .numba_cache
+        # Exact match only: a cache from older sources can hold stale code that numba's checks miss
+        key: numba-v2-${{ runner.os }}-py${{ matrix.python-version }}-${{ hashFiles('gymkhana/**/*.py', 'uv.lock') }}
+
+    # --no-sync: the env was synced above with every group; skip uv run's re-sync to the default groups.
+    # -n logical: private-repo runners have 2 vCPUs on 1 physical core, so `-n auto` starts one worker.
     - name: Test with pytest
-      run: |
-        poetry run pytest
+      run: uv run --no-sync pytest -n logical
 

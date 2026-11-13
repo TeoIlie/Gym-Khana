@@ -2,6 +2,7 @@ import unittest
 
 import gymnasium as gym
 import numpy as np
+import pytest
 
 from gymkhana.envs.utils import deep_update
 from train.config.env_config import get_drift_test_config, get_env_id
@@ -443,6 +444,7 @@ class TestMultiMapTraining(unittest.TestCase):
         3. Observation spaces are identical despite different tracks (global normalization)
         4. Environments can be reset successfully
         """
+        pytest.importorskip("stable_baselines3", reason="needs the train group")
         from train.config.env_config import get_drift_train_config
         from train.train_utils import make_subprocvecenv
 

@@ -174,7 +174,6 @@ cython_debug/
 
 # Other
 scratch
-.python-version
 .codex
 
 # Training outputs (models, videos, logs) from tensorboard, wandb
@@ -206,3 +205,6 @@ examples/analysis/bags
 
 # Optuna study databases (Phase 3+)
 studies/
+
+# numba JIT cache (CI sets NUMBA_CACHE_DIR here)
+.numba_cache/

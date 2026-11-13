@@ -12,9 +12,12 @@ from __future__ import annotations
 import math
 from unittest.mock import patch
 
-import optuna
 import pytest
 import yaml
+
+pytest.importorskip("optuna", reason="needs the sysid group")
+
+import optuna  # noqa: E402
 
 from examples.analysis.sysid.env import SYSID_PARAMS
 from examples.analysis.sysid.rollout import Rollout

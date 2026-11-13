@@ -12,8 +12,12 @@ from types import SimpleNamespace
 
 import gymnasium as gym
 import numpy as np
+import pytest
 
 from gymkhana.envs.gymkhana_env import GKEnv, print_obs_min_max_stats
+
+pytest.importorskip("stable_baselines3", reason="needs the train group")
+
 from train.callbacks import ObsMinMaxSnapshotCallback
 from train.train_utils import aggregate_and_print_obs_min_max, merge_obs_min_max
 
