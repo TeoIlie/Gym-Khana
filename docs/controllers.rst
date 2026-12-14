@@ -91,3 +91,35 @@ Source: ``examples/controllers/mpc/``
       python3 stmpc_race_example.py
 
 Both MPC controllers use a ``GymBridge`` interface (``examples/controllers/mpc/gym_bridge.py``) that translates between the Gym observation/action format and the MPC solver's state/input representation.
+
+Manual Teleop (Xbox Controller)
+-------------------------------
+
+Drive the car by hand with a gamepad, e.g. to probe the vehicle dynamics or try out a track before
+writing a controller.
+
+Source: ``examples/teleop_example.py``
+
+.. code:: bash
+
+   python -m examples.teleop_example --device /dev/input/js1 --map Drift
+
+Run it from the repository root. It uses the same environment config as ``controller_example.py``
+(``get_config`` with ``normalize_act=False``), so actions are a steering angle in rad and a target speed
+in m/s.
+
+- **Left stick left/right**: steering, up to ``±s_max``.
+- **Right stick up/down**: target speed, up to 5 m/s forward and 2 m/s in reverse. The commanded speed
+  ramps toward the target at 3 m/s², so letting go of the stick slows the car smoothly.
+- **Menu**: reset to the start line. **Ctrl+C**: quit.
+
+Leaving the track or reaching the env's step limit is ignored, and the car keeps driving (off-track
+included) until you press Menu or quit. The status line marks ``[OFF TRACK]``. The one automatic reset is
+a spin: once ``|slip|`` exceeds π/2 the car is sliding backwards relative to its heading, which is outside
+what the STD tire model handles (it gains energy and never settles), so the example resets to the start
+line.
+
+Speed limits, ramp rate, and stick deadzone are constants at the top of the file. The controller is
+read through the Linux joystick API (``/dev/input/jsN``) with no extra dependencies, so this example is
+Linux only. Your user needs read access to the device, which usually means being in the ``input``
+group. The button and axis indices assume the standard ``xpad`` layout used by Xbox controllers.
