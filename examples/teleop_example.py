@@ -32,9 +32,10 @@ DEADZONE = 0.1  # fraction of full stick travel ignored around centre
 PRINT_EVERY = 50  # steps between status prints
 SPIN_RESET_SLIP = np.pi / 2  # [rad] auto-reset when |slip| exceeds this (STD model breaks down past it)
 
-# Standard xpad mapping on the Linux joystick interface
-AXIS_LEFT_X = 0
-AXIS_RIGHT_Y = 4
+# Joystick axis indices. On the PowerA Xbox Series X controller the physical sticks report swapped
+# relative to the standard xpad layout (where 0/1 = left stick, 3/4 = right stick).
+AXIS_STEER = 3  # left stick, left/right
+AXIS_THROTTLE = 1  # right stick, up/down
 BUTTON_MENU = 7
 
 JS_EVENT_BUTTON = 0x01
@@ -128,8 +129,8 @@ def main():
                 speed_cmd = 0.0
                 continue
 
-            steer = -pad.axis(AXIS_LEFT_X) * s_max  # stick left (negative) -> positive steer (left turn)
-            stick_y = -pad.axis(AXIS_RIGHT_Y)  # stick up is negative on the device
+            steer = -pad.axis(AXIS_STEER) * s_max  # stick left (negative) -> positive steer (left turn)
+            stick_y = -pad.axis(AXIS_THROTTLE)  # stick up is negative on the device
             target_speed = stick_y * (MAX_FWD_SPEED if stick_y >= 0 else MAX_REV_SPEED)
             max_delta = SPEED_RATE * dt
             speed_cmd += float(np.clip(target_speed - speed_cmd, -max_delta, max_delta))
