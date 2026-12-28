@@ -37,7 +37,7 @@ This repository contains a custom gym environment for training Deep Reinforcemen
 - [Development](#development)
   - [Formatting/Linting](#formattinglinting)
   - [Documentation](#documentation)
-  - [Versioning](#versioning)
+  - [Release & Versioning](#release--versioning)
 - [Known Issues](#known-issues)
 - [Citation](#citation)
 
@@ -375,7 +375,7 @@ cd docs
 make clean && make html && firefox _build/html/index.html
 ```
 
-### Versioning
+### Release & Versioning
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`
 
@@ -383,18 +383,23 @@ This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PA
 * **MINOR**: New features (backward-compatible)
 * **PATCH**: Bug fixes (backward-compatible)
 
-To release a new version:
+To release a new version `X.Y.Z`:
 
 1. Move items from `[Unreleased]` to a new version section in [`CHANGELOG.md`](CHANGELOG.md)
-2. Update `version` in `pyproject.toml` and `__version__` in `gymkhana/__init__.py`
-3. Create and push a matching annotated git tag:
+2. Run `uv version X.Y.Z --no-sync` to update `pyproject.toml` and `uv.lock`, and set `__version__` in `gymkhana/__init__.py`
+3. Commit, push to `main`, and wait for CI to pass
+4. Create and push a matching annotated git tag. This automatically publishes to TestPyPI and PyPI via the `publish.yml` GitHub Actions workflow, and ReadTheDocs builds the tagged docs:
 
-```bash
-git tag -a v1.2.0 -m "description of release"
-git push origin v1.2.0
-```
+   ```bash
+   git tag -a vX.Y.Z -m "description of release"
+   git push origin vX.Y.Z
+   ```
 
-Pushing the tag automatically publishes to TestPyPI and PyPI via the `publish.yml` GitHub Actions workflow.
+5. Optionally, create a GitHub Release:
+
+   ```bash
+   gh release create vX.Y.Z --verify-tag --title "vX.Y.Z" --notes "See CHANGELOG.md"
+   ```
 
 
 ## Known Issues
