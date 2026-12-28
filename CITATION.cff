@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Gym-Khana in your research, please cite the paper below."
+type: software
+title: Gym-Khana
+abstract: >-
+  Gymnasium environment for training reinforcement learning policies to race,
+  drift, and recover on 1/10 scale or full-size Ackermann vehicles.
+authors:
+  - family-names: Ilie
+    given-names: Teodor
+license: MIT
+repository-code: "https://github.com/TeoIlie/Gym-Khana"
+url: "https://gym-khana.readthedocs.io"
+preferred-citation:
+  type: article
+  title: "Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing"
+  authors:
+    - family-names: Ilie
+      given-names: Teodor
+    - family-names: Cabral
+      given-names: Kleber
+    - family-names: Givigi
+      given-names: Sidney
+  year: 2026
+  month: 10
+  journal: "arXiv preprint arXiv:2610.20873"
+  doi: 10.48550/arXiv.2610.20873
+  url: "https://arxiv.org/abs/2610.20873"

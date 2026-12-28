@@ -39,6 +39,7 @@ This repository contains a custom gym environment for training Deep Reinforcemen
   - [Documentation](#documentation)
   - [Versioning](#versioning)
 - [Known Issues](#known-issues)
+- [Citation](#citation)
 
 ## Installation
 
@@ -419,3 +420,19 @@ gym 0.17.3 requires pyglet<=1.5.0,>=1.4.0, but you'll have pyglet 1.5.11 which i
 ```
 
 which could be ignored. The environment should still work without error.
+
+## Citation
+
+Gym-Khana was introduced in [Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing](https://arxiv.org/abs/2610.20873). If you use it in your research, please cite:
+
+```bibtex
+@misc{ilie2026racetorecovery,
+  title         = {Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing},
+  author        = {Teodor Ilie and Kleber Cabral and Sidney Givigi},
+  year          = {2026},
+  eprint        = {2610.20873},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2610.20873}
+}
+```

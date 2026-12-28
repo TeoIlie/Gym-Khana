@@ -33,6 +33,23 @@ Features
 
 See :doc:`installation` to get started.
 
+Citation
+--------
+
+Gym-Khana was introduced in `Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing <https://arxiv.org/abs/2610.20873>`_. If you use it in your research, please cite:
+
+.. code-block:: bibtex
+
+   @misc{ilie2026racetorecovery,
+     title         = {Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing},
+     author        = {Teodor Ilie and Kleber Cabral and Sidney Givigi},
+     year          = {2026},
+     eprint        = {2610.20873},
+     archivePrefix = {arXiv},
+     primaryClass  = {cs.RO},
+     url           = {https://arxiv.org/abs/2610.20873}
+   }
+
 .. toctree::
    :caption: GETTING STARTED
    :maxdepth: 2
