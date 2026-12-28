@@ -13,7 +13,7 @@ Each Window holds:
     drivetrain anchor (omega = rs_core_speed / R_w), and world-frame pose
     (x, y) stacked as `(N+1, 2)` for the integrated XY tracking channel.
 
-See docs/plan/OPTUNA_SYS_ID.md for the locked design decisions.
+See docs/adr/0014-staged-sysid-with-frozen-tire-terms.md for the design decisions.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """STD system identification — sensitivity sweep (Phase 2 archive + re-run tool).
 
-The Phase-2 analysis is locked (see docs/plan/OPTUNA_SYS_ID_SENSITIVITY_REPORT.md);
+The Phase-2 analysis is locked (see docs/adr/0014-staged-sysid-with-frozen-tire-terms.md);
 this module is the minimum viable tool to re-rank parameters on a new bag.
 
 One-at-a-time perturbation of params around YAML defaults. Outputs a CSV
