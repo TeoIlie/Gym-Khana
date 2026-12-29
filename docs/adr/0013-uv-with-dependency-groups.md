@@ -11,7 +11,8 @@ CPU and GPU builds of torch side by side.
 ## Decision
 
 - Use uv, with one dependency group per activity (`train`, `sysid`, `mpc`, `examples`, `docs`). Plain `uv sync`
-  installs only the simulator and `dev`.
+  installs only the simulator and `dev`. The `sysid` group left with its code when it moved to
+  [gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid).
 - Choose the torch build with the conflicting `cpu` and `gpu` groups. The default is PyPI's build (CUDA on Linux).
 - Publish only what pip users need. `inference` is the one published extra.
 

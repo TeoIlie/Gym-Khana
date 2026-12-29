@@ -64,18 +64,19 @@ source .venv/bin/activate # or instead of sourcing, prefix commands with `uv run
 pre-commit install # wire up the git hook for ruff formatting/linting on commit
 ```
 
-That is enough to run the simulator and the examples below. For other features, add a `--group` for each one you need, e.g. `uv sync --group train --group sysid`:
+That is enough to run the simulator and the examples below. For other features, add a `--group` for each one you need, e.g. `uv sync --group train --group mpc`:
 
 | Group | Adds |
 |---|---|
-| `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export |
-| `sysid` | system identification: optuna, cmaes, SALib, wandb |
+| `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export, SALib |
 | `mpc` | casadi, for the MPC controllers (acados is installed separately, see below) |
 | `examples` | omegaconf, pydantic, for some example scripts |
 | `docs` | Sphinx, to build the docs |
 | `cpu` | CPU-only torch (smaller); without it, Linux gets the CUDA 12.8 build |
 
-`uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` or `sysid` are skipped when those groups are missing.
+`uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` are skipped when that group is missing.
+
+System identification of the vehicle and tire parameters lives in its own repo, [gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid).
 
 Gym-Khana requires Python 3.10–3.12. uv uses the Python 3.12 pinned in `.python-version`, and downloads it if it is not installed.
 
@@ -352,9 +353,8 @@ Custom maps can be created using the git submodule <https://github.com/TeoIlie/F
 
 ### Tire Parameters
 
-* Parameters for the 1/10 scale f1tenth car to be used with the `STD` model are defined in `gymkhana/envs/gymkhana_env.py` as `f1tenth_std_vehicle_params`. They are created as a mix of existing f1tenth params and tire parameters adjusted from the fullscale car.
-* In future I may measure these parameters from real data for more accurate fitting
-* To maintain a history of parameter choices, and how they compare with the correct behaviour on the fullscale car, tests script `tests/model_validation/test_f1tenth_std_params.py` creates comparison figures along with parameter YAML file dump ordered by date created inside folder `figures/tire_params`
+* Parameters for the 1/10 scale f1tenth car to be used with the `STD` model are defined in `gymkhana/envs/gymkhana_env.py` as `f1tenth_std_vehicle_params`. They are identified from driving data of the real car with the first version (v1) of its 3D-printed tire covers.
+* To keep a history of parameter choices, the script `examples/analysis/model_validation/test_f1tenth_std_params.py` plots the response of these parameters next to the full-scale car's for reference, and saves the figures with a parameter YAML dump in a dated folder under `figures/analysis/tire_params/`
 
 ## Development
 

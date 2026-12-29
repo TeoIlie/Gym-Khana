@@ -26,13 +26,13 @@ The simulator models realistic vehicle dynamics, sensor data (LiDAR), and racing
 ### Installation
 Dependencies are managed with uv (`pyproject.toml` + `uv.lock`):
 ```bash
-uv sync --group train --group sysid   # what most work needs: simulator, tests, training, sysid
+uv sync --group train                 # what most work needs: simulator, tests, training
 uv sync --all-groups --no-group gpu   # everything with CPU-only torch (what CI runs)
 
 # Or with pip (core dependencies only)
 pip install -e .
 ```
-Plain `uv sync` installs only the `dev` group. Other groups: `train`, `sysid`, `mpc` (casadi),
+Plain `uv sync` installs only the `dev` group. Other groups: `train`, `mpc` (casadi),
 `examples` (omegaconf, pydantic), `docs`, and `cpu` for CPU-only torch (default torch is the CUDA build on
 Linux). `--all-groups` alone fails because `cpu` and `gpu` conflict. `uv sync` removes every package not in
 the requested groups, including a manually installed `acados_template`; use `uv run` or
@@ -291,8 +291,9 @@ the process immediately, so a recording still in progress is lost.
 
 Vehicle parameters are defined in YAML files in `gymkhana/envs/params/`:
 - `f1tenth_st.yaml`: 1/10 scale F1TENTH car (ST model)
-- `f1tenth_std.yaml`: 1/10 scale F1TENTH car with PAC2002 tire model (STD model for drifting)
-- `f1tenth_std_drift_bias.yaml`: STD model tuned for increased drift tendency
+- `f1tenth_std.yaml`: 1/10 scale F1TENTH car (STD model), identified with v1 of the 3D-printed tire covers
+- `f1tenth_std_drift_bias.yaml`: STD model hand-tuned in simulation to drift more easily
+- `f1tenth_std_covers_v2.yaml`: STD model, identified with v2 of the 3D-printed tire covers (provisional)
 - `f1fifth.yaml`: 1/5 scale F1FIFTH car
 - `fullscale.yaml`: Full-scale vehicle from CommonRoad
 
@@ -304,7 +305,7 @@ GKEnv.f1fifth_vehicle_params()      # 1/5 scale params
 GKEnv.fullscale_vehicle_params()    # Full-scale params
 ```
 
-Test script `tests/model_validation/test_f1tenth_std_params.py` creates comparison figures and parameter YAML dumps in `figures/tire_params/` for validation.
+The script `examples/analysis/model_validation/test_f1tenth_std_params.py` creates comparison figures and parameter YAML dumps in `figures/analysis/tire_params/`.
 
 ## Map Management
 

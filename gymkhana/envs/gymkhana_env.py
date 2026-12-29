@@ -564,10 +564,10 @@ class GKEnv(gym.Env):
 
     @classmethod
     def f1tenth_std_drift_bias_params(cls) -> dict:
-        """Return STD model parameters tuned for increased drift tendency.
+        """Return STD model parameters hand-tuned in simulation to drift more easily.
 
-        Extends :meth:`f1tenth_std_vehicle_params` with adjusted CoG, reduced
-        ``a_max``, softer lateral tyre stiffness, and rear-wheel-drive torque split.
+        Not identified from a real car. Uses a further rear CoG, increased ``a_max``,
+        softer lateral tyre stiffness, and a rear-wheel-drive torque split.
 
         Returns:
             Parameter dictionary for the STD model with drift bias.
@@ -578,10 +578,9 @@ class GKEnv(gym.Env):
     def f1tenth_std_vehicle_params(cls) -> dict:
         """Return default parameters for the 1/10th scale F1TENTH car (STD model).
 
-        Extends the standard F1TENTH parameters with wheel dynamics (``R_w``,
-        ``I_y_w``) and the full PAC2002 (Pacejka Magic Formula) tyre coefficient
-        set, adapted from full-scale values. See ``gymkhana/envs/params/f1tenth_std.yaml``
-        for values and derivation notes.
+        Identified from driving data of the real car with the first version (v1) of its
+        3D-printed tire covers. Includes wheel dynamics (``R_w``, ``I_y_w``) and the full PAC2002 (Pacejka Magic Formula)
+        tyre coefficient set. See ``gymkhana/envs/params/f1tenth_std.yaml``.
 
         Returns:
             Complete parameter dictionary for the STD model.
@@ -589,18 +588,19 @@ class GKEnv(gym.Env):
         return load_params("f1tenth_std")
 
     @classmethod
-    def f1tenth_std_new_tire_covers_params(cls) -> dict:
+    def f1tenth_std_covers_v2_params(cls) -> dict:
         """Return STD-model parameters for the 1/10th scale F1TENTH car fitted with
-        new slippery 3D-printed tire covers.
+        the second version (v2) of the 3D-printed tire covers.
 
-        Same structure as :meth:`f1tenth_std_vehicle_params` but with re-fitted
-        PAC2002 tyre coefficients (lower friction peaks) from a fresh sysid run.
-        See ``gymkhana/envs/params/f1tenth_std_new_tire_covers.yaml``.
+        Identified the same way as :meth:`f1tenth_std_vehicle_params`. Compared with the
+        v1 covers, peak friction is lower longitudinally and higher laterally.
+        Provisional: some values ended at the edge of the search range.
+        See ``gymkhana/envs/params/f1tenth_std_covers_v2.yaml``.
 
         Returns:
-            Complete parameter dictionary for the STD model with new tire covers.
+            Complete parameter dictionary for the STD model with v2 tire covers.
         """
-        return load_params("f1tenth_std_new_tire_covers")
+        return load_params("f1tenth_std_covers_v2")
 
     @classmethod
     def f1tenth_stp_vehicle_params(cls) -> dict:
