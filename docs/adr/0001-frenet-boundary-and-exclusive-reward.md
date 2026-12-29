@@ -12,8 +12,8 @@ has actually left the track.
 ## Decision
 
 `predictive_collision=False` checks the car's lateral Frenet offset against the track width. In this mode the
-reward is exclusive: a step earns either the out-of-bounds penalty or the progress along the centerline, never
-both. `predictive_collision=True` keeps the TTC check and the additive reward.
+reward is exclusive per agent: on each step an agent earns either the out-of-bounds penalty or its progress along
+the centerline, never both. `predictive_collision=True` keeps the TTC check and the additive reward.
 
 ## Consequences
 

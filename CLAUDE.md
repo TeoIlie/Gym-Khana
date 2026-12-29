@@ -116,7 +116,8 @@ After implementing a user-facing feature, config option, behaviour change, or us
 `document-change` skill before reporting the work as done. It updates `CHANGELOG.md` `[Unreleased]`, the
 matching `docs/*.rst` page, `README.md` for headline features, and adds a `docs/adr/` record when the change
 involved a real design choice. Skip it for pure refactors, tests, and internal-only changes, unless the change
-chose between real design alternatives; then run it for the decision record alone.
+chose between real design alternatives or tried an approach and dropped it; then run it for the decision record
+alone.
 
 ## Architecture Overview
 
