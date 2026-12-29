@@ -66,7 +66,7 @@ Access parameters via class methods on ``GKEnv``::
    GKEnv.f1fifth_vehicle_params()      # 1/5 scale params
    GKEnv.fullscale_vehicle_params()    # Full-scale params
 
-Test script ``tests/model_validation/test_f1tenth_std_params.py`` creates comparison figures and parameter YAML dumps in ``figures/tire_params/`` for validation.
+The script ``examples/analysis/model_validation/test_f1tenth_std_params.py`` creates comparison figures and parameter YAML dumps in ``figures/analysis/tire_params/``.
 
 Key dependencies
 ----------------
