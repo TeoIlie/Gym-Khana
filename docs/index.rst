@@ -10,7 +10,7 @@ Gym-Khana is a fast, deterministic Gymnasium environment for training autonomous
 
 GitHub repository: https://github.com/TeoIlie/Gym-Khana
 
-.. image:: assets/demo_drift.gif
+.. image:: ../figures/F1TENTH_PPO_Drift.gif
    :width: 400
    :align: center
    :alt: PPO agent drifting on the Spielberg circuit
