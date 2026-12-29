@@ -28,13 +28,13 @@ Vehicle parameter methods
 -------------------------
 
 ``GKEnv.f1tenth_std_vehicle_params()``
-   Returns the default parameter dictionary for the 1/10 scale F1TENTH car with the STD (single-track drift) model. Includes PAC2002 tire parameters, identified from driving data with the original tires.
+   Returns the default parameter dictionary for the 1/10 scale F1TENTH car with the STD (single-track drift) model. Includes PAC2002 tire parameters, identified from driving data with the first version (v1) of the 3D-printed tire covers.
 
 ``GKEnv.f1tenth_std_drift_bias_params()``
    Returns parameters hand-tuned in simulation to drift more easily, not identified from a real car.
 
-``GKEnv.f1tenth_std_printed_covers_params()``
-   Returns parameters identified with 3D-printed tire covers. Provisional.
+``GKEnv.f1tenth_std_covers_v2_params()``
+   Returns parameters identified with the second version (v2) of the 3D-printed tire covers. Provisional.
 
 Step and reset
 --------------

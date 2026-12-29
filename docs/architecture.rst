@@ -52,9 +52,9 @@ Vehicle parameters are defined in YAML files in ``gymkhana/envs/params/``:
 
 - ``f1tenth_st.yaml`` — 1/10 scale F1TENTH car (ST model)
 - ``f1tenth_stp.yaml`` — 1/10 scale F1TENTH car (STP model, lateral-only Pacejka)
-- ``f1tenth_std.yaml`` — 1/10 scale F1TENTH car (STD model), identified with the original tires
+- ``f1tenth_std.yaml`` — 1/10 scale F1TENTH car (STD model), identified with v1 of the 3D-printed tire covers
 - ``f1tenth_std_drift_bias.yaml`` — STD model hand-tuned in simulation to drift more easily
-- ``f1tenth_std_printed_covers.yaml`` — STD model, identified with 3D-printed tire covers (provisional)
+- ``f1tenth_std_covers_v2.yaml`` — STD model, identified with v2 of the 3D-printed tire covers (provisional)
 - ``f1fifth.yaml`` — 1/5 scale F1FIFTH car
 - ``fullscale.yaml`` — Full-scale vehicle from CommonRoad
 

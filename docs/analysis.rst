@@ -9,7 +9,7 @@ Analysis
 Tire parameters
 ---------------
 
-Parameters for the 1/10 scale F1TENTH car with the STD model are defined in ``gymkhana/envs/gymkhana_env.py`` as ``f1tenth_std_vehicle_params()``. They are identified from driving data of the real car with its original tires.
+Parameters for the 1/10 scale F1TENTH car with the STD model are defined in ``gymkhana/envs/gymkhana_env.py`` as ``f1tenth_std_vehicle_params()``. They are identified from driving data of the real car with the first version (v1) of its 3D-printed tire covers.
 
 To maintain a history of parameter choices and compare with correct full-scale behavior, the test script ``tests/model_validation/test_f1tenth_std_params.py`` creates comparison figures and parameter YAML dumps (ordered by date) in ``figures/tire_params/``.
 

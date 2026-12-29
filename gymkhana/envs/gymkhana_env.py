@@ -578,8 +578,8 @@ class GKEnv(gym.Env):
     def f1tenth_std_vehicle_params(cls) -> dict:
         """Return default parameters for the 1/10th scale F1TENTH car (STD model).
 
-        Identified from driving data of the real car with its original tires. Includes
-        wheel dynamics (``R_w``, ``I_y_w``) and the full PAC2002 (Pacejka Magic Formula)
+        Identified from driving data of the real car with the first version (v1) of its
+        3D-printed tire covers. Includes wheel dynamics (``R_w``, ``I_y_w``) and the full PAC2002 (Pacejka Magic Formula)
         tyre coefficient set. See ``gymkhana/envs/params/f1tenth_std.yaml``.
 
         Returns:
@@ -588,19 +588,19 @@ class GKEnv(gym.Env):
         return load_params("f1tenth_std")
 
     @classmethod
-    def f1tenth_std_printed_covers_params(cls) -> dict:
+    def f1tenth_std_covers_v2_params(cls) -> dict:
         """Return STD-model parameters for the 1/10th scale F1TENTH car fitted with
-        3D-printed tire covers.
+        the second version (v2) of the 3D-printed tire covers.
 
         Identified the same way as :meth:`f1tenth_std_vehicle_params`. Compared with the
-        original tires, peak friction is lower longitudinally and higher laterally.
+        v1 covers, peak friction is lower longitudinally and higher laterally.
         Provisional: some values ended at the edge of the search range.
-        See ``gymkhana/envs/params/f1tenth_std_printed_covers.yaml``.
+        See ``gymkhana/envs/params/f1tenth_std_covers_v2.yaml``.
 
         Returns:
-            Complete parameter dictionary for the STD model with printed tire covers.
+            Complete parameter dictionary for the STD model with v2 tire covers.
         """
-        return load_params("f1tenth_std_printed_covers")
+        return load_params("f1tenth_std_covers_v2")
 
     @classmethod
     def f1tenth_stp_vehicle_params(cls) -> dict:
