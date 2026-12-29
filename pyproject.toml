@@ -1,6 +1,6 @@
 [project]
 name = "gymkhana"
-version = "2.0.0"
+version = "2.0.1"
 description = "Gym environment for racing, drift, and safety"
 authors = [
     { name = "Teodor Ilie" },
