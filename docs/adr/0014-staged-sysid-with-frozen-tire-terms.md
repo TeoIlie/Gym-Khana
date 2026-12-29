@@ -45,7 +45,8 @@ the error.
 - With several bags, every window counts equally, so longer bags weigh more.
 - The frozen terms are the ones that break left/right symmetry, so the model can only fit the symmetric part of
   the data.
-- The replay env builds on the training config and sets `"domain_randomization": None`
+- The replay env builds on the public `drift_config()` preset, not the training config, so editing
+  `gym_config.yaml` for an experiment can't change a study. It also pins `"domain_randomization": None`
   ([0011](0011-domain-randomization-per-episode.md)).
 - Bounds and coefficients in the code are authoritative. The search spaces were reshaped after the sensitivity
   report, so the report's stage names and bounds no longer match. The report is in git history:

@@ -144,10 +144,10 @@ def test_reset_seeds_wheel_omegas_from_init_state(rollout, window):
     seeded[8] = extreme_omega + 1.0  # different value to also pin index ordering
     w_seeded = dataclasses.replace(window, init_state=seeded)
 
-    rollout._env.reset(options={"states": w_seeded.init_state.reshape(1, 9)})
-    agent_state = rollout._env.sim.agents[0].state
-    assert agent_state[7] == pytest.approx(extreme_omega, rel=1e-9)
-    assert agent_state[8] == pytest.approx(extreme_omega + 1.0, rel=1e-9)
+    _, info = rollout._env.reset(options={"states": w_seeded.init_state.reshape(1, 9)})
+    vehicle_state = info[rollout._agent_id]["vehicle_state"]
+    assert vehicle_state["omega_front"] == pytest.approx(extreme_omega, rel=1e-9)
+    assert vehicle_state["omega_rear"] == pytest.approx(extreme_omega + 1.0, rel=1e-9)
 
 
 # ---------- determinism ----------
@@ -262,7 +262,8 @@ def test_run_raises_on_non_finite_sim_signal(rollout, window, monkeypatch):
             "beta": 0.0,
         }
     }
-    fake_step = MagicMock(return_value=(nan_obs, 0.0, False, False, {}))
+    info = {agent_id: {"vehicle_state": {"omega_front": 0.0, "omega_rear": 0.0}}}
+    fake_step = MagicMock(return_value=(nan_obs, 0.0, False, False, info))
     monkeypatch.setattr(rollout._env, "step", fake_step)
 
     with pytest.raises(FloatingPointError, match="Non-finite sim signal"):
