@@ -82,7 +82,7 @@ DESC = "FINAL transfer model - drift model 8ncsx1rk retrained with Fine-Tuning w
 
 # LEARNED_TYPE = "drift"
 # RUN_ID = "tgkpbyrh"
-# DESC = "drift model - same changes as 6nyece2v, new params for new covers (f1tenth_std_new_tire_covers_params)"
+# DESC = "drift model - same changes as 6nyece2v, new params for new covers (f1tenth_std_printed_covers_params)"
 
 # LEARNED_TYPE = "drift"
 # RUN_ID = "vn7fzj2u"

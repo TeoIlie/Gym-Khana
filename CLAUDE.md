@@ -291,8 +291,9 @@ the process immediately, so a recording still in progress is lost.
 
 Vehicle parameters are defined in YAML files in `gymkhana/envs/params/`:
 - `f1tenth_st.yaml`: 1/10 scale F1TENTH car (ST model)
-- `f1tenth_std.yaml`: 1/10 scale F1TENTH car with PAC2002 tire model (STD model for drifting)
-- `f1tenth_std_drift_bias.yaml`: STD model tuned for increased drift tendency
+- `f1tenth_std.yaml`: 1/10 scale F1TENTH car (STD model), identified with the original tires
+- `f1tenth_std_drift_bias.yaml`: STD model hand-tuned in simulation to drift more easily
+- `f1tenth_std_printed_covers.yaml`: STD model, identified with 3D-printed tire covers (provisional)
 - `f1fifth.yaml`: 1/5 scale F1FIFTH car
 - `fullscale.yaml`: Full-scale vehicle from CommonRoad
 

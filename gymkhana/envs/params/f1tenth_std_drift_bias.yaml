@@ -1,5 +1,6 @@
-# STD model parameters tuned in sim for increased drift tendency.
-# Uses further rear CoG, increased a_max, softer lateral tyre stiffness, and rear-wheel-drive torque split.
+# 1/10th scale F1TENTH car (STD model), hand-tuned in simulation to drift more easily.
+# Source: not identified from a real car. Starts from estimated and full-scale tire values, then uses
+# further rear CoG, increased a_max, softer lateral tyre stiffness, and rear-wheel-drive torque split.
 
 # =========================
 # ORIGINAL PARAMS FROM f1tenth_vehicle_params

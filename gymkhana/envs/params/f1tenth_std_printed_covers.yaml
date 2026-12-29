@@ -1,4 +1,6 @@
-# Parameters for the 1/10th scale F1TENTH car (STD model) with new slippery 3D-printed tire covers
+# 1/10th scale F1TENTH car (STD model) with 3D-printed tire covers.
+# Source: identified from motion-capture driving data, 2026-05. Mass and axle distances are measured.
+# Provisional: h_s, a_max and some tire terms ended at the edge of the search range.
 
 # =========================
 # VEHICLE PARAMS
@@ -6,7 +8,7 @@
 m: 3.633           # [kg] total mass - measured accurately using a scale
 lf: 0.176         # [m] distance from center of gravity to front axle - measured accurately by balancing the car about the CoG
 lr: 0.15          # [m] distance from center of gravity to rear axle - measured accurately by balancing the car about the CoG
-I_z: 0.0806       # [kg * m^2] moment of inertia for entire mass about z axis - currently copied from f1tenth_gym
+I_z: 0.0806       # [kg * m^2] moment of inertia for entire mass about z axis - identified
 s_min: -0.52      # [rad] minimum steering angle - originally -0.4189
 s_max: 0.52       # [rad] maximum steering angle - originally 0.4189
 sv_min: -6.5531   # [rad/s] minimum steering speed
@@ -19,9 +21,9 @@ v_min: -5.0       # [m/s] minimum velocity
 v_max: 20.0       # [m/s] maximum velocity
 width: 0.31       # [m] vehicle width
 length: 0.58      # [m] vehicle length
-h_s: 0.0200       # [m] height of center of gravity - copied from ETH simulator
-R_w: 0.0466       # [m] effective tire radius
-I_y_w: 0.0043832  # [kg m^2] wheel inertia -
+h_s: 0.0200       # [m] height of center of gravity - identified
+R_w: 0.0466       # [m] effective tire radius - identified
+I_y_w: 0.0043832  # [kg m^2] wheel inertia - identified
 T_sb: 0.5         # [no units] torque split of brakes (percent of torque sent to front axle) - AWD, assuming even front/back
 T_se: 0.5         # [no units] torque split of engine (percent of torque sent to front axle) - AWD, assuming even front/back
 
