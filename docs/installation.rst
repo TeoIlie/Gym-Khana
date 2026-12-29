@@ -80,9 +80,8 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
    * - Group
      - Adds
    * - ``train``
-     - RL training: stable-baselines3, torch, wandb, tensorboard, and ``onnx``/``onnxruntime`` for ONNX export
-   * - ``sysid``
-     - System identification in ``examples/analysis/sysid``: optuna, optuna-dashboard, cmaes, SALib, wandb
+     - RL training: stable-baselines3, torch, wandb, tensorboard, ``onnx``/``onnxruntime`` for ONNX export, and
+       SALib for policy sensitivity analysis
    * - ``mpc``
      - casadi, for the MPC controllers (acados is installed separately, see :ref:`additional-dependencies`)
    * - ``examples``
@@ -95,7 +94,7 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
 .. code:: bash
 
    uv sync                                      # simulator + dev tools
-   uv sync --group train --group sysid          # + RL training and system identification
+   uv sync --group train                        # + RL training
 
 .. note::
 
@@ -103,8 +102,11 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
    every group you use each time. A plain ``uv sync`` after ``uv sync --group train`` uninstalls the
    training dependencies. ``uv run`` does not remove anything.
 
-Tests that need the ``train`` or ``sysid`` group are skipped when it is not installed, and show as
-skipped in the pytest summary.
+Tests that need the ``train`` group are skipped when it is not installed, and show as skipped in the
+pytest summary.
+
+System identification of the vehicle and tire parameters lives in its own repo,
+`gymkhana-sysid <https://github.com/TeoIlie/gymkhana-sysid>`_.
 
 .. _torch-build:
 
@@ -116,10 +118,10 @@ Torch comes with the ``train`` group. Add ``gpu`` or ``cpu`` to choose its build
 
 .. code:: bash
 
-   uv sync --group train --group sysid --group gpu   # CUDA 12.8 on Linux, NVIDIA driver 570+
-   uv sync --group train --group sysid --group cpu   # CPU only
-   uv sync --all-groups --no-group cpu               # everything, GPU
-   uv sync --all-groups --no-group gpu               # everything, CPU (what CI runs)
+   uv sync --group train --group gpu     # CUDA 12.8 on Linux, NVIDIA driver 570+
+   uv sync --group train --group cpu     # CPU only
+   uv sync --all-groups --no-group cpu   # everything, GPU
+   uv sync --all-groups --no-group gpu   # everything, CPU (what CI runs)
 
 ``--all-groups`` alone fails because ``gpu`` and ``cpu`` conflict. Check the build with
 ``python -c "import torch; print(torch.cuda.is_available())"``.

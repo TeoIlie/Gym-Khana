@@ -20,7 +20,7 @@ before changing a subsystem.
 | [0011](0011-domain-randomization-per-episode.md) | Randomize vehicle parameters per episode, in training only |
 | [0012](0012-jit-dynamics-with-namedtuple-params.md) | JIT-compile the dynamics with NamedTuple parameters |
 | [0013](0013-uv-with-dependency-groups.md) | uv with local dependency groups |
-| [0014](0014-staged-sysid-with-frozen-tire-terms.md) | System identification in stages, with shift and camber tire terms frozen |
+| [0014](0014-staged-sysid-with-frozen-tire-terms.md) | System identification in stages, with shift and camber tire terms frozen (moved to gymkhana-sysid) |
 
 ## Adding a record
 

@@ -26,13 +26,13 @@ The simulator models realistic vehicle dynamics, sensor data (LiDAR), and racing
 ### Installation
 Dependencies are managed with uv (`pyproject.toml` + `uv.lock`):
 ```bash
-uv sync --group train --group sysid   # what most work needs: simulator, tests, training, sysid
+uv sync --group train                 # what most work needs: simulator, tests, training
 uv sync --all-groups --no-group gpu   # everything with CPU-only torch (what CI runs)
 
 # Or with pip (core dependencies only)
 pip install -e .
 ```
-Plain `uv sync` installs only the `dev` group. Other groups: `train`, `sysid`, `mpc` (casadi),
+Plain `uv sync` installs only the `dev` group. Other groups: `train`, `mpc` (casadi),
 `examples` (omegaconf, pydantic), `docs`, and `cpu` for CPU-only torch (default torch is the CUDA build on
 Linux). `--all-groups` alone fails because `cpu` and `gpu` conflict. `uv sync` removes every package not in
 the requested groups, including a manually installed `acados_template`; use `uv run` or

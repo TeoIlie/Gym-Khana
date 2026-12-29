@@ -1,8 +1,9 @@
 # 0014: System identification in stages, with shift and camber tire terms frozen
 
-- **Status:** Accepted (2026-05)
-- **Code:** `examples/analysis/sysid/` (`search_spaces.py`, `loss.py`, `study.py`, `rollout.py`, `dataset.py`,
-  `sensitivity.py`)
+- **Status:** Accepted (2026-05). Moved with the code to [gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid)
+  (2026-12), whose copy is the one kept up to date.
+- **Code:** `gymkhana_sysid/` in that repo; `examples/analysis/sysid/` here before 2.0.0 (`search_spaces.py`,
+  `loss.py`, `study.py`, `rollout.py`, `dataset.py`, `sensitivity.py`)
 
 ## Context
 

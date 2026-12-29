@@ -64,18 +64,19 @@ source .venv/bin/activate # or instead of sourcing, prefix commands with `uv run
 pre-commit install # wire up the git hook for ruff formatting/linting on commit
 ```
 
-That is enough to run the simulator and the examples below. For other features, add a `--group` for each one you need, e.g. `uv sync --group train --group sysid`:
+That is enough to run the simulator and the examples below. For other features, add a `--group` for each one you need, e.g. `uv sync --group train --group mpc`:
 
 | Group | Adds |
 |---|---|
-| `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export |
-| `sysid` | system identification: optuna, cmaes, SALib, wandb |
+| `train` | RL training: stable-baselines3, torch, wandb, tensorboard, ONNX export, SALib |
 | `mpc` | casadi, for the MPC controllers (acados is installed separately, see below) |
 | `examples` | omegaconf, pydantic, for some example scripts |
 | `docs` | Sphinx, to build the docs |
 | `cpu` | CPU-only torch (smaller); without it, Linux gets the CUDA 12.8 build |
 
-`uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` or `sysid` are skipped when those groups are missing.
+`uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` are skipped when that group is missing.
+
+System identification of the vehicle and tire parameters lives in its own repo, [gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid).
 
 Gym-Khana requires Python 3.10–3.12. uv uses the Python 3.12 pinned in `.python-version`, and downloads it if it is not installed.
 
