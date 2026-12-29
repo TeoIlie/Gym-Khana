@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-29
+
 ### Fixed
 - **Map downloads are safe across processes**: when several processes needed the same uncached map, one could load it half-extracted and fail with `FileNotFoundError: It could not load track ...`. An interrupted extraction could also leave a partial map that later runs treated as complete. Maps now appear in `~/.gymkhana/maps/` only once fully extracted. A partial map left by an earlier version is not repaired: if a map still fails to load, delete `~/.gymkhana/maps/<track>` and it is downloaded again.
 
@@ -148,7 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Configuration logic simplified and centralized in `train/config/`
 - Moved plotting files to `analysis/` folder
 
-[Unreleased]: https://github.com/TeoIlie/Gym-Khana/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/TeoIlie/Gym-Khana/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/TeoIlie/Gym-Khana/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/TeoIlie/Gym-Khana/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/TeoIlie/Gym-Khana/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/TeoIlie/Gym-Khana/compare/v1.1.0...v1.1.1
