@@ -1,3 +1,4 @@
+import io
 import pathlib
 import tarfile
 import tempfile
@@ -42,7 +43,8 @@ def find_track_dir(track_name: str) -> pathlib.Path:
     cache_map_dir = pathlib.Path.home() / ".gymkhana" / "maps"
     cache_map_dir.mkdir(parents=True, exist_ok=True)
 
-    if not (cache_map_dir / track_name).exists():
+    track_dir = cache_map_dir / track_name
+    if not track_dir.exists():
         print("Downloading Files for: " + track_name)
         tracks_url = f"{MAPS_URL}/{track_name}.tar.xz"
         # urlopen follows the redirect from the GitHub release URL to its storage host
@@ -54,22 +56,18 @@ def find_track_dir(track_name: str) -> pathlib.Path:
                 raise FileNotFoundError(f"No map exists for {track_name}.") from ex
             raise
 
-        tempdir = tempfile.gettempdir() + "/"
-
-        with open(tempdir + track_name + ".tar.xz", "wb") as f:
-            f.write(content)
-
+        # Extract to a temp dir, then rename, so other processes never see a partial map
         print("Extracting Files for: " + track_name)
-        tracks_file = tarfile.open(tempdir + track_name + ".tar.xz")
-        tracks_file.extractall(cache_map_dir)
-        tracks_file.close()
+        with tempfile.TemporaryDirectory(dir=cache_map_dir) as tmp:
+            with tarfile.open(fileobj=io.BytesIO(content)) as tar:
+                tar.extractall(tmp)
+            try:
+                (pathlib.Path(tmp) / track_name).rename(track_dir)
+            except OSError:
+                if not track_dir.exists():  # otherwise another process got there first
+                    raise
 
-    # search for map in the cache directory
-    for subdir in cache_map_dir.iterdir():
-        if track_name == str(subdir.stem).replace(" ", ""):
-            return subdir
-
-    raise FileNotFoundError(f"no mapdir matching {track_name} in {[local_map_dir, cache_map_dir]}")
+    return track_dir
 
 
 def get_min_max_track_width(track) -> tuple[float, float]:

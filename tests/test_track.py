@@ -1,3 +1,4 @@
+import io
 import pathlib
 import tarfile
 import tempfile
@@ -9,6 +10,24 @@ import numpy as np
 
 from gymkhana.envs.track import Raceline, Track, find_track_dir
 from gymkhana.envs.track.track_utils import get_min_max_curvature, get_min_max_track_width
+
+
+def _mock_map_download(track_name):
+    """Build a mock ``urlopen`` response holding a minimal ``.tar.xz`` archive of a map."""
+    files = {
+        f"{track_name}_map.yaml": b"image: map.png\nresolution: 0.05\norigin: [0,0,0]",
+        "map.png": b"\x89PNG fake",
+    }
+    archive = io.BytesIO()
+    with tarfile.open(fileobj=archive, mode="w:xz") as tar:
+        for name, data in files.items():
+            member = tarfile.TarInfo(f"{track_name}/{name}")
+            member.size = len(data)
+            tar.addfile(member, io.BytesIO(data))
+
+    response = MagicMock()
+    response.__enter__.return_value.read.return_value = archive.getvalue()
+    return response
 
 
 class TestTrack(unittest.TestCase):
@@ -95,25 +114,11 @@ class TestTrack(unittest.TestCase):
         """Test that find_track_dir downloads, extracts, and caches a track not found locally."""
         fake_track = "FakeTestTrack"
 
-        # Build a minimal tarball with the expected directory structure
-        with tempfile.TemporaryDirectory() as build_dir:
-            track_dir = pathlib.Path(build_dir) / fake_track
-            track_dir.mkdir()
-            (track_dir / f"{fake_track}_map.yaml").write_text("image: map.png\nresolution: 0.05\norigin: [0,0,0]")
-            (track_dir / "map.png").write_bytes(b"\x89PNG fake")
+        mock_resp = _mock_map_download(fake_track)
 
-            tar_path = pathlib.Path(build_dir) / f"{fake_track}.tar.xz"
-            with tarfile.open(tar_path, "w:xz") as tar:
-                tar.add(track_dir, arcname=fake_track)
-            tar_bytes = tar_path.read_bytes()
-
-        mock_resp = MagicMock()
-        mock_resp.__enter__.return_value.read.return_value = tar_bytes
-
-        with tempfile.TemporaryDirectory() as fake_home, tempfile.TemporaryDirectory() as fake_tmp:
+        with tempfile.TemporaryDirectory() as fake_home:
             with (
                 patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)),
-                patch("gymkhana.envs.track.track_utils.tempfile.gettempdir", return_value=fake_tmp),
                 patch("gymkhana.envs.track.track_utils.urllib.request.urlopen", return_value=mock_resp) as mock_get,
             ):
                 # First call: should download and extract
@@ -141,8 +146,60 @@ class TestTrack(unittest.TestCase):
         with tempfile.TemporaryDirectory() as fake_home:
             with patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)):
                 with patch("gymkhana.envs.track.track_utils.urllib.request.urlopen", side_effect=not_found):
-                    with self.assertRaises(FileNotFoundError):
+                    with self.assertRaisesRegex(FileNotFoundError, "No map exists for NonExistentTrack"):
                         find_track_dir("NonExistentTrack")
+
+    def test_find_track_dir_recovers_from_failed_extraction(self):
+        """Test that a failed extraction leaves nothing behind, so the next call downloads a complete map."""
+        fake_track = "FakeTestTrack"
+
+        def partial_extract(tar, path, *args, **kwargs):
+            (pathlib.Path(path) / fake_track).mkdir()
+            raise OSError("extraction interrupted")
+
+        with tempfile.TemporaryDirectory() as fake_home:
+            cache_dir = pathlib.Path(fake_home) / ".gymkhana" / "maps"
+            with (
+                patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)),
+                patch(
+                    "gymkhana.envs.track.track_utils.urllib.request.urlopen",
+                    return_value=_mock_map_download(fake_track),
+                ),
+            ):
+                with patch.object(tarfile.TarFile, "extractall", partial_extract):
+                    with self.assertRaisesRegex(OSError, "extraction interrupted"):
+                        find_track_dir(fake_track)
+                self.assertEqual(list(cache_dir.iterdir()), [])
+
+                result = find_track_dir(fake_track)
+                self.assertTrue((result / f"{fake_track}_map.yaml").exists())
+                self.assertEqual(list(cache_dir.iterdir()), [result])
+
+    def test_find_track_dir_uses_copy_from_faster_process(self):
+        """Test that a map cached by another process during the download is used and left untouched."""
+        fake_track = "FakeTestTrack"
+
+        with tempfile.TemporaryDirectory() as fake_home:
+            cache_dir = pathlib.Path(fake_home) / ".gymkhana" / "maps"
+            map_yaml = cache_dir / fake_track / f"{fake_track}_map.yaml"
+
+            def download_while_other_process_finishes(url):
+                map_yaml.parent.mkdir()
+                map_yaml.write_text("from other process")
+                return _mock_map_download(fake_track)
+
+            with (
+                patch.object(pathlib.Path, "home", return_value=pathlib.Path(fake_home)),
+                patch(
+                    "gymkhana.envs.track.track_utils.urllib.request.urlopen",
+                    side_effect=download_while_other_process_finishes,
+                ),
+            ):
+                result = find_track_dir(fake_track)
+
+            self.assertEqual(result, map_yaml.parent)
+            self.assertEqual(map_yaml.read_text(), "from other process")
+            self.assertEqual(list(cache_dir.iterdir()), [result])
 
     def test_find_track_dir_uses_cache(self):
         """Test that a cached track is returned without downloading."""
