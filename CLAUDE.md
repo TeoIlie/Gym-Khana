@@ -114,10 +114,15 @@ Configuration (`pyproject.toml` under `[tool.ruff]`):
 ### Documenting Changes
 After implementing a user-facing feature, config option, behaviour change, or user-visible fix, run the
 `document-change` skill before reporting the work as done. It updates `CHANGELOG.md` `[Unreleased]`, the
-matching `docs/*.rst` page, and `README.md` for headline features. Skip it for pure refactors, tests, and
-internal-only changes.
+matching `docs/*.rst` page, `README.md` for headline features, and adds a `docs/adr/` record when the change
+involved a real design choice. Skip it for pure refactors, tests, and internal-only changes, unless the change
+chose between real design alternatives; then run it for the decision record alone.
 
 ## Architecture Overview
+
+Before changing a subsystem, check `docs/adr/README.md` for relevant decision records. If a record conflicts
+with the code, trust the code and flag the mismatch. Don't commit implementation plans; record lasting decisions
+as an ADR instead.
 
 ### Core Autonomous Vehicle Components
 
@@ -171,7 +176,7 @@ internal-only changes.
 - **train/**: RL training scripts and configuration
 - **tests/**: Comprehensive test suite including model validation
 - **maps/**: Racing track definitions (real-world inspired circuits)
-- **plan/**: Development planning documents (drift, reward, normalization plans)
+- **docs/adr/**: Architecture decision records: what was chosen, what was rejected and why
 
 ### Key Dependencies for Autonomous Systems
 - **gymnasium**: RL environment interface for agent training

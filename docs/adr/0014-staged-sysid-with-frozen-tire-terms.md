@@ -48,6 +48,7 @@ the error.
 - The replay env builds on the training config and sets `"domain_randomization": None`
   ([0011](0011-domain-randomization-per-episode.md)).
 - Bounds and coefficients in the code are authoritative. The search spaces were reshaped after the sensitivity
-  report, so the report's stage names and bounds (in git history) no longer match.
+  report, so the report's stage names and bounds no longer match. The report is in git history:
+  `git show 12cf899:docs/plan/OPTUNA_SYS_ID_SENSITIVITY_REPORT.md`.
 - The plan recorded that changing `T_steer` on a live env had no effect. That no longer applies
   ([0010](0010-steering-lag-in-action-layer.md)), and `steer_lag` now searches it.

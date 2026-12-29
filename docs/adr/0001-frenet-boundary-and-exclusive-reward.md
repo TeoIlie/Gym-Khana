@@ -24,6 +24,7 @@ both. `predictive_collision=True` keeps the TTC check and the additive reward.
 - Progress is wrapped at half a lap and clipped to a multiple of `v_max * timestep`, so crossing the start line
   or a projection jump cannot produce a large false reward.
 - Driving backward adds `negative_vel_penalty` in both modes.
-- A Frenet-mode episode ends only when the ego car leaves the track or the step limit is reached. The two-lap
-  termination exists only in TTC mode.
+- A Frenet-mode race episode terminates only when the ego car leaves the track; the two-lap termination exists only
+  in TTC mode. It is truncated at the step limit, or on a numerical blow-up when `prevent_instability` is on.
+  Recovery episodes add their own endings ([0005](0005-recovery-as-env-training-mode.md)).
 - The reward is one scalar summed over all agents, in both modes.

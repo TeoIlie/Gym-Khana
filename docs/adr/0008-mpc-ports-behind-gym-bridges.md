@@ -37,4 +37,5 @@ controller converts observations to MPC inputs and MPC outputs to `[steering, sp
   carried out.
 - STMPC's internal tire model is much simpler than STD's, so its acceleration limits are set conservatively to keep
   the two models in agreement.
-- STMPC requires acados and is imported only when requested, so the other controllers work without it.
+- Both MPC controllers require acados. The controller factory offers only STMPC and imports it only when requested,
+  so the non-MPC controllers work without acados.

@@ -1,6 +1,6 @@
 ---
 name: document-change
-description: Document a finished change in CHANGELOG.md, docs/, (for headline features) README.md, and (for real design choices) a decision record in docs/adr/. Use after implementing a user-facing feature, config option, behaviour change, or user-visible fix, before reporting the work as done. Skip for refactors, tests, and internal-only changes.
+description: Document a finished change in CHANGELOG.md, docs/, (for headline features) README.md, and (for real design choices) a decision record in docs/adr/. Use after implementing a user-facing feature, config option, behaviour change, or user-visible fix, before reporting the work as done. Also use for a refactor or internal change that chose between real design alternatives or dropped an approach it tried; that needs only the decision record. Skip for other refactors, tests, and internal-only changes.
 ---
 
 # Document a change
@@ -52,6 +52,9 @@ Add a decision record if the change chose between real alternatives, or if an ap
 Follow the format and numbering in `docs/adr/README.md`, and add the record to its table. If the change reverses an
 earlier decision, mark that record as superseded. Skip this for routine changes, and don't commit implementation
 plans.
+
+A refactor or internal change with nothing user-facing can still need a record. For such a change, do only this
+section and skip sections 1 to 3.
 
 ## Report
 
