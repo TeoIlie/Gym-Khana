@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **Map downloads are safe across processes**: when several processes needed the same uncached map, one could load it half-extracted and fail with `FileNotFoundError: It could not load track ...`. An interrupted extraction could also leave a partial map that later runs treated as complete. Maps now appear in `~/.gymkhana/maps/` only once fully extracted. A partial map left by an earlier version is not repaired: if a map still fails to load, delete `~/.gymkhana/maps/<track>` and it is downloaded again.
+
 ## [2.0.0] - 2026-12-29
 
 ### Breaking changes
