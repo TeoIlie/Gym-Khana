@@ -23,7 +23,7 @@ Euclidean distance per timestep. The factor of ½ is silently absorbed into
 CHANNEL_COEFFS["pose"] (which is hand-tuned anyway), so no special-case
 branch is needed in window_loss.
 
-See docs/plan/OPTUNA_SYS_ID.md for the locked design decisions.
+See docs/adr/0014-staged-sysid-with-frozen-tire-terms.md for the design decisions.
 """
 
 from __future__ import annotations

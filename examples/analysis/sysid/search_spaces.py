@@ -1,9 +1,8 @@
 """Optuna search-space definitions for STD system identification (Phase 3).
 
 Stage distributions (steer_lag, vehicle_dyn, fine_tune) and the param-overlay
-helper. Bounds are locked by the Phase-2 sensitivity analysis — see
-docs/plan/OPTUNA_SYS_ID_SENSITIVITY_REPORT.md §6 for justifications, and
-docs/plan/OPTUNA_SYS_ID.md for the overall design.
+helper. The stages and the frozen set come from the Phase-2 sensitivity analysis;
+see docs/adr/0014-staged-sysid-with-frozen-tire-terms.md for the design.
 """
 
 from __future__ import annotations

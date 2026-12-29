@@ -1,6 +1,6 @@
 ---
 name: document-change
-description: Document a finished change in CHANGELOG.md, docs/, and (for headline features) README.md. Use after implementing a user-facing feature, config option, behaviour change, or user-visible fix, before reporting the work as done. Skip for refactors, tests, and internal-only changes.
+description: Document a finished change in CHANGELOG.md, docs/, (for headline features) README.md, and (for real design choices) a decision record in docs/adr/. Use after implementing a user-facing feature, config option, behaviour change, or user-visible fix, before reporting the work as done. Also use for a refactor or internal change that chose between real design alternatives or dropped an approach it tried; that needs only the decision record. Skip for other refactors, tests, and internal-only changes.
 ---
 
 # Document a change
@@ -13,7 +13,7 @@ The changelog says what changed, the docs say how to use it, and the README only
 - Add the entry under `## [Unreleased]` in `### Added`, `### Changed`, or `### Fixed`. If the branch
   already has an entry for this feature, update that entry instead.
 - Match the existing entries: a **bold title**, then what it does and why, how to enable it (config key,
-  YAML file, CLI flag, in backticks), the default, and `See docs/plan/<NAME>.md.` if a plan exists. Keep it
+  YAML file, CLI flag, in backticks), the default, and `See docs/adr/<NNNN-title>.md.` if it has a decision record. Keep it
   to one paragraph.
 - Call out breaking changes (renamed/removed config keys, changed defaults, changed obs/action layout) and
   tell the user they need a MAJOR version bump.
@@ -45,6 +45,16 @@ Update the README only for something a new user should see on the front page, su
 training mode, or workflow. Add a few lines under the matching `##` section that link to the docs, and add
 the heading to the Table of Contents. If the change adds a `gym.make()` option, also add it to the
 numbered `gym.make()` Options list. If unsure, skip the README.
+
+## 4. `docs/adr/` (real design choices only)
+
+Add a decision record if the change chose between real alternatives, or if an approach was tried and dropped.
+Follow the format and numbering in `docs/adr/README.md`, and add the record to its table. If the change reverses an
+earlier decision, mark that record as superseded. Skip this for routine changes, and don't commit implementation
+plans.
+
+A refactor or internal change with nothing user-facing can still need a record. For such a change, do only this
+section and skip sections 1 to 3.
 
 ## Report
 
