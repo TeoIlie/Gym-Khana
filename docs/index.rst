@@ -6,12 +6,14 @@
 Gym-Khana Documentation
 ========================
 
-Gym-Khana is a fast, deterministic Gymnasium environment for training autonomous 1/10th scale racing agents to race, drift, and recover. It supports RL training with SB3 and wandb, as well as classical controllers like MPC and Pure Pursuit.
+Gym-Khana is a fast Gymnasium environment for training autonomous 1/10th scale racing agents to race, drift, and recover, built for :doc:`Sim2Real transfer <sim2real>`. Parameters identified from real driving data and domain randomization help policies carry over to a real car. It supports RL training with SB3 and wandb, as well as classical controllers like MPC and Pure Pursuit.
+
+The name is a nod to the late, great Ken Block's Gymkhana video series (see `Gymkhana 5 <https://www.youtube.com/watch?v=LuDN2bCIyus>`_).
 
 GitHub repository: https://github.com/TeoIlie/Gym-Khana
 
 .. image:: ../figures/F1TENTH_PPO_Drift.gif
-   :width: 400
+   :width: 600
    :align: center
    :alt: PPO agent drifting on the Spielberg circuit
 
