@@ -58,6 +58,8 @@ Vehicle parameters are defined in YAML files in ``gymkhana/envs/params/``:
 - ``f1fifth.yaml`` — 1/5 scale F1FIFTH car
 - ``fullscale.yaml`` — Full-scale vehicle from CommonRoad
 
+To identify STD parameters from real driving data, see :ref:`system-identification`.
+
 Access parameters via class methods on ``GKEnv``::
 
    GKEnv.f1tenth_vehicle_params()      # ST model params

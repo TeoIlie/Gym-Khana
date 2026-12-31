@@ -24,6 +24,7 @@ This repository contains a custom gym environment for training Deep Reinforcemen
   - [Wandb](#wandb)
   - [ONNX Policy Conversion](#onnx-policy-conversion)
 - [Sim2Real Transfer](#sim2real-transfer)
+  - [System Identification](#system-identification)
   - [Domain Randomization](#domain-randomization)
 - [Configuration](#configuration)
   - [Default Gym/RL configurations](#default-gymrl-configurations)
@@ -77,8 +78,6 @@ That is enough to run the simulator and the examples below. For other features, 
 | `cpu` | CPU-only torch (smaller); without it, Linux gets the CUDA 12.8 build |
 
 `uv sync` makes `.venv` match exactly what you ask for, so list every group you use each time: a later plain `uv sync` removes the others. To install everything use `uv sync --all-groups --no-group gpu` (CPU torch), since `--all-groups` alone selects both torch builds. Tests that need `train` are skipped when that group is missing.
-
-System identification of the vehicle and tire parameters lives in its own repo, [gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid).
 
 Gym-Khana requires Python 3.10–3.12. uv uses the Python 3.12 pinned in `.python-version`, and downloads it if it is not installed.
 
@@ -195,6 +194,10 @@ python3 train/ppo_race.py --m x --path <ONNX model path>
 ## Sim2Real Transfer
 
 Tools for narrowing the gap between simulated training and real-vehicle deployment.
+
+### System Identification
+
+[gymkhana-sysid](https://github.com/TeoIlie/gymkhana-sysid) fits the STD model's vehicle and tire parameters to real driving data. Use it to match the simulator to your own car, or try it on the included F1TENTH recordings.
 
 ### Domain Randomization
 
@@ -367,7 +370,7 @@ Custom maps can be created using the git submodule <https://github.com/TeoIlie/F
 
 ### Tire Parameters
 
-* Parameters for the 1/10 scale f1tenth car to be used with the `STD` model are defined in `gymkhana/envs/gymkhana_env.py` as `f1tenth_std_vehicle_params`. They are identified from driving data of the real car with the first version (v1) of its 3D-printed tire covers.
+* Parameters for the 1/10 scale f1tenth car to be used with the `STD` model are defined in `gymkhana/envs/gymkhana_env.py` as `f1tenth_std_vehicle_params`. They are identified from driving data of the real car with the first version (v1) of its 3D-printed tire covers. To identify parameters for your own car, see [System Identification](#system-identification).
 * To keep a history of parameter choices, the script `examples/analysis/model_validation/test_f1tenth_std_params.py` plots the response of these parameters next to the full-scale car's for reference, and saves the figures with a parameter YAML dump in a dated folder under `figures/analysis/tire_params/`
 
 ## Development

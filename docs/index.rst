@@ -25,6 +25,7 @@ Features
 - **RL integration**: SB3 and wandb support with parallel training via SubprocVecEnv
 - **Drift training**: STD model with Pacejka tire physics for learning aggressive driving
 - **Recovery training**: Train policies to stabilize an out-of-control vehicle with curriculum learning
+- **System identification**: Fit vehicle and tire parameters to real driving data with the companion repo `gymkhana-sysid <https://github.com/TeoIlie/gymkhana-sysid>`__ (see :ref:`system-identification`)
 - **Deterministic**: Seeded randomness and simultaneous agent stepping for reproducible experiments
 - **Multi-agent support**: Multiple competing vehicles in the same environment
 - **LiDAR simulation**: Accurate ray-casting for perception research

@@ -4,6 +4,21 @@ Sim2Real Transfer
 Tools for narrowing the gap between simulated training and real-vehicle
 deployment.
 
+.. _system-identification:
+
+System Identification
+---------------------
+
+The companion repo `gymkhana-sysid <https://github.com/TeoIlie/gymkhana-sysid>`__
+fits the STD model's vehicle and tire parameters to driving data from a real
+car. It replays recorded commands through Gym-Khana and uses
+`Optuna <https://optuna.org/>`_ to minimize the difference between the
+simulated and the real car.
+
+Use it to match the simulator to your own car, or try it on the 12 included
+example recordings of a 1/10 scale F1TENTH car. Its README covers the data
+format, converting ROS2 bags, and running a study.
+
 Domain Randomization
 --------------------
 

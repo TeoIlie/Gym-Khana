@@ -105,9 +105,6 @@ enough to run the simulator and most examples. Each ``--group`` adds one optiona
 Tests that need the ``train`` group are skipped when it is not installed, and show as skipped in the
 pytest summary.
 
-System identification of the vehicle and tire parameters lives in its own repo,
-`gymkhana-sysid <https://github.com/TeoIlie/gymkhana-sysid>`_.
-
 .. _torch-build:
 
 GPU or CPU torch
