@@ -8,6 +8,30 @@ Quickstart
 
 After :doc:`installing <installation>` Gym-Khana, try the included examples.
 
+.. _pretrained-policy:
+
+Try a pretrained drift policy
+-----------------------------
+
+The repository includes a trained PPO policy, so you can watch the car drift without training anything. From the root of a clone, run:
+
+.. code:: bash
+
+   uv run --extra inference python examples/pretrained_drift.py
+
+A window opens and the car drifts around the ``Drift`` map for about four laps. If you installed the clone with pip instead of uv:
+
+.. code:: bash
+
+   pip install -e ".[inference]"
+   python examples/pretrained_drift.py
+
+To use the policy in your own code, copy the environment config from ``make_config()`` in the example. The policy only works with the observations it was trained on, so ``sparse_width_obs=True`` is required on top of ``drift_config``.
+
+.. note::
+
+   The policy and the example are in the repository, not in the PyPI package. The policy is an ONNX file (``examples/pretrained/drift_policy.onnx``), which runs without torch or Stable-Baselines3 but can't be used to continue training. To train your own, see :doc:`training`.
+
 Running examples
 ----------------
 

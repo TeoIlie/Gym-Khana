@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Pretrained drift policy**: watch a trained PPO policy drift right after cloning, without training or a wandb account, with `uv run --extra inference python examples/pretrained_drift.py`. The policy is committed as `examples/pretrained/drift_policy.onnx` and needs only `onnxruntime`. It is not part of the PyPI package.
+
 ## [2.0.1] - 2026-12-29
 
 ### Fixed
