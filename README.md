@@ -17,6 +17,8 @@ This repository contains a custom gym environment for training Deep Reinforcemen
 
 - [Installation](#installation)
   - [Quickstart](#quickstart)
+  - [Try a Pretrained Policy](#try-a-pretrained-policy)
+  - [Other Examples](#other-examples)
   - [Additional Dependencies](#additional-dependencies)
 - [Training](#training)
   - [Wandb](#wandb)
@@ -85,6 +87,18 @@ On Linux, rendering also needs `sudo apt install libxcb-cursor0` (Fedora/Arch: `
 Then you're off to the races! 🏎️
 
 ![Demo](https://raw.githubusercontent.com/TeoIlie/Gym-Khana/main/figures/F1TENTH_PPO_Drift.gif)
+
+### Try a Pretrained Policy
+
+Watch a trained PPO policy drift around a track, with no training or wandb account needed. From the repo root:
+
+```bash
+uv run --extra inference python examples/pretrained_drift.py
+```
+
+A window opens and the car drifts for about four laps. See the [quickstart docs](https://gym-khana.readthedocs.io/en/latest/quickstart.html) for how it works and how to use the policy in your own code.
+
+### Other Examples
 
 You can run a quick waypoint follow example:
 

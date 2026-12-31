@@ -31,7 +31,7 @@ Features
 - **Configurable observations & actions**: Multiple types with normalization support
 - **Visualization**: Real-time rendering with debug overlays (Frenet projection, lookahead curvatures, track lines)
 
-See :doc:`installation` to get started.
+See :doc:`installation` to get started, then watch a :ref:`pretrained policy drift <pretrained-policy>`.
 
 Citation
 --------
