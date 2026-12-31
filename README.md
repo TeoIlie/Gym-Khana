@@ -11,7 +11,11 @@
 <img src="https://raw.githubusercontent.com/TeoIlie/Gym-Khana/main/docs/assets/gymkhana.svg" alt="logo" align="right" width="40%" />
 </a>
 
-This repository contains a custom gym environment for training Deep Reinforcement Learning policies to race and drift on 1/10 scale or full-size Ackermann vehicles. **SB3** and **wandb** integration included. Based on the f1tenth_gym simulator built by UPenn. For detailed information see the [documentation](https://gym-khana.readthedocs.io/en/latest/)
+Gym-Khana is a fast Gymnasium environment for training autonomous agents to race, drift, and recover on 1/10 scale or full-size Ackermann vehicles, built for [Sim2Real transfer](#sim2real-transfer). Parameters identified from real driving data and domain randomization help policies carry over to a real car. It supports RL training with **SB3** and **wandb**, as well as classical controllers like MPC and Pure Pursuit.
+
+The name is a nod to the late, great Ken Block's Gymkhana video series (see [Gymkhana 5](https://www.youtube.com/watch?v=LuDN2bCIyus)).
+
+Built on top of [f1tenth_gym](https://github.com/f1tenth/f1tenth_gym) from UPenn. For detailed information see the [documentation](https://gym-khana.readthedocs.io/en/latest/).
 
 ## Table of Contents
 
